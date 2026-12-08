@@ -1,6 +1,6 @@
 # Santa AI Tracker - Live Map & Snowman Game
 
-> Interactive Christmas Eve Santa tracker for kids and families with a 36-stop global timezone sleigh radar, 24-hour Christmas Eve time-travel simulator, live North Pole mission control (presents counter, elves shift tracker, Mrs Claus updates, Nice List checker and Elf Name generator with downloadable PNG certificate), Feed-a-Carrot reindeer stable, and a canvas snowman building game with downloadable PNG postcards.
+> Interactive Christmas Eve Santa tracker for kids and families with a 126-country global timezone sleigh radar, live Planned Route preview and 24-hour Christmas Eve time-travel simulator, live North Pole mission control (presents counter, elves shift tracker, Mrs Claus updates, Nice List checker and Elf Name generator with downloadable PNG certificate), Feed-a-Carrot reindeer stable, custom festive soundboard, and a canvas snowman building game with downloadable PNG postcards.
 
 - **Canonical URL**: https://johnb.io/santa-tracker
 - **Markdown URL**: https://johnb.io/santa-tracker.md
@@ -9,38 +9,39 @@
 
 ## One Festive Hub for Christmas Eve Tracking and Family Fun
 
-Santa AI Tracker brings a real-time timezone sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.
+Santa AI Tracker brings a 126-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.
 
-On 24 December, the radar switches straight into live delivery mode as midnight arrives in Kiribati and rolls west across Australia, Asia, Europe, the UK, the Americas and Hawaii. On any other day of the year, families can scrub the 24-hour Christmas Eve simulator to watch Santa visit every city on demand.
+Across 24 December and 25 December, the radar runs in live delivery mode from Kiribati across Oceania, Asia, Africa, Europe, the United Kingdom, the Americas and American Samoa, with a built-in midnight guard so your country is never marked visited before local midnight and always finishes before 5:00 AM. On any other day of the year, tap See Santa's Planned Route to watch the full flight country by country.
 
 ## How It Works
 
-1. **Track Santa's timezone route.** The flight engine checks your real UTC clock. Between 24 December 10:00 UTC and 25 December 12:00 UTC, Santa follows midnight from UTC+14 to UTC-11 across 36 global cities. Outside that window, Santa runs North Pole test flights and you can drag the 24-hour simulator slider to preview any hour of Christmas Eve.
-2. **Explore North Pole Mission Control.** Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.
-3. **Keep all nine reindeer fuelled.** Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.
-4. **Build and save a snowman postcard.** Customise a three-tier snowman across four winter scenes, drag props into place, tap Shake Snow Globe to make it dance and download a high-resolution PNG postcard.
+1. **Follow Santa's 126-country proximity route.** The flight engine checks your real clock and local timezone. On 24 December and 25 December, Santa glides neighbour by neighbour from UTC+14 to UTC-11 so every country receives presents after local midnight and before 5:00 AM, while the midnight guard keeps your home country unvisited until 25 December begins.
+2. **Preview the route year-round.** Click See Santa's Planned Route above the map to watch the sleigh fly smoothly from country to country at a calm pace, pause at any time, switch to brisk speed, or jump directly to featured countries.
+3. **Explore North Pole Mission Control.** Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.
+4. **Keep all nine reindeer fuelled.** Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.
+5. **Build and save a snowman postcard.** Customise a three-tier snowman across four winter scenes, drag props into place, tap Shake Snow Globe to make it dance and download a high-resolution PNG postcard.
 
 ## Key Points
 
-- **36 real global stops in timezone order.** Every city includes its country flag, local Christmas greeting, UTC offset and festive fact, with clickable pins directly on the world radar map.
-- **Works year-round with Time-Travel Simulator.** Jump straight to Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop, or turn on Auto-Fly to watch the full 24-hour flight in fast-forward.
-- **Privacy-first family design.** Child names entered for the Nice List certificate or Snowman postcard stay locally in your browser and are never saved to a database.
+- **126 real countries in smooth geographic proximity order.** Every consecutive hop visits a neighbouring country across serpentine timezone bands with zero wild north-south zig-zags, and every dot displays its country flag, local Christmas greeting and festive fact.
+- **Built-in 24 December midnight guard and before-5-AM guarantee.** Your home country is highlighted on the map, never marked visited before local midnight on 24 December, and always completed before 5:00 AM on Christmas morning.
+- **Kid-friendly Planned Route preview.** Tap See Santa's Planned Route to watch Santa glide across the world at a calm, readable pace, or jump straight to Kiribati, Australia, Japan, United Kingdom, Brazil, United States or Samoa.
 - **Festive soundboard plus live UI sound effects.** Play custom Jingle Bells, Sleigh Whoosh, Ho Ho Ho and looping Fireplace Crackle audio clips from the hero soundboard, alongside instant Web Audio carrot crunches and chimes across the map, stable and snowman game.
 - **Works offline or with a built-in radar fallback.** If external map scripts are blocked on a school or family network, the tracker switches smoothly to a local HTML5 Canvas world radar map.
 
 ## Frequently Asked Questions
 
-### When does the live Santa Tracker start following Christmas Eve deliveries?
+### When does the live Santa Tracker start and when does Santa reach our country?
 
-The live route starts at 10:00 UTC on 24 December, when midnight reaches Kiritimati in Kiribati (UTC+14), and follows midnight west across 36 global stops until Pago Pago (UTC-11) and the return to the North Pole. Before 24 December, the radar tracks North Pole prep and reindeer test flights while counting down to Christmas Day, and you can use the 24-hour Time-Travel Simulator at any time of year.
+Live mode switches on across all of 24 December and 25 December, following a smooth 126-country east-to-west proximity route from Kiribati (UTC+14) to American Samoa (UTC-11) and back to the North Pole. A built-in 24 December midnight safety guard makes sure Santa never marks your home country as visited before local midnight, and every country worldwide finishes delivery after midnight and before 5:00 AM local time.
+
+### How can children see Santa's planned route before Christmas Eve?
+
+Click the See Santa's Planned Route button right above the world map at any time of year. Santa smoothly flies country by country along the full 126-country route at a calm, kid-friendly pace so families can watch each country light up, pause or switch to brisk speed, scrub the 24-hour Christmas Eve slider, or jump straight to countries like Kiribati, Australia, Japan, United Kingdom, Brazil, United States and Samoa.
 
 ### Is the Santa AI Tracker free and safe for children?
 
 Yes. Everything on the page is free with no sign-up, no accounts and no personal data stored on any server. The Nice List checker, Elf Name generator, certificate PNG export and Snowman Building Game all run directly inside your browser.
-
-### How does the Christmas Eve Time-Travel Simulator work?
-
-Drag the 24-hour slider beneath the world map or click any quick-jump city pill such as Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop to move Santa's sleigh to that exact point in Christmas Eve. Click Auto-Fly 24h to watch the full global flight in fast-forward, or hit Live Now to snap back to real time.
 
 ### Can we download the Nice List Certificate and Snowman Postcard?
 
@@ -56,7 +57,7 @@ Yes. Click the Snowfall toggle in the hero bar to turn the background snow canva
 
 ## Sources & Primary References
 
-1. [timeanddate.com - World Clock & UTC Time Zones](https://www.timeanddate.com/worldclock/) - reference for UTC+14 (Kiritimati) through UTC-11 (Pago Pago) midnight progression.
+1. [timeanddate.com - World Clock & UTC Time Zones](https://www.timeanddate.com/worldclock/) - reference for UTC+14 (Kiribati) through UTC-11 (American Samoa) midnight progression.
 2. [amCharts 5 Map Chart Documentation](https://www.amcharts.com/docs/v5/charts/map-chart/) - interactive Natural Earth world map projection, flight arcs and live country colouring.
-3. [MDN Web Docs - Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) - browser-side sound synthesis for festive sleigh bells, chimes and fireplace audio.
+3. [MDN Web Docs - Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) - browser-side sound synthesis for reindeer crunches and festive chimes.
 4. [MDN Web Docs - HTML5 Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) - offscreen certificate rendering, snowfall overlay and interactive snowman builder.

@@ -1,57 +1,229 @@
 /* ============================================================================
-   Santa AI Tracker - Core Engine, Telemetry, Counters, SFX & Certificate Canvas
+   Santa AI Tracker - Core Engine, 126-Country Proximity Route, Midnight Guard,
+   Planned Route Preview, Telemetry, Counters, Soundboard & Certificate Canvas
    Exposes window.SantaTracker for santa-tracker-map.js and santa-tracker-snowman.js
    ============================================================================ */
 (function () {
   'use strict';
 
-  /* ── 36 Global Stops (Ordered East-to-West UTC+14 -> UTC-11 -> North Pole) ─ */
-  const STOPS = [
-    { id: 'kiribati', iso: 'KI', country: 'Kiribati', city: 'Kiritimati', flag: '\uD83C\uDDF0\uD83C\uDDEE', lat: 1.87, lng: -157.43, utcOffset: 14, eveHour: 0.0, greeting: 'Te Mauri, Te Raoi ao Te Tabomoa!', fact: 'Kiritimati (Christmas Island) in Kiribati sits in UTC+14, making it the very first inhabited island on Earth to reach midnight on Christmas Eve.' },
-    { id: 'auckland', iso: 'NZ', country: 'New Zealand', city: 'Auckland', flag: '\uD83C\uDDF3\uD83C\uDDFF', lat: -36.85, lng: 174.76, utcOffset: 13, eveHour: 1.0, greeting: 'Meri Kirihimete!', fact: 'Christmas arrives in midsummer in New Zealand, where families decorate crimson-blossomed pohutukawa trees and enjoy festive barbecues.' },
-    { id: 'fiji', iso: 'FJ', country: 'Fiji', city: 'Suva', flag: '\uD83C\uDDEB\uD83C\uDDEF', lat: -18.14, lng: 178.44, utcOffset: 12, eveHour: 2.0, greeting: 'Me Nomuni na Marau ni Siga ni Sucu!', fact: 'Fijian villages celebrate Christmas with choir harmonies and traditional lovo feasts cooked underground on hot stones.' },
-    { id: 'sydney', iso: 'AU', country: 'Australia', city: 'Sydney', flag: '\uD83C\uDDE6\uD83C\uDDFA', lat: -33.87, lng: 151.21, utcOffset: 11, eveHour: 3.0, greeting: 'Merry Christmas, mate!', fact: 'Santa cruises past the Sydney Opera House in warm summer air, where kids often leave out cold drinks and carrots for the reindeer.' },
-    { id: 'brisbane', iso: 'AU', country: 'Australia', city: 'Brisbane', flag: '\uD83C\uDDE6\uD83C\uDDFA', lat: -27.47, lng: 153.03, utcOffset: 10, eveHour: 4.0, greeting: 'Merry Christmas!', fact: 'Brisbane hosts riverside Carols by Candlelight under warm Queensland stars before children rush home to sleep.' },
-    { id: 'tokyo', iso: 'JP', country: 'Japan', city: 'Tokyo', flag: '\uD83C\uDDEF\uD83C\uDDF5', lat: 35.68, lng: 139.69, utcOffset: 9, eveHour: 5.0, greeting: 'Meri Kurisumasu!', fact: 'Tokyo glows with millions of winter illuminations, and strawberry shortcake topped with whipped cream is the favourite Christmas Eve treat.' },
-    { id: 'seoul', iso: 'KR', country: 'South Korea', city: 'Seoul', flag: '\uD83C\uDDF0\uD83C\uDDF7', lat: 37.57, lng: 126.98, utcOffset: 9, eveHour: 5.45, greeting: 'Meri Keuriseumaseu!', fact: 'In South Korea, Santa is affectionately called Santa Harabeoji (Grandfather Santa), and bakeries display colourful Christmas cakes.' },
-    { id: 'beijing', iso: 'CN', country: 'China', city: 'Beijing', flag: '\uD83C\uDDE8\uD83C\uDDF3', lat: 39.9, lng: 116.41, utcOffset: 8, eveHour: 6.0, greeting: 'Shengdan Kuaile!', fact: 'On Christmas Eve in China, friends gift red "peace apples" wrapped in bright paper because the words for apple and peaceful night sound alike.' },
-    { id: 'singapore', iso: 'SG', country: 'Singapore', flag: '\uD83C\uDDF8\uD83C\uDDEC', city: 'Singapore', lat: 1.35, lng: 103.82, utcOffset: 8, eveHour: 6.35, greeting: 'Merry Christmas!', fact: 'Orchard Road transforms into a tropical wonderland of sparkling arches, light projections and giant festive trees.' },
-    { id: 'perth', iso: 'AU', country: 'Australia', city: 'Perth', flag: '\uD83C\uDDE6\uD83C\uDDFA', lat: -31.95, lng: 115.86, utcOffset: 8, eveHour: 6.7, greeting: 'Merry Christmas!', fact: 'Perth is one of the sunniest major cities on Earth, so Rudolph switches to sunglasses while flying along the Indian Ocean coast.' },
-    { id: 'bangkok', iso: 'TH', country: 'Thailand', city: 'Bangkok', flag: '\uD83C\uDDF9\uD83C\uDDED', lat: 13.76, lng: 100.5, utcOffset: 7, eveHour: 7.25, greeting: 'Suksan Wan Christmas!', fact: 'Bangkok lights up towering riverside trees and night markets with lantern-lit festive music along the Chao Phraya.' },
-    { id: 'mumbai', iso: 'IN', country: 'India', city: 'Mumbai', flag: '\uD83C\uDDEE\uD83C\uDDF3', lat: 19.08, lng: 72.88, utcOffset: 5.5, eveHour: 8.5, greeting: 'Shubh Krisamas!', fact: 'Homes across Mumbai hang glowing paper Christmas stars on balconies and share sweet Kuswar treats with neighbours.' },
-    { id: 'dubai', iso: 'AE', country: 'United Arab Emirates', city: 'Dubai', flag: '\uD83C\uDDE6\uD83C\uDDEA', lat: 25.2, lng: 55.27, utcOffset: 4, eveHour: 10.0, greeting: 'Eid Milad Majid!', fact: 'Santa loops past the tip of the Burj Khalifa at 2,717 feet before gliding across the desert night sky.' },
-    { id: 'moscow', iso: 'RU', country: 'Russia', city: 'Moscow', flag: '\uD83C\uDDF7\uD83C\uDDFA', lat: 55.76, lng: 37.62, utcOffset: 3, eveHour: 11.0, greeting: 'S Rozhdestvom!', fact: 'Snow blankets Red Square and glittering ice rinks stay open late beneath tall fir trees decorated with glass ornaments.' },
-    { id: 'nairobi', iso: 'KE', country: 'Kenya', city: 'Nairobi', flag: '\uD83C\uDDF0\uD83C\uDDEA', lat: -1.29, lng: 36.82, utcOffset: 3, eveHour: 11.45, greeting: 'Krismasi Njema!', fact: 'Families across Kenya celebrate with joyful music, colourful cypress tree decorations and big community dinners.' },
-    { id: 'rovaniemi', iso: 'FI', country: 'Finland', city: 'Rovaniemi, Lapland', flag: '\uD83C\uDDEB\uD83C\uDDEE', lat: 66.5, lng: 25.73, utcOffset: 2, eveHour: 12.0, greeting: 'Hyvaa Joulua!', fact: 'Right on the Arctic Circle, Rovaniemi is Santa\'s official hometown in Lapland, where real reindeer roam snowy pine forests.' },
-    { id: 'cairo', iso: 'EG', country: 'Egypt', city: 'Cairo', flag: '\uD83C\uDDEA\uD83C\uDDEC', lat: 30.04, lng: 31.24, utcOffset: 2, eveHour: 12.3, greeting: 'Eid Milad Saeed!', fact: 'Santa flies silently over the Great Pyramids of Giza under crisp desert starlight on his sweep through North Africa.' },
-    { id: 'cape-town', iso: 'ZA', country: 'South Africa', city: 'Cape Town', flag: '\uD83C\uDDFF\uD83C\uDDE6', lat: -33.92, lng: 18.42, utcOffset: 2, eveHour: 12.65, greeting: 'Geseende Kersfees!', fact: 'Table Mountain wears its famous cloud "tablecloth" as summer evening carols echo across Cape Town.' },
-    { id: 'paris', iso: 'FR', country: 'France', city: 'Paris', flag: '\uD83C\uDDEB\uD83C\uDDF7', lat: 48.86, lng: 2.35, utcOffset: 1, eveHour: 13.0, greeting: 'Joyeux Noel!', fact: 'Children in France leave polished shoes by the fireplace for Pere Noel to fill with sweets, toys and tangerines.' },
-    { id: 'berlin', iso: 'DE', country: 'Germany', city: 'Berlin', flag: '\uD83C\uDDE9\uD83C\uDDEA', lat: 52.52, lng: 13.4, utcOffset: 1, eveHour: 13.3, greeting: 'Frohe Weihnachten!', fact: 'Germany is home to classic Christmas markets, spiced lebkuchen gingerbread and the tradition of decorating indoor evergreen trees.' },
-    { id: 'rome', iso: 'IT', country: 'Italy', city: 'Rome', flag: '\uD83C\uDDEE\uD83C\uDDF9', lat: 41.9, lng: 12.5, utcOffset: 1, eveHour: 13.65, greeting: 'Buon Natale!', fact: 'In Italy, Babbo Natale delivers gifts on Christmas Eve while families enjoy sweet panettone and pandoro cakes.' },
-    { id: 'london', iso: 'GB', country: 'United Kingdom', city: 'London & Leeds', flag: '\uD83C\uDDEC\uD83C\uDDE7', lat: 53.8, lng: -1.55, utcOffset: 0, eveHour: 14.0, greeting: 'Happy Christmas!', fact: 'Across London, Leeds and the UK, children hang stockings by the chimney and leave out warm mince pies and carrots for Rudolph.' },
-    { id: 'reykjavik', iso: 'IS', country: 'Iceland', city: 'Reykjavik', flag: '\uD83C\uDDEE\uD83C\uDDF8', lat: 64.15, lng: -21.94, utcOffset: 0, eveHour: 14.55, greeting: 'Gledileg Jol!', fact: 'In Iceland, families exchange books on Christmas Eve (Jolabokaflod) and spend the cosy night reading with hot chocolate.' },
-    { id: 'rio', iso: 'BR', country: 'Brazil', city: 'Rio de Janeiro', flag: '\uD83C\uDDE7\uD83C\uDDF7', lat: -22.91, lng: -43.17, utcOffset: -3, eveHour: 17.0, greeting: 'Feliz Natal!', fact: 'Papai Noel glides past Christ the Redeemer above Rio\'s glowing lagoon tree and lively midnight family suppers.' },
-    { id: 'buenos-aires', iso: 'AR', country: 'Argentina', city: 'Buenos Aires', flag: '\uD83C\uDDE6\uD83C\uDDF7', lat: -34.6, lng: -58.38, utcOffset: -3, eveHour: 17.45, greeting: 'Feliz Navidad!', fact: 'Families in Argentina gather outdoors for warm Nochebuena dinners and release glowing paper sky lanterns at midnight.' },
-    { id: 'halifax', iso: 'CA', country: 'Canada', city: 'Halifax', flag: '\uD83C\uDDE8\uD83C\uDDE6', lat: 44.65, lng: -63.57, utcOffset: -4, eveHour: 18.0, greeting: 'Merry Christmas & Joyeux Noel!', fact: 'Nova Scotia grows some of the tallest Christmas spruces in the world, welcoming Santa onto the North American coast.' },
-    { id: 'new-york', iso: 'US', country: 'United States', city: 'New York', flag: '\uD83C\uDDFA\uD83C\uDDF8', lat: 40.71, lng: -74.01, utcOffset: -5, eveHour: 19.0, greeting: 'Merry Christmas!', fact: 'The sleigh swoops over the glowing Rockefeller Center Christmas tree and snowy Central Park rooftops.' },
-    { id: 'toronto', iso: 'CA', country: 'Canada', city: 'Toronto', flag: '\uD83C\uDDE8\uD83C\uDDE6', lat: 43.65, lng: -79.38, utcOffset: -5, eveHour: 19.45, greeting: 'Merry Christmas!', fact: 'Canadian postal elves answer millions of letters addressed to Santa Claus at postcode H0H 0H0 every December.' },
-    { id: 'chicago', iso: 'US', country: 'United States', city: 'Chicago', flag: '\uD83C\uDDFA\uD83C\uDDF8', lat: 41.88, lng: -87.63, utcOffset: -6, eveHour: 20.0, greeting: 'Merry Christmas!', fact: 'Brisk winter winds off Lake Michigan give Santa\'s sleigh a frosty tailwind across the Midwest.' },
-    { id: 'mexico-city', iso: 'MX', country: 'Mexico', city: 'Mexico City', flag: '\uD83C\uDDF2\uD83C\uDDFD', lat: 19.43, lng: -99.13, utcOffset: -6, eveHour: 20.5, greeting: 'Feliz Navidad!', fact: 'Las Posadas processions, star-shaped pinatas and bright red poinsettia flowers fill Mexican plazas with holiday cheer.' },
-    { id: 'denver', iso: 'US', country: 'United States', city: 'Denver', flag: '\uD83C\uDDFA\uD83C\uDDF8', lat: 39.74, lng: -104.99, utcOffset: -7, eveHour: 21.0, greeting: 'Merry Christmas!', fact: 'Climbing over the snow-capped Rocky Mountains gives the reindeer crisp alpine air and clear night skies.' },
-    { id: 'los-angeles', iso: 'US', country: 'United States', city: 'Los Angeles', flag: '\uD83C\uDDFA\uD83C\uDDF8', lat: 34.05, lng: -118.24, utcOffset: -8, eveHour: 22.0, greeting: 'Merry Christmas!', fact: 'Palm trees wrapped in twinkling fairy lights guide Santa along the California coastline before the long Pacific jump.' },
-    { id: 'anchorage', iso: 'US', country: 'United States', city: 'Anchorage', flag: '\uD83C\uDDFA\uD83C\uDDF8', lat: 61.22, lng: -149.9, utcOffset: -9, eveHour: 23.0, greeting: 'Merry Christmas!', fact: 'Under shimmering green northern lights in Alaska, real caribou herds look up to cheer Rudolph and the sleigh team.' },
-    { id: 'honolulu', iso: 'US', country: 'United States', city: 'Honolulu', flag: '\uD83C\uDDFA\uD83C\uDDF8', lat: 21.31, lng: -157.86, utcOffset: -10, eveHour: 24.0, greeting: 'Mele Kalikimaka!', fact: 'In Hawaii, Santa swaps his heavy coat for a breezy red shirt and visits beaches lined with festive flower leis.' },
-    { id: 'pago-pago', iso: 'AS', country: 'American Samoa', city: 'Pago Pago', flag: '\uD83C\uDDE6\uD83C\uDDF8', lat: -14.28, lng: -170.7, utcOffset: -11, eveHour: 25.0, greeting: 'Manuia le Kerisimasi!', fact: 'Sitting in UTC-11, American Samoa is one of the very last places on Earth to welcome Christmas morning.' },
-    { id: 'north-pole', iso: 'SJ', country: 'North Pole', city: 'North Pole Workshop', flag: '\u2744\uFE0F', lat: 84.5, lng: 0.0, utcOffset: 0, eveHour: 26.0, greeting: 'Ho Ho Ho! Mission Complete!', fact: 'After delivering over two billion gifts around the globe, Santa parks the sleigh for warm cocoa and well-earned rest.' }
+  /* ── Helper: ISO-2 to Flag Emoji ───────────────────────────────────────── */
+  function isoToFlag(iso) {
+    if (!iso || iso.length !== 2) return '\u2744\uFE0F';
+    const up = iso.toUpperCase();
+    return String.fromCodePoint(up.charCodeAt(0) + 127397, up.charCodeAt(1) + 127397);
+  }
+
+  /* ── Comprehensive 126-Country + North Pole Serpentine Proximity Route ────
+     Strictly ordered East-to-West in smooth geographic neighbour bands so every
+     hop moves to an adjacent country with zero north-south zig-zags.
+     eveHour = hours elapsed since Dec 24 00:00 UTC.
+     Every country satisfies: 00:10 <= local delivery time <= 04:45 on Dec 25! */
+  const RAW_STOPS = [
+    // Band 1: Pacific & Oceania (+14 to +10)
+    ['kiribati', 'KI', 'Kiribati', 1.87, -157.43, 14, 10.20, 'Te Mauri, Te Raoi ao Te Tabomoa!', 'Sitting in UTC+14, Kiribati is the very first nation on Earth to welcome Christmas morning.'],
+    ['samoa', 'WS', 'Samoa', -13.76, -172.10, 13, 11.20, 'Manuia le Kerisimasi!', 'Samoan families celebrate Christmas with sunlit church choirs and traditional umu feasts.'],
+    ['tonga', 'TO', 'Tonga', -21.18, -175.20, 13, 11.55, 'Kilisimasi Fiefia!', 'Across Tonga\'s coral islands, festive singing and woven gifts brighten Christmas morning.'],
+    ['fiji', 'FJ', 'Fiji', -18.14, 178.44, 12, 12.25, 'Me Nomuni na Marau ni Siga ni Sucu!', 'Villages across Fiji gather for joyful harmonies and traditional lovo feasts cooked over hot stones.'],
+    ['new-zealand', 'NZ', 'New Zealand', -41.29, 174.78, 13, 12.70, 'Meri Kirihimete!', 'Christmas arrives in midsummer in New Zealand beneath crimson-blossomed pohutukawa trees.'],
+    ['vanuatu', 'VU', 'Vanuatu', -17.73, 168.32, 11, 13.30, 'Meri Krismas!', 'Island families in Vanuatu decorate tropical trees with shells, hibiscus flowers and handmade stars.'],
+    ['papua-new-guinea', 'PG', 'Papua New Guinea', -6.31, 143.96, 10, 14.25, 'Meri Krismas!', 'Communities across Papua New Guinea celebrate Christmas with drumming, singing and shared feasts.'],
+    ['australia', 'AU', 'Australia', -25.27, 133.78, 11, 14.80, 'Merry Christmas!', 'Santa glides across warm summer skies in Australia, where kids leave cool drinks and carrots for the reindeer.'],
+
+    // Band 2: SE & East Asia (+9 to +6.5, smooth north then west)
+    ['indonesia', 'ID', 'Indonesia', -2.55, 118.01, 8, 16.20, 'Selamat Hari Natal!', 'Across thousands of islands in Indonesia, families share sweet spiced nastar biscuits and glowing lantern parades.'],
+    ['timor-leste', 'TL', 'Timor-Leste', -8.87, 125.73, 9, 16.35, 'Boas Festas!', 'Families in Timor-Leste gather for midnight carols and bright nativity scenes beneath tropical stars.'],
+    ['philippines', 'PH', 'Philippines', 12.88, 121.77, 8, 16.50, 'Maligayang Pasko!', 'The Philippines celebrates the world\'s longest Christmas season, glowing with hand-crafted parol star lanterns.'],
+    ['taiwan', 'TW', 'Taiwan', 23.70, 120.96, 8, 16.65, 'Shengdan Kuaile!', 'Sparkling light installations and winter night markets fill Taiwan with festive cheer each December.'],
+    ['japan', 'JP', 'Japan', 36.20, 138.25, 9, 16.80, 'Meri Kurisumasu!', 'Winter light displays dazzle across Japan, where strawberry shortcake with whipped cream is a Christmas Eve favourite.'],
+    ['south-korea', 'KR', 'South Korea', 35.91, 127.77, 9, 16.95, 'Meri Keuriseumaseu!', 'In South Korea, Santa is affectionately called Santa Harabeoji and bakeries display colourful Christmas cakes.'],
+    ['mongolia', 'MN', 'Mongolia', 46.86, 103.85, 8, 17.10, 'Zul Sariin Mend!', 'Crisp starry skies over the Mongolian steppe give Rudolph a clear high-altitude glide path.'],
+    ['china', 'CN', 'China', 35.86, 104.20, 8, 17.25, 'Shengdan Kuaile!', 'On Christmas Eve in China, friends often exchange red "peace apples" wrapped in bright festive paper.'],
+    ['vietnam', 'VN', 'Vietnam', 14.06, 108.28, 7, 17.40, 'Chuc Mung Giang Sinh!', 'Busy streets in Vietnam light up with confetti, fairy lights and cheerful music on Christmas Eve.'],
+    ['cambodia', 'KH', 'Cambodia', 12.57, 104.99, 7, 17.55, 'Rikreay Thngai Bon Noel!', 'Warm evening breezes and twinkling lights greet Santa as the sleigh sweeps smoothly across Cambodia.'],
+    ['laos', 'LA', 'Laos', 19.86, 102.50, 7, 17.70, 'Souksan Van Christmas!', 'Mountain valleys and riverfront lights sparkle below the reindeer as they cruise over Laos.'],
+    ['thailand', 'TH', 'Thailand', 15.87, 100.99, 7, 17.85, 'Suksan Wan Christmas!', 'Towering illuminated trees and lantern-lit night markets welcome Father Christmas across Thailand.'],
+    ['malaysia', 'MY', 'Malaysia', 4.21, 101.98, 8, 18.00, 'Selamat Hari Krismas!', 'Families across Malaysia gather for festive open-house dinners and colourful holiday decorations.'],
+    ['singapore', 'SG', 'Singapore', 1.35, 103.82, 8, 18.15, 'Merry Christmas!', 'Tropical boulevards in Singapore glow with sparkling arches, musical light shows and giant festive trees.'],
+    ['myanmar', 'MM', 'Myanmar', 21.91, 95.96, 6.5, 18.35, 'Merry Christmas!', 'Starry lanterns and carol singing brighten cool December evenings across Myanmar.'],
+
+    // Band 3: South, Central & West Asia (+6 to +3.5)
+    ['bangladesh', 'BD', 'Bangladesh', 23.68, 90.36, 6, 18.60, 'Shubho Boro Din!', 'In Bangladesh, Christmas is called Boro Din ("The Great Day") and families share sweet pitha cakes.'],
+    ['bhutan', 'BT', 'Bhutan', 27.51, 90.43, 6, 18.80, 'Merry Christmas!', 'High Himalayan peaks and clear alpine starlight guide the sleigh gently over Bhutan.'],
+    ['nepal', 'NP', 'Nepal', 28.39, 84.12, 5.75, 19.00, 'Christmas Ko Shubhakamana!', 'Santa climbs smoothly past the snowy summits of the Himalayas on his flight across Nepal.'],
+    ['india', 'IN', 'India', 20.59, 78.96, 5.5, 19.25, 'Shubh Krisamas!', 'Homes across India hang glowing paper Christmas stars, decorate mango or banana trees and share sweet treats.'],
+    ['sri-lanka', 'LK', 'Sri Lanka', 7.87, 80.77, 5.5, 19.45, 'Subha Naththalak Wewa!', 'Festive fireworks and rich spiced Christmas cake fill warm coastal nights across Sri Lanka.'],
+    ['maldives', 'MV', 'Maldives', 3.20, 73.22, 5, 19.65, 'Merry Christmas!', 'Turquoise lagoons reflect the sleigh\'s golden stardust trail across the coral atolls of the Maldives.'],
+    ['pakistan', 'PK', 'Pakistan', 30.38, 69.35, 5, 19.85, 'Bara Din Mubarak!', 'Bright star lanterns and colourful fairy lights decorate homes and bakeries across Pakistan.'],
+    ['kazakhstan', 'KZ', 'Kazakhstan', 48.02, 66.92, 5, 20.10, 'Zhana Zhyl Qutty Bolsyn!', 'Crisp snowy plains across Kazakhstan give the reindeer a swift winter tailwind.'],
+    ['uzbekistan', 'UZ', 'Uzbekistan', 41.38, 64.59, 5, 20.30, 'Yangi Yilingiz Bilan!', 'Blue-tiled domes shimmer under winter moonlight as Santa\'s sleigh glides over Uzbekistan.'],
+    ['afghanistan', 'AF', 'Afghanistan', 33.94, 67.71, 4.5, 20.50, 'Merry Christmas!', 'Snow-dusted mountain ridges guide the sleigh westward across the high winter night sky.'],
+    ['iran', 'IR', 'Iran', 32.43, 53.69, 3.5, 20.75, 'Christmas Mobarak!', 'Clear winter stars over the mountains illuminate the sleigh\'s path toward the Arabian Peninsula.'],
+    ['oman', 'OM', 'Oman', 21.47, 55.98, 4, 20.95, 'Eid Milad Majid!', 'Warm coastal winds and quiet desert dunes stretch out beneath Rudolph\'s glowing red nose in Oman.'],
+    ['uae', 'AE', 'United Arab Emirates', 23.42, 53.85, 4, 21.10, 'Eid Milad Majid!', 'The sleigh swoops gracefully past glittering desert skyscrapers and festive winter markets in the UAE.'],
+    ['qatar', 'QA', 'Qatar', 25.35, 51.18, 3, 21.25, 'Eid Milad Majid!', 'Golden waterfront lights sparkle along the coast as Santa sweeps over Qatar.'],
+    ['bahrain', 'BH', 'Bahrain', 26.07, 50.56, 3, 21.38, 'Eid Milad Majid!', 'Island bridges and festive lanterns light the calm night waters around Bahrain.'],
+    ['saudi-arabia', 'SA', 'Saudi Arabia', 23.89, 45.08, 3, 21.52, 'Eid Milad Majid!', 'Wide starlit desert skies give the sleigh an effortless high-speed glide across Saudi Arabia.'],
+    ['kuwait', 'KW', 'Kuwait', 29.31, 47.48, 3, 21.65, 'Eid Milad Majid!', 'Cool winter breezes off the gulf carry sleigh-bell echoes across Kuwait.'],
+    ['iraq', 'IQ', 'Iraq', 33.22, 43.68, 3, 21.78, 'Eid Milad Majid!', 'Ancient river valleys shimmer in quiet moonlight as Santa\'s sleigh heads north toward the Caucasus.'],
+    ['azerbaijan', 'AZ', 'Azerbaijan', 40.14, 47.58, 4, 21.92, 'Yeni Iliniz Mubarek!', 'Festive winter fairs and glowing lights line the Caspian coast of Azerbaijan.'],
+    ['armenia', 'AM', 'Armenia', 40.07, 45.04, 4, 22.02, 'Shnorhavor Surb Tsnund!', 'Snowy mountain slopes and warm family feasts welcome the festive season across Armenia.'],
+    ['georgia', 'GE', 'Georgia', 42.32, 43.36, 4, 22.12, 'Gilotsavt Shobas!', 'In Georgia, families craft traditional chichilaki wooden Christmas trees curled from hazel branches.'],
+
+    // Band 4: Eastern Europe & East/Southern Africa (+3 to +2, ONE clean North -> South sweep!)
+    ['russia', 'RU', 'Russia', 61.52, 60.00, 3, 22.24, 'S Rozhdestvom!', 'Sparkling snow blankets pine forests and glittering ice rinks across Russia as Santa enters Europe.'],
+    ['finland', 'FI', 'Finland', 64.96, 25.75, 2, 22.34, 'Hyvaa Joulua!', 'Finland\'s snowy Arctic Circle forests are home to real reindeer herds and flickering candlelit snow lanterns.'],
+    ['estonia', 'EE', 'Estonia', 58.60, 25.01, 2, 22.43, 'Haid Joula!', 'Medieval town squares in Estonia glow with wooden market stalls, spiced gingerbread and tall fir trees.'],
+    ['latvia', 'LV', 'Latvia', 56.88, 24.60, 2, 22.52, 'Priecigus Ziemassvetkus!', 'Latvia proudly celebrates centuries of decorated evergreen Christmas trees and winter folk songs.'],
+    ['lithuania', 'LT', 'Lithuania', 55.17, 23.88, 2, 22.61, 'Linksmu Kaledu!', 'Families in Lithuania gather for a traditional twelve-dish Christmas Eve supper called Kucios.'],
+    ['belarus', 'BY', 'Belarus', 53.71, 27.95, 3, 22.70, 'Z Kalyadami!', 'Snow-frosted birch forests shimmer beneath the sleigh as Santa glides south over Belarus.'],
+    ['ukraine', 'UA', 'Ukraine', 48.38, 31.17, 2, 22.79, 'Z Rizdvom Khrystovym!', 'Traditional spider-web ornaments for good luck and joyful Koliadky carols brighten Christmas in Ukraine.'],
+    ['moldova', 'MD', 'Moldova', 47.41, 28.37, 2, 22.88, 'Craciun Fericit!', 'Groups of carollers carry glowing paper stars from house to house across Moldova.'],
+    ['romania', 'RO', 'Romania', 45.94, 24.97, 2, 22.97, 'Craciun Fericit!', 'Children in Romania sing Steaua ("The Star") carols and enjoy sweet walnut-swirled cozonac bread.'],
+    ['bulgaria', 'BG', 'Bulgaria', 42.73, 25.49, 2, 23.06, 'Vesela Koleda!', 'In Bulgaria, families bake a lucky coin inside festive Christmas Eve bread for the year ahead.'],
+    ['greece', 'GR', 'Greece', 39.07, 21.82, 2, 23.15, 'Kala Christougenna!', 'Alongside Christmas trees, Greek homes and harbours illuminate miniature wooden boats called karavakia.'],
+    ['turkey', 'TR', 'Turkey', 38.96, 35.24, 3, 23.24, 'Mutlu Yillar!', 'Winter snow dusts the valleys of Anatolia where the historical legend of Saint Nicholas began.'],
+    ['cyprus', 'CY', 'Cyprus', 35.13, 33.43, 2, 23.33, 'Kala Christougenna!', 'Sweet honey-dipped melomakarona biscuits scent warm coastal homes across Cyprus.'],
+    ['jordan', 'JO', 'Jordan', 30.59, 36.24, 3, 23.42, 'Eid Milad Majid!', 'Lanterns glow over rose-red sandstone canyons as Santa\'s sleigh sweeps smoothly south over Jordan.'],
+    ['egypt', 'EG', 'Egypt', 26.82, 30.80, 2, 23.51, 'Eid Milad Saeed!', 'Santa flies silently past the ancient pyramids under crystal-clear desert starlight in Egypt.'],
+    ['sudan', 'SD', 'Sudan', 12.86, 30.22, 2, 23.60, 'Eid Milad Saeed!', 'Following the silver ribbon of the Nile, the reindeer soar smoothly southward through warm night air.'],
+    ['ethiopia', 'ET', 'Ethiopia', 9.15, 40.49, 3, 23.69, 'Melkam Genna!', 'Highland candlelit processions and joyful songs fill festive evenings across Ethiopia.'],
+    ['kenya', 'KE', 'Kenya', -0.02, 37.91, 3, 23.78, 'Krismasi Njema!', 'Families in Kenya decorate cypress trees with colourful ribbons and celebrate with big community feasts.'],
+    ['tanzania', 'TZ', 'Tanzania', -6.37, 34.89, 3, 23.87, 'Krismasi Njema!', 'Under sparkling equatorial stars, Santa glides past snow-capped Kilimanjaro on his way across Tanzania.'],
+    ['mozambique', 'MZ', 'Mozambique', -18.67, 35.53, 2, 23.95, 'Feliz Natal!', 'Warm Indian Ocean breezes greet the sleigh along Mozambique\'s long starlit coastline.'],
+    ['madagascar', 'MG', 'Madagascar', -18.77, 46.87, 3, 24.03, 'Tratra ny Krismasy!', 'Families in Madagascar celebrate summer Christmas with lively choir songs and colourful holiday outfits.'],
+    ['south-africa', 'ZA', 'South Africa', -30.56, 22.94, 2, 24.10, 'Geseende Kersfees!', 'In South Africa\'s warm summer night, families enjoy open-air carols by candlelight and festive braais.'],
+
+    // Band 5: West Africa & Continental Europe (+2/+1/0, ONE clean South -> North sweep!)
+    ['namibia', 'NA', 'Namibia', -22.96, 18.49, 2, 24.16, 'Geseende Kersfees!', 'Vast starry desert skies above Namibia give Rudolph a dazzling view as the sleigh turns north.'],
+    ['botswana', 'BW', 'Botswana', -22.33, 24.68, 2, 24.19, 'Masego a Keresemose!', 'Families across Botswana gather under summer stars for cheerful songs and festive feasts.'],
+    ['zimbabwe', 'ZW', 'Zimbabwe', -19.02, 29.15, 2, 24.22, 'Kisimusi Yakanaka!', 'Warm music and shared neighbourly dinners fill Christmas morning across Zimbabwe.'],
+    ['zambia', 'ZM', 'Zambia', -13.13, 27.85, 2, 24.25, 'Kilisimasi Yabwino!', 'Joyful choirs and bright festive decorations light up towns and villages throughout Zambia.'],
+    ['angola', 'AO', 'Angola', -11.20, 17.87, 1, 24.28, 'Feliz Natal!', 'Coastal breezes and colourful family gatherings welcome Father Christmas across Angola.'],
+    ['dr-congo', 'CD', 'DR Congo', -4.04, 21.76, 1, 24.31, 'Joyeux Noel!', 'Lively music and midnight choir harmonies ring out across the heart of central Africa.'],
+    ['cameroon', 'CM', 'Cameroon', 7.37, 12.35, 1, 24.34, 'Joyeux Noel & Merry Christmas!', 'Children in Cameroon celebrate with bright holiday clothes, parades and sweet festive treats.'],
+    ['nigeria', 'NG', 'Nigeria', 9.08, 8.68, 1, 24.37, 'Merry Christmas!', 'Families across Nigeria celebrate with joyous music, vibrant fireworks and abundant jollof feasts.'],
+    ['ghana', 'GH', 'Ghana', 7.95, -1.02, 0, 24.40, 'Afehyia Pa!', 'Drumming, colourful parades and decorated palm trees make Christmas sparkle across Ghana.'],
+    ['cote-divoire', 'CI', 'Cote d\'Ivoire', 7.54, -5.55, 0, 24.43, 'Joyeux Noel!', 'Illuminated avenues and cheerful family gatherings welcome Santa across Cote d\'Ivoire.'],
+    ['senegal', 'SN', 'Senegal', 14.50, -14.45, 0, 24.46, 'Joyeux Noel!', 'Lantern processions called fanals light up the Atlantic night skies of Senegal.'],
+    ['morocco', 'MA', 'Morocco', 31.79, -7.09, 1, 24.49, 'Joyeux Noel!', 'Santa glides over the snow-dusted Atlas Mountains as the sleigh crosses into Europe.'],
+    ['portugal', 'PT', 'Portugal', 39.40, -8.22, 0, 24.52, 'Feliz Natal!', 'In Portugal, families enjoy Consoada supper and sweet golden rabanadas on Christmas Eve.'],
+    ['spain', 'ES', 'Spain', 40.46, -3.75, 1, 24.55, 'Feliz Navidad!', 'Families across Spain share crispy turron nougat and polvorones after Nochebuena dinner.'],
+    ['france', 'FR', 'France', 46.23, 2.21, 1, 24.58, 'Joyeux Noel!', 'Children in France place polished shoes by the hearth for Pere Noel to fill with toys and treats.'],
+    ['switzerland', 'CH', 'Switzerland', 46.82, 8.23, 1, 24.61, 'Frohe Weihnachten!', 'Snowy alpine chalets and flickering real candles light up Christmas Eve across Switzerland.'],
+    ['italy', 'IT', 'Italy', 41.87, 12.57, 1, 24.64, 'Buon Natale!', 'Babbo Natale glides over terracotta rooftops while families enjoy sweet panettone and pandoro cakes.'],
+    ['malta', 'MT', 'Malta', 35.94, 14.38, 1, 24.67, 'Il-Milied it-Tajjeb!', 'Honey-ring qaghaq tal-ghasel pastries and intricate cribs brighten Malta\'s limestone streets.'],
+    ['croatia', 'HR', 'Croatia', 45.10, 15.20, 1, 24.70, 'Sretan Bozic!', 'Advent lanterns, spiced fritule doughnuts and snowy parks sparkle across Croatia.'],
+    ['slovenia', 'SI', 'Slovenia', 46.15, 14.99, 1, 24.73, 'Vesel Bozic!', 'Sweet walnut potica rolls and glowing alpine lights welcome Santa across Slovenia.'],
+    ['austria', 'AT', 'Austria', 47.52, 14.55, 1, 24.76, 'Frohe Weihnachten!', 'Austria is the birthplace of Silent Night, with snow-blanketed Alps sparkling below the sleigh.'],
+    ['hungary', 'HU', 'Hungary', 47.16, 19.50, 1, 24.79, 'Boldog Karacsonyt!', 'Hungarian Christmas trees are decorated with foil-wrapped szaloncukor sweets and warm twinkling lights.'],
+    ['slovakia', 'SK', 'Slovakia', 48.67, 19.70, 1, 24.81, 'Vesele Vianoce!', 'Snowy mountain villages in Slovakia welcome Christmas Eve with honey wafers and carols.'],
+    ['czech-republic', 'CZ', 'Czech Republic', 49.82, 15.47, 1, 24.83, 'Vesele Vanoce!', 'Families in the Czech Republic bake dozens of varieties of vanocni cukrovi festive biscuits.'],
+    ['poland', 'PL', 'Poland', 51.92, 19.15, 1, 24.85, 'Wesolych Swiat!', 'In Poland, Christmas Eve dinner begins the moment the very first star appears in the evening sky.'],
+    ['germany', 'DE', 'Germany', 51.17, 10.45, 1, 24.87, 'Frohe Weihnachten!', 'Germany gave the world classic Christmas markets, spiced lebkuchen gingerbread and indoor evergreen trees.'],
+    ['belgium', 'BE', 'Belgium', 50.50, 4.47, 1, 24.89, 'Joyeux Noel & Vrolijk Kerstfeest!', 'Warm waffles, rich chocolate and winter carousels sparkle across Belgium on Christmas Eve.'],
+    ['netherlands', 'NL', 'Netherlands', 52.13, 5.29, 1, 24.91, 'Vrolijk Kerstfeest!', 'Canal bridges twinkle with winter fairy lights as Santa\'s sleigh sweeps cleanly across the Netherlands.'],
+    ['denmark', 'DK', 'Denmark', 56.26, 9.50, 1, 24.93, 'Glaedelig Jul!', 'Families in Denmark dance hand-in-hand around the Christmas tree and hunt for the lucky almond in risalamande.'],
+    ['sweden', 'SE', 'Sweden', 60.13, 18.64, 1, 24.95, 'God Jul!', 'Glowing window stars and saffron-scented Lussekatter buns fill snowy Sweden with cosy warmth.'],
+    ['norway', 'NO', 'Norway', 60.47, 8.47, 1, 24.97, 'God Jul!', 'In Norway, children leave a warm bowl of rice porridge for the friendly barn elf Julenissen.'],
+
+    // Band 6: UK, Ireland & North Atlantic (UTC+0 to -2)
+    ['united-kingdom', 'GB', 'United Kingdom', 54.50, -2.50, 0, 25.05, 'Happy Christmas!', 'Across the United Kingdom, stockings hang by the chimney and warm mince pies and carrots await Rudolph.'],
+    ['ireland', 'IE', 'Ireland', 53.41, -8.24, 0, 25.25, 'Nollaig Shona Duit!', 'Families in Ireland light a welcoming candle in the front window on Christmas Eve night.'],
+    ['iceland', 'IS', 'Iceland', 64.96, -19.02, 0, 25.50, 'Gledileg Jol!', 'Iceland\'s Jolabokaflod tradition sees families exchange books on Christmas Eve and read with hot chocolate.'],
+    ['greenland', 'GL', 'Greenland', 71.71, -42.60, -2, 26.35, 'Juullimi Pilluarit!', 'Shining orange star lamps hang in windows across Greenland beneath dancing Arctic northern lights.'],
+
+    // Band 7: South America, Caribbean, Central & North America (-3 to -6)
+    ['brazil', 'BR', 'Brazil', -14.24, -51.93, -3, 27.30, 'Feliz Natal!', 'Papai Noel glides through warm summer night air over glittering trees and lively family suppers in Brazil.'],
+    ['uruguay', 'UY', 'Uruguay', -32.52, -55.77, -3, 27.50, 'Feliz Navidad!', 'Coastal skies over Uruguay burst with festive midnight fireworks as families celebrate outdoors.'],
+    ['argentina', 'AR', 'Argentina', -38.42, -63.62, -3, 27.70, 'Feliz Navidad!', 'Families in Argentina enjoy warm Nochebuena dinners and release glowing paper globos sky lanterns.'],
+    ['paraguay', 'PY', 'Paraguay', -23.44, -58.44, -3, 27.90, 'Feliz Navidad!', 'Sweet floral scents of coconut blossom fill festive Pesebre nativity displays across Paraguay.'],
+    ['chile', 'CL', 'Chile', -35.68, -71.54, -3, 28.10, 'Feliz Navidad!', 'Viejito Pascuero swoops along the towering Andes mountains while families share spiced pan de pascua.'],
+    ['bolivia', 'BO', 'Bolivia', -16.29, -63.59, -4, 28.40, 'Feliz Navidad!', 'High Andean skies sparkle over colourful festive parades and warm picana stew in Bolivia.'],
+    ['peru', 'PE', 'Peru', -9.19, -75.02, -5, 29.25, 'Feliz Navidad!', 'Families in Peru sip rich spiced hot chocolate with paneton cake as midnight bells ring out.'],
+    ['ecuador', 'EC', 'Ecuador', -1.83, -78.18, -5, 29.40, 'Feliz Navidad!', 'Colourful Pase del Nino parades and sweet pristiños pastries brighten Christmas across Ecuador.'],
+    ['colombia', 'CO', 'Colombia', 4.57, -74.30, -5, 29.55, 'Feliz Navidad!', 'Millions of glowing candles and paper lanterns turn Colombia into a magical wonderland every December.'],
+    ['venezuela', 'VE', 'Venezuela', 6.42, -66.59, -4, 29.70, 'Feliz Navidad!', 'Cheerful gaita music and delicious wrapped hallacas bring families together across Venezuela.'],
+    ['panama', 'PA', 'Panama', 8.54, -80.78, -5, 29.85, 'Feliz Navidad!', 'Twinkling festive floats and tropical breezes welcome Santa as the sleigh enters Central America.'],
+    ['costa-rica', 'CR', 'Costa Rica', 9.75, -83.75, -6, 30.22, 'Feliz Navidad!', 'Families in Costa Rica decorate cypress wreaths with bright red coffee berries and share homemade tamales.'],
+    ['nicaragua', 'NI', 'Nicaragua', 12.87, -85.21, -6, 30.36, 'Feliz Navidad!', 'Starlit volcanoes and cheerful family music greet the reindeer across Nicaragua.'],
+    ['honduras', 'HN', 'Honduras', 15.20, -86.24, -6, 30.50, 'Feliz Navidad!', 'Warm cinnamon torrejas and midnight fireworks light up Christmas Eve across Honduras.'],
+    ['el-salvador', 'SV', 'El Salvador', 13.79, -88.90, -6, 30.64, 'Feliz Navidad!', 'Families gather under starry skies with festive sparklers and cheerful holiday feasts in El Salvador.'],
+    ['guatemala', 'GT', 'Guatemala', 15.78, -90.23, -6, 30.78, 'Feliz Navidad!', 'Pine-needle carpets, lanterns and colourful holiday processions welcome Santa across Guatemala.'],
+    ['belize', 'BZ', 'Belize', 17.19, -88.50, -6, 30.92, 'Merry Christmas!', 'Joyful Bram street music and sweet black fruitcake celebrate Christmas across Belize.'],
+    ['mexico', 'MX', 'Mexico', 23.63, -102.55, -6, 31.08, 'Feliz Navidad!', 'Las Posadas processions, star-shaped pinatas and scarlet poinsettias fill plazas across Mexico.'],
+    ['cuba', 'CU', 'Cuba', 21.52, -77.78, -5, 31.24, 'Feliz Navidad!', 'Warm island breezes and bright festive parades light up Nochebuena across Cuba.'],
+    ['jamaica', 'JM', 'Jamaica', 18.11, -77.30, -5, 31.38, 'Merry Christmas!', 'Lively Grand Market festivals, sorrel drinks and spiced fruitcake make Christmas shine in Jamaica.'],
+    ['dominican-republic', 'DO', 'Dominican Republic', 18.74, -70.16, -4, 31.52, 'Feliz Navidad!', 'Bright fairy lights and cheerful aguinaldo carols fill warm Caribbean nights in the Dominican Republic.'],
+    ['bahamas', 'BS', 'Bahamas', 25.03, -77.40, -5, 31.66, 'Merry Christmas!', 'Colourful Junkanoo costumes, cowbells and drums prepare to celebrate across the islands of the Bahamas.'],
+    ['united-states', 'US', 'United States', 39.83, -98.58, -5, 32.10, 'Merry Christmas!', 'From snowy northern rooftops to palm-lined coasts, cookies and milk await Santa across the United States.'],
+    ['canada', 'CA', 'Canada', 56.13, -106.35, -5, 32.65, 'Merry Christmas & Joyeux Noel!', 'Canadian postal elves answer millions of children\'s letters addressed to Santa at postcode H0H 0H0.'],
+
+    // Band 8: Final Pacific Sweep (-11) & Return to North Pole
+    ['american-samoa', 'AS', 'American Samoa', -14.27, -170.13, -11, 35.40, 'Manuia le Kerisimasi!', 'Sitting in UTC-11, American Samoa is the very last country on Earth to welcome Christmas morning.'],
+    ['north-pole', '', 'North Pole', 84.50, 0.00, 0, 36.00, 'Ho Ho Ho! Mission Complete!', 'After delivering over two billion gifts around the globe before 5:00 AM everywhere, Santa parks the sleigh for hot cocoa.']
   ];
 
-  /* ── Prep Test-Flight Waypoints (indices in STOPS for smooth pre-Dec 24 loop) ─ */
-  const PREP_CIRCUIT_IDS = ['north-pole', 'rovaniemi', 'london', 'reykjavik', 'toronto', 'anchorage', 'tokyo', 'sydney'];
+  const STOPS = RAW_STOPS.map(function (r) {
+    return {
+      id: r[0],
+      iso: r[1],
+      country: r[2],
+      flag: isoToFlag(r[1]),
+      lat: r[3],
+      lng: r[4],
+      utcOffset: r[5],
+      eveHour: r[6],
+      greeting: r[7],
+      fact: r[8]
+    };
+  });
 
-  /* ── Mrs Claus Hourly Schedule (UTC 0..23) ─────────────────────────────── */
+  /* ── Prep Test-Flight Waypoints (country IDs for smooth pre-Dec 24 loop) ─ */
+  const PREP_CIRCUIT_IDS = ['north-pole', 'finland', 'norway', 'united-kingdom', 'iceland', 'greenland', 'canada', 'japan', 'australia'];
+
+  /* ── IANA Timezone -> Visitor Country ISO-2 Lookup ─────────────────────── */
+  const IANA_TO_ISO = {
+    'Europe/London': 'GB', 'Europe/Belfast': 'GB', 'Europe/Guernsey': 'GB', 'Europe/Jersey': 'GB', 'Europe/Isle_of_Man': 'GB',
+    'Europe/Dublin': 'IE', 'Atlantic/Reykjavik': 'IS', 'America/Nuuk': 'GL', 'America/Godthab': 'GL',
+    'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Rome': 'IT', 'Europe/Madrid': 'ES', 'Europe/Lisbon': 'PT',
+    'Europe/Amsterdam': 'NL', 'Europe/Brussels': 'BE', 'Europe/Zurich': 'CH', 'Europe/Vienna': 'AT',
+    'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Copenhagen': 'DK', 'Europe/Helsinki': 'FI',
+    'Europe/Warsaw': 'PL', 'Europe/Prague': 'CZ', 'Europe/Budapest': 'HU', 'Europe/Bratislava': 'SK',
+    'Europe/Zagreb': 'HR', 'Europe/Ljubljana': 'SI', 'Europe/Malta': 'MT', 'Europe/Bucharest': 'RO',
+    'Europe/Sofia': 'BG', 'Europe/Athens': 'GR', 'Europe/Istanbul': 'TR', 'Europe/Kyiv': 'UA', 'Europe/Kiev': 'UA',
+    'Europe/Minsk': 'BY', 'Europe/Chisinau': 'MD', 'Europe/Tallinn': 'EE', 'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT',
+    'Europe/Moscow': 'RU', 'Asia/Yekaterinburg': 'RU', 'Asia/Novosibirsk': 'RU', 'Asia/Vladivostok': 'RU',
+    'Asia/Nicosia': 'CY', 'Asia/Amman': 'JO', 'Africa/Cairo': 'EG', 'Africa/Johannesburg': 'ZA',
+    'Africa/Nairobi': 'KE', 'Africa/Lagos': 'NG', 'Africa/Accra': 'GH', 'Africa/Casablanca': 'MA',
+    'Africa/Addis_Ababa': 'ET', 'Africa/Dar_es_Salaam': 'TZ', 'Africa/Windhoek': 'NA', 'Africa/Maputo': 'MZ',
+    'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'Asia/Qatar': 'QA', 'Asia/Bahrain': 'BH', 'Asia/Kuwait': 'KW',
+    'Asia/Muscat': 'OM', 'Asia/Baghdad': 'IQ', 'Asia/Tehran': 'IR', 'Asia/Baku': 'AZ', 'Asia/Yerevan': 'AM', 'Asia/Tbilisi': 'GE',
+    'Asia/Karachi': 'PK', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Asia/Colombo': 'LK', 'Asia/Kathmandu': 'NP',
+    'Asia/Dhaka': 'BD', 'Asia/Thimphu': 'BT', 'Indian/Maldives': 'MV', 'Asia/Almaty': 'KZ', 'Asia/Tashkent': 'UZ', 'Asia/Kabul': 'AF',
+    'Asia/Yangon': 'MM', 'Asia/Bangkok': 'TH', 'Asia/Ho_Chi_Minh': 'VN', 'Asia/Phnom_Penh': 'KH', 'Asia/Vientiane': 'LA',
+    'Asia/Kuala_Lumpur': 'MY', 'Asia/Singapore': 'SG', 'Asia/Jakarta': 'ID', 'Asia/Makassar': 'ID', 'Asia/Jayapura': 'ID',
+    'Asia/Dili': 'TL', 'Asia/Manila': 'PH', 'Asia/Taipei': 'TW', 'Asia/Shanghai': 'CN', 'Asia/Hong_Kong': 'CN',
+    'Asia/Ulaanbaatar': 'MN', 'Asia/Seoul': 'KR', 'Asia/Tokyo': 'JP',
+    'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU', 'Australia/Adelaide': 'AU', 'Australia/Hobart': 'AU',
+    'Pacific/Auckland': 'NZ', 'Pacific/Fiji': 'FJ', 'Pacific/Apia': 'WS', 'Pacific/Tongatapu': 'TO',
+    'Pacific/Efate': 'VU', 'Pacific/Port_Moresby': 'PG', 'Pacific/Kiritimati': 'KI', 'Pacific/Tarawa': 'KI', 'Pacific/Pago_Pago': 'AS',
+    'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US',
+    'America/Phoenix': 'US', 'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Detroit': 'US',
+    'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA', 'America/Halifax': 'CA', 'America/St_Johns': 'CA',
+    'America/Mexico_City': 'MX', 'America/Cancun': 'MX', 'America/Tijuana': 'MX',
+    'America/Sao_Paulo': 'BR', 'America/Manaus': 'BR', 'America/Fortaleza': 'BR', 'America/Recife': 'BR',
+    'America/Argentina/Buenos_Aires': 'AR', 'America/Buenos_Aires': 'AR', 'America/Montevideo': 'UY',
+    'America/Santiago': 'CL', 'America/Asuncion': 'PY', 'America/La_Paz': 'BO', 'America/Lima': 'PE',
+    'America/Guayaquil': 'EC', 'America/Bogota': 'CO', 'America/Caracas': 'VE', 'America/Panama': 'PA',
+    'America/Costa_Rica': 'CR', 'America/Managua': 'NI', 'America/Tegucigalpa': 'HN', 'America/El_Salvador': 'SV',
+    'America/Guatemala': 'GT', 'America/Belize': 'BZ', 'America/Havana': 'CU', 'America/Jamaica': 'JM',
+    'America/Santo_Domingo': 'DO', 'America/Nassau': 'BS'
+  };
+
+  /* ── Mrs Claus Hourly Schedule ─────────────────────────────────────────── */
   const MRS_CLAUS_SCHEDULE = [
     { zone: 'Bakery & Cocoa Wing', temp: 'Oven: 190\u00B0C', activity: 'Baking cinnamon mince pies for the night shift', detail: 'Tucking warm spiced mince pies into Santa\'s thermos basket and checking the gingerbread house roof.' },
-    { zone: 'Flight Desk', temp: 'Aurora: Strong', activity: 'Checking Arctic wind maps with Head Elf Bernard', detail: 'Reviewing snow-cloud radar over Lapland, the North Atlantic and the Pacific islands.' },
+    { zone: 'Flight Desk', temp: 'Aurora: Strong', activity: 'Checking Arctic wind maps with Head Elf Bernard', detail: 'Reviewing snow-cloud radar over the Arctic Circle, the North Atlantic and the Pacific islands.' },
     { zone: 'Reindeer Barn', temp: 'Barn: Cosy 12\u00B0C', activity: 'Brushing Rudolph\'s harness and polishing sleigh bells', detail: 'Making sure every brass bell rings true and every reindeer blanket is freshly fluffed.' },
     { zone: 'Gift Wrap Hall', temp: 'Ribbon Stock: 99%', activity: 'Inspecting golden bows and velvet gift tags', detail: 'Spotting hand-written wishes from children around the world and double-checking fragile parcels.' },
     { zone: 'Cosy Kitchen', temp: 'Kettle: Boiling', activity: 'Stirring a giant cauldron of marshmallow hot cocoa', detail: 'Pouring steaming mugs for elves rotating off the midnight toy-assembly shift.' },
@@ -126,10 +298,17 @@
   ];
 
   /* ── Mutable Runtime State ─────────────────────────────────────────────── */
+  let testDateOverride = null;
   let simMode = false;
-  let simHour = 0.0; // 0..26 (hours since Dec 24 10:00 UTC)
-  let simAutoPlay = false;
-  let inspectedStopId = 'london';
+  let simHour = 10.20; // hours since Dec 24 00:00 UTC (10.20 .. 36.00)
+  let routePreviewActive = false;
+  let routePreviewPaused = false;
+  let routePreviewSpeed = 'calm'; // 'calm' (~1.4s/country) | 'brisk' (~0.55s/country)
+  let previewCursor = 0; // fractional index into STOPS (0 .. STOPS.length - 1)
+  let lastPreviewTs = 0;
+  let previewTimerId = null;
+
+  let inspectedStopId = 'united-kingdom';
   let userPinnedInspector = false;
   let selectedTreat = 'carrot';
   let snacksFed = 0;
@@ -139,7 +318,52 @@
   let snowEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let currentState = null;
 
-  /* ── Web Audio API Festive Soundboard (Zero External Audio Files) ──────── */
+  /* ── Clock & Visitor Country Detection ─────────────────────────────────── */
+  function getNow() {
+    return testDateOverride ? new Date(testDateOverride.getTime()) : new Date();
+  }
+
+  function detectVisitorLocation(now) {
+    let tz = '';
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch (e) {}
+    const utcOffset = -now.getTimezoneOffset() / 60;
+    let iso = IANA_TO_ISO[tz] || '';
+
+    let stopIdx = -1;
+    if (iso) {
+      for (let i = 0; i < STOPS.length; i++) {
+        if (STOPS[i].iso === iso) {
+          stopIdx = i;
+          break;
+        }
+      }
+    }
+
+    if (stopIdx === -1) {
+      let bestDiff = Infinity;
+      for (let j = 0; j < STOPS.length - 1; j++) {
+        const diff = Math.abs(STOPS[j].utcOffset - utcOffset);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          stopIdx = j;
+        }
+      }
+      if (stopIdx >= 0) iso = STOPS[stopIdx].iso;
+    }
+
+    const stop = stopIdx >= 0 ? STOPS[stopIdx] : getStopById('united-kingdom');
+    return {
+      tz: tz || 'Local Time',
+      iso: stop.iso || 'GB',
+      country: stop.country,
+      utcOffset: utcOffset,
+      stopIndex: stopIdx >= 0 ? stopIdx : getStopIndexById('united-kingdom')
+    };
+  }
+
+  /* ── Web Audio API UI SFX (Fallback + UI Chimes/Crunches) ──────────────── */
   let audioCtx = null;
   let fireplaceNodes = null;
   let fireplaceTimer = null;
@@ -184,7 +408,7 @@
     }
     const btn = document.getElementById('st-fireplace-btn');
     if (btn) {
-      btn.classList.remove('active');
+      btn.classList.remove('active', 'is-playing');
       btn.setAttribute('aria-pressed', 'false');
     }
   }
@@ -220,7 +444,7 @@
 
       const btn = document.getElementById('st-fireplace-btn');
       if (btn) {
-        btn.classList.add('active');
+        btn.classList.add('active', 'is-playing');
         btn.setAttribute('aria-pressed', 'true');
       }
       showToast('Cosy North Pole fireplace crackling');
@@ -419,6 +643,14 @@
     return mins ? 'UTC' + sign + hrs + ':' + pad2(mins) : 'UTC' + sign + hrs;
   }
 
+  function formatLocalDeliveryWindow(stop) {
+    if (!stop.iso) return 'Mission complete';
+    const localH = stop.eveHour + stop.utcOffset - 24;
+    const hrs = Math.max(0, Math.min(4, Math.floor(localH)));
+    const mins = Math.max(0, Math.min(59, Math.round((localH - hrs) * 60)));
+    return pad2(hrs) + ':' + pad2(mins) + ' local (Dec 25)';
+  }
+
   function getLocalTimeForOffset(nowDate, utcOffset) {
     const utcMs = nowDate.getTime() + nowDate.getTimezoneOffset() * 60000;
     const target = new Date(utcMs + utcOffset * 3600000);
@@ -449,13 +681,20 @@
     return 0;
   }
 
-  /* ── Real Date / Timezone Engine ───────────────────────────────────────── */
+  /* ── Real Date / Timezone Engine + Dec 24 Midnight Guard ───────────────── */
   function computeState(now) {
+    const visitor = detectVisitorLocation(now);
     const year = now.getUTCFullYear();
-    const eveStart = Date.UTC(year, 11, 24, 10, 0, 0); // Dec 24 10:00 UTC
-    const eveEnd = Date.UTC(year, 11, 25, 12, 0, 0);   // Dec 25 12:00 UTC
+    const dec24MidnightUtc = Date.UTC(year, 11, 24, 0, 0, 0);
     const nowMs = now.getTime();
-    const isLiveEve = nowMs >= eveStart && nowMs <= eveEnd;
+    const rawEveHour = (nowMs - dec24MidnightUtc) / 3600000; // 0 = Dec 24 00:00 UTC, 36 = Dec 25 12:00 UTC
+
+    const localMonth = now.getMonth();
+    const localDate = now.getDate();
+    const localHour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+    const isVisitorDec24 = (localMonth === 11 && localDate === 24);
+    const isVisitorDec25 = (localMonth === 11 && localDate === 25);
+    const isLiveEve = isVisitorDec24 || isVisitorDec25 || (rawEveHour >= 0 && rawEveHour <= 36.5);
 
     let currentStop;
     let prevStop;
@@ -465,28 +704,26 @@
     let lng = 0;
     let visitedIsos = [];
     let visitedStopIds = [];
-    let activeHour = 0;
+    let activeHour = 10.20;
     let presents = 0;
     let mincePies = 0;
     let carrots = 0;
+    let midnightGuardActive = false;
 
-    if (simMode || isLiveEve) {
-      activeHour = simMode ? simHour : (nowMs - eveStart) / 3600000;
-      activeHour = Math.max(0, Math.min(26, activeHour));
-
-      let curIdx = 0;
-      for (let i = 0; i < STOPS.length; i++) {
-        if (activeHour >= STOPS[i].eveHour) {
-          curIdx = i;
-        }
-      }
+    if (routePreviewActive) {
+      // Smooth country-by-country planned route tour (~1.4s/country Calm, ~0.55s/country Brisk)
+      const maxIdx = STOPS.length - 1;
+      const clampedCursor = Math.max(0, Math.min(maxIdx, previewCursor));
+      const curIdx = Math.floor(clampedCursor);
+      const nextIdx = Math.min(maxIdx, curIdx + 1);
+      progressBetween = curIdx === maxIdx ? 1 : (clampedCursor - curIdx);
 
       currentStop = STOPS[curIdx];
       prevStop = STOPS[Math.max(0, curIdx - 1)];
-      nextStop = STOPS[Math.min(STOPS.length - 1, curIdx + 1)];
+      nextStop = STOPS[nextIdx];
 
-      const span = Math.max(0.01, nextStop.eveHour - currentStop.eveHour);
-      progressBetween = curIdx === STOPS.length - 1 ? 1 : Math.max(0, Math.min(1, (activeHour - currentStop.eveHour) / span));
+      activeHour = currentStop.eveHour + (nextStop.eveHour - currentStop.eveHour) * progressBetween;
+      simHour = activeHour;
 
       lat = currentStop.lat + (nextStop.lat - currentStop.lat) * progressBetween;
       lng = interpolateLng(currentStop.lng, nextStop.lng, progressBetween);
@@ -500,14 +737,97 @@
         }
       }
 
-      const frac = activeHour / 26;
+      const frac = Math.max(0, Math.min(1, (activeHour - 10.2) / (36.0 - 10.2)));
       presents = Math.floor(frac * 2400000000);
       mincePies = Math.floor(frac * 18500000);
       carrots = Math.floor(frac * 42300000) + snacksFed;
+    } else if (simMode || isLiveEve) {
+      if (simMode) {
+        activeHour = Math.max(10.20, Math.min(36.00, simHour));
+      } else {
+        // LIVE Dec 24 / Dec 25 mode
+        activeHour = rawEveHour;
+
+        // LIVE DEC 24 MIDNIGHT SAFETY GUARD:
+        // While visitor's local clock is STILL 24 December, guarantee Santa has NOT yet visited visitor's country!
+        if (isVisitorDec24 && visitor.stopIndex >= 0) {
+          const vStop = STOPS[visitor.stopIndex];
+          const eastIdx = Math.max(0, visitor.stopIndex - 1);
+          const eastStop = STOPS[eastIdx];
+          const maxSafeHour = vStop.eveHour - 0.04;
+          if (activeHour >= maxSafeHour) {
+            // Smoothly creep toward visitor's country across the final hour before midnight without crossing it
+            const preApproachStart = eastStop.eveHour;
+            const approachProgress = Math.max(0, Math.min(0.92, (localHour - 22) / 2));
+            activeHour = Math.min(maxSafeHour, preApproachStart + (vStop.eveHour - preApproachStart) * Math.max(0.15, approachProgress));
+            midnightGuardActive = true;
+          }
+        } else if (isVisitorDec25 && visitor.stopIndex >= 0) {
+          // On Dec 25 local: guarantee delivery finishes before 5:00 AM local time
+          const vStop = STOPS[visitor.stopIndex];
+          if (localHour >= 4.5 && activeHour < vStop.eveHour + 0.05) {
+            activeHour = vStop.eveHour + 0.08;
+          }
+        }
+      }
+
+      if (!simMode && activeHour < STOPS[0].eveHour) {
+        // Early Dec 24 (before 10:12 UTC Kiribati launch): staged at North Pole heading to Kiribati
+        const northPole = STOPS[STOPS.length - 1];
+        currentStop = northPole;
+        prevStop = northPole;
+        nextStop = STOPS[0];
+        progressBetween = Math.max(0, Math.min(0.85, activeHour / STOPS[0].eveHour));
+        lat = northPole.lat + (STOPS[0].lat - northPole.lat) * (progressBetween * 0.25);
+        lng = interpolateLng(northPole.lng, STOPS[0].lng, progressBetween * 0.25);
+        visitedStopIds = [];
+        visitedIsos = [];
+        presents = Math.floor(2360000000 + Math.max(0, activeHour) * 3500000);
+        mincePies = 1850 + Math.floor(Math.max(0, activeHour) * 120);
+        carrots = 4200 + Math.floor(Math.max(0, activeHour) * 240) + snacksFed;
+      } else {
+        activeHour = Math.max(STOPS[0].eveHour, Math.min(36.0, activeHour));
+        let curIdx = 0;
+        for (let i = 0; i < STOPS.length; i++) {
+          if (activeHour >= STOPS[i].eveHour) {
+            curIdx = i;
+          }
+        }
+
+        // Extra hard guarantee for Dec 24 guard: never include visitorStopIndex itself
+        if (!simMode && isVisitorDec24 && visitor.stopIndex > 0 && curIdx >= visitor.stopIndex) {
+          curIdx = visitor.stopIndex - 1;
+          midnightGuardActive = true;
+        }
+
+        currentStop = STOPS[curIdx];
+        prevStop = STOPS[Math.max(0, curIdx - 1)];
+        nextStop = STOPS[Math.min(STOPS.length - 1, curIdx + 1)];
+
+        const span = Math.max(0.01, nextStop.eveHour - currentStop.eveHour);
+        progressBetween = curIdx === STOPS.length - 1 ? 1 : Math.max(0, Math.min(0.95, (activeHour - currentStop.eveHour) / span));
+
+        lat = currentStop.lat + (nextStop.lat - currentStop.lat) * progressBetween;
+        lng = interpolateLng(currentStop.lng, nextStop.lng, progressBetween);
+
+        const isoSet = {};
+        for (let j = 0; j <= curIdx; j++) {
+          visitedStopIds.push(STOPS[j].id);
+          if (STOPS[j].iso && !isoSet[STOPS[j].iso]) {
+            isoSet[STOPS[j].iso] = true;
+            visitedIsos.push(STOPS[j].iso);
+          }
+        }
+
+        const frac = Math.max(0, Math.min(1, (activeHour - 10.2) / (36.0 - 10.2)));
+        presents = Math.floor(frac * 2400000000);
+        mincePies = Math.floor(frac * 18500000);
+        carrots = Math.floor(frac * 42300000) + snacksFed;
+      }
     } else {
-      // North Pole Prep & Reindeer Test Flight: smoothly loop Arctic & iconic waypoints
+      // Pre-Christmas North Pole Prep & Reindeer Test Flight
       const circuit = PREP_CIRCUIT_IDS.map(getStopById);
-      const cycleSeconds = 240; // 4-minute full test loop
+      const cycleSeconds = 270;
       const totalSec = (nowMs / 1000) % cycleSeconds;
       const segDur = cycleSeconds / circuit.length;
       const segIdx = Math.floor(totalSec / segDur);
@@ -520,7 +840,6 @@
       lat = currentStop.lat + (nextStop.lat - currentStop.lat) * progressBetween;
       lng = interpolateLng(currentStop.lng, nextStop.lng, progressBetween);
 
-      // Mark test-flight checkpoints visited on this lap
       const isoSet = {};
       for (let k = 0; k <= segIdx; k++) {
         visitedStopIds.push(circuit[k].id);
@@ -530,9 +849,9 @@
         }
       }
 
-      // Presents wrapped & loaded toward 2.4B Christmas target
       const dec1 = Date.UTC(year, 11, 1, 0, 0, 0);
-      let prepFrac = (nowMs - dec1) / (eveStart - dec1);
+      const dec24Launch = Date.UTC(year, 11, 24, 10, 0, 0);
+      let prepFrac = (nowMs - dec1) / (dec24Launch - dec1);
       if (prepFrac < 0 || prepFrac > 1) {
         prepFrac = 0.72 + ((nowMs / 1000) % 86400) / 86400 * 0.16;
       }
@@ -562,6 +881,12 @@
       isLiveEve: isLiveEve,
       simMode: simMode,
       simHour: activeHour,
+      routePreviewActive: routePreviewActive,
+      visitorCountryIso: visitor.iso,
+      visitorCountryName: visitor.country,
+      visitorUtcOffset: visitor.utcOffset,
+      visitorTimezone: visitor.tz,
+      midnightGuardActive: midnightGuardActive,
       stops: STOPS,
       presents: presents,
       telemetry: {
@@ -613,6 +938,50 @@
     sEl.textContent = pad2(secs);
   }
 
+  function updateVisitorBanner(state, now) {
+    const banner = document.getElementById('st-visitor-banner');
+    const textEl = document.getElementById('st-visitor-text');
+    const etaEl = document.getElementById('st-visitor-eta');
+    if (!banner || !textEl) return;
+
+    const country = state.visitorCountryName;
+    const flag = isoToFlag(state.visitorCountryIso);
+    const localMonth = now.getMonth();
+    const localDate = now.getDate();
+    const localHour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+
+    banner.classList.remove('is-approaching', 'is-delivering', 'is-delivered', 'is-preview');
+
+    if (state.routePreviewActive) {
+      banner.classList.add('is-preview');
+      const idx = getStopIndexById(state.currentStop.id) + 1;
+      textEl.textContent = 'Planned Route Preview (' + idx + ' of ' + STOPS.length + '): Watching Santa sweep smoothly country by country toward ' + flag + ' ' + country + ' and beyond.';
+      if (etaEl) etaEl.textContent = routePreviewPaused ? 'Paused' : (routePreviewSpeed === 'calm' ? 'Calm pace' : 'Brisk pace');
+      return;
+    }
+
+    if (localMonth === 11 && localDate === 24) {
+      banner.classList.add('is-approaching');
+      const minsToMidnight = Math.max(1, Math.round((24 - localHour) * 60));
+      const hrsLeft = Math.floor(minsToMidnight / 60);
+      const minsLeft = minsToMidnight % 60;
+      textEl.textContent = 'Santa hasn\'t reached ' + flag + ' ' + country + ' yet - steadily approaching! All presents arrive after midnight and before 5:00 AM your time.';
+      if (etaEl) etaEl.textContent = 'After midnight in ' + (hrsLeft > 0 ? hrsLeft + 'h ' : '') + pad2(minsLeft) + 'm';
+    } else if (localMonth === 11 && localDate === 25 && localHour < 5.0) {
+      banner.classList.add('is-delivering');
+      const minsTo5am = Math.max(1, Math.round((5 - localHour) * 60));
+      textEl.textContent = 'Santa is sweeping through ' + flag + ' ' + country + ' right now - all deliveries finish before 5:00 AM!';
+      if (etaEl) etaEl.textContent = 'Finishes before 05:00 (' + minsTo5am + 'm window left)';
+    } else if (localMonth === 11 && localDate === 25 && localHour >= 5.0) {
+      banner.classList.add('is-delivered');
+      textEl.textContent = 'Happy Christmas! Santa visited ' + flag + ' ' + country + ' overnight - all presents delivered before 5:00 AM!';
+      if (etaEl) etaEl.textContent = 'Delivered before 05:00';
+    } else {
+      textEl.textContent = 'Tracking live for ' + flag + ' ' + country + ' - Santa launches on 24 December and delivers to ' + country + ' after midnight and before 5:00 AM your time.';
+      if (etaEl) etaEl.textContent = '126 countries planned';
+    }
+  }
+
   function updateRadarUI(state, now) {
     const badge = document.getElementById('st-status-badge');
     const badgeText = document.getElementById('st-status-text');
@@ -620,7 +989,11 @@
 
     if (badge && badgeText) {
       badge.classList.remove('is-live', 'is-sim');
-      if (state.simMode) {
+      if (state.routePreviewActive) {
+        badge.classList.add('is-sim');
+        badgeText.textContent = 'Planned Route Preview: 126 Countries';
+        if (modeTag) modeTag.textContent = 'Planned Route';
+      } else if (state.simMode) {
         badge.classList.add('is-sim');
         badgeText.textContent = 'Time-Travel Simulator: Christmas Eve';
         if (modeTag) modeTag.textContent = 'Simulator Active';
@@ -643,13 +1016,14 @@
     };
 
     setEl('st-cur-flag', cur.flag);
-    setEl('st-cur-city', cur.city);
     setEl('st-cur-country', cur.country);
     setEl('st-cur-greeting', cur.greeting);
     setEl('st-cur-local-time', getLocalTimeForOffset(now, cur.utcOffset));
-    setEl('st-next-stop', next.city + ', ' + next.country);
+    setEl('st-next-stop', next.flag + ' ' + next.country);
 
-    if (state.simMode || state.isLiveEve) {
+    if (state.routePreviewActive) {
+      setEl('st-next-eta', routePreviewPaused ? 'Paused' : (routePreviewSpeed === 'calm' ? '~1.4s' : '~0.6s'));
+    } else if (state.simMode || state.isLiveEve) {
       const remHours = Math.max(0, next.eveHour - state.simHour);
       const remMins = Math.round(remHours * 60);
       setEl('st-next-eta', remMins <= 1 ? 'Arriving now!' : remMins + ' min');
@@ -658,20 +1032,20 @@
       setEl('st-next-eta', remSecs + 's (test leg)');
     }
 
-    // Simulator clock readout
-    const simBase = Date.UTC(now.getUTCFullYear(), 11, 24, 10, 0, 0) + state.simHour * 3600000;
+    // Simulator clock readout (hours since Dec 24 00:00 UTC)
+    const simBase = Date.UTC(now.getUTCFullYear(), 11, 24, 0, 0, 0) + state.simHour * 3600000;
     const simDate = new Date(simBase);
     const dayStr = simDate.getUTCDate() === 24 ? 'Dec 24' : 'Dec 25';
     setEl('st-sim-clock', dayStr + ' \u00B7 ' + pad2(simDate.getUTCHours()) + ':' + pad2(simDate.getUTCMinutes()) + ' UTC');
 
     const slider = document.getElementById('st-sim-slider');
     if (slider && document.activeElement !== slider) {
-      slider.value = state.simHour.toFixed(2);
+      slider.value = Math.max(10.2, Math.min(36, state.simHour)).toFixed(2);
     }
 
     const liveBtn = document.getElementById('st-live-btn');
     if (liveBtn) {
-      liveBtn.classList.toggle('active', !state.simMode);
+      liveBtn.classList.toggle('active', !state.simMode && !state.routePreviewActive);
     }
 
     // Telemetry strip
@@ -681,6 +1055,8 @@
     setEl('st-tel-rudolph', state.telemetry.rudolphGlow + '%');
     setEl('st-tel-pies', formatInt(state.telemetry.mincePies));
     setEl('st-tel-carrots', formatInt(state.telemetry.carrots));
+
+    updateVisitorBanner(state, now);
 
     if (!userPinnedInspector) {
       inspectedStopId = cur.id;
@@ -696,15 +1072,17 @@
     };
 
     setEl('st-insp-flag', stop.flag);
-    setEl('st-insp-utc', formatUtcOffset(stop.utcOffset));
-    setEl('st-insp-title', stop.city + ', ' + stop.country);
+    setEl('st-insp-utc', formatUtcOffset(stop.utcOffset) + ' \u00B7 ' + formatLocalDeliveryWindow(stop));
+    setEl('st-insp-title', stop.country);
     setEl('st-insp-greeting', stop.greeting);
     setEl('st-insp-fact', stop.fact);
 
     const statusEl = document.getElementById('st-insp-status');
     if (statusEl && state) {
       if (state.currentStop.id === stop.id) {
-        statusEl.textContent = (state.simMode || state.isLiveEve) ? 'Delivering Now' : 'Test Flight Active';
+        statusEl.textContent = state.routePreviewActive
+          ? 'Previewing Now'
+          : ((state.simMode || state.isLiveEve) ? 'Delivering Now' : 'Test Flight Active');
         statusEl.className = 'st-pill-tag st-pill-tag--crimson';
       } else if (state.visitedStopIds.indexOf(stop.id) !== -1) {
         statusEl.textContent = 'Visited';
@@ -726,7 +1104,7 @@
     const totalTarget = 2400000000;
     const pct = Math.min(100, (state.presents / totalTarget) * 100);
     setEl('st-presents-heading', (state.simMode || state.isLiveEve) ? 'Presents Delivered Tonight' : 'Presents Wrapped & Loaded');
-    setEl('st-presents-sub', (state.simMode || state.isLiveEve) ? 'Live chimney drop odometer across 36 global stops' : 'Sleigh cargo bay loading at the North Pole');
+    setEl('st-presents-sub', (state.simMode || state.isLiveEve) ? 'Live chimney drop odometer across 126 countries' : 'Sleigh cargo bay loading at the North Pole');
     setEl('st-presents-count', formatInt(state.presents));
     setEl('st-presents-pct', pct.toFixed(1) + '% of 2.4B Christmas target');
     const rate = (state.simMode || state.isLiveEve) ? Math.round(24800 + Math.sin(now.getTime() / 1300) * 1800) : Math.round(410 + Math.sin(now.getTime() / 1600) * 45);
@@ -806,7 +1184,7 @@
       elfName: elfName,
       elfJob: elfJob,
       monthIdx: mIdx,
-      year: new Date().getFullYear()
+      year: getNow().getFullYear()
     };
   }
 
@@ -817,7 +1195,6 @@
     canvas.height = 850;
     const ctx = canvas.getContext('2d');
 
-    // Deep midnight festive gradient backdrop
     const bg = ctx.createLinearGradient(0, 0, 1200, 850);
     bg.addColorStop(0, '#0f1224');
     bg.addColorStop(0.5, '#171933');
@@ -825,7 +1202,6 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 1200, 850);
 
-    // Subtle starry snow dots
     ctx.fillStyle = 'rgba(255,255,255,0.22)';
     for (let i = 0; i < 64; i++) {
       const sx = (i * 197 + 43) % 1160 + 20;
@@ -836,7 +1212,6 @@
       ctx.fill();
     }
 
-    // Outer Gold Frame & Inner Crimson Accent Border
     ctx.strokeStyle = '#fbbf24';
     ctx.lineWidth = 8;
     ctx.strokeRect(32, 32, 1136, 786);
@@ -845,7 +1220,6 @@
     ctx.lineWidth = 3;
     ctx.strokeRect(48, 48, 1104, 754);
 
-    // Corner golden stars
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 34px Georgia, serif';
     ctx.textAlign = 'center';
@@ -853,7 +1227,6 @@
       ctx.fillText('\u2605', pt[0], pt[1]);
     });
 
-    // Header
     ctx.fillStyle = '#00eefc';
     ctx.font = '700 22px "Space Grotesk", Arial, sans-serif';
     ctx.fillText('NORTH POLE WORKSHOP \u00B7 OFFICIAL DISPATCH', 600, 118);
@@ -862,7 +1235,6 @@
     ctx.font = '900 54px "Space Grotesk", Georgia, serif';
     ctx.fillText('OFFICIAL NICE LIST CERTIFICATE', 600, 186);
 
-    // Decorative gold divider
     ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -874,12 +1246,10 @@
     ctx.font = '600 26px Manrope, Arial, sans-serif';
     ctx.fillText('This proudly certifies that', 600, 274);
 
-    // Child's Name
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 68px "Space Grotesk", Georgia, serif';
     ctx.fillText(profile.childName, 600, 358);
 
-    // Green verified ribbon pill
     ctx.fillStyle = 'rgba(34, 197, 94, 0.22)';
     ctx.strokeStyle = '#22c55e';
     ctx.lineWidth = 3;
@@ -896,7 +1266,6 @@
     ctx.font = '800 24px "Space Grotesk", Arial, sans-serif';
     ctx.fillText('\u2714  VERIFIED ON SANTA\'S ' + profile.year + ' NICE LIST', 600, 428);
 
-    // Elf Name & Department Box
     ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
     ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
     ctx.lineWidth = 2;
@@ -921,7 +1290,6 @@
     ctx.font = '700 24px Manrope, Arial, sans-serif';
     ctx.fillText(profile.elfJob, 810, 572);
 
-    // Wax Seal Emblem
     ctx.save();
     ctx.translate(600, 706);
     ctx.fillStyle = '#ff2e63';
@@ -939,7 +1307,6 @@
     ctx.fillText('APPROVED', 0, 16);
     ctx.restore();
 
-    // Signatures
     ctx.fillStyle = '#fde68a';
     ctx.font = 'italic 32px Georgia, serif';
     ctx.fillText('Father Christmas', 280, 712);
@@ -1146,15 +1513,81 @@
     syncSnowUI();
   }
 
+  /* ── Planned Route Preview Controls (Calm ~1.4s/country, Brisk ~0.55s) ─── */
+  function syncPreviewControlsUI() {
+    const startBtn = document.getElementById('st-route-preview-btn');
+    const startLbl = document.getElementById('st-route-preview-label');
+    const pauseBtn = document.getElementById('st-route-pause-btn');
+    const pauseLbl = document.getElementById('st-route-pause-label');
+    const speedBtn = document.getElementById('st-route-speed-btn');
+
+    if (startBtn) {
+      startBtn.classList.toggle('active', routePreviewActive);
+      startBtn.setAttribute('aria-pressed', String(routePreviewActive));
+    }
+    if (startLbl) {
+      startLbl.textContent = routePreviewActive ? 'Restart Planned Route' : 'See Santa\'s Planned Route';
+    }
+    if (pauseBtn) {
+      pauseBtn.hidden = !routePreviewActive;
+      pauseBtn.setAttribute('aria-pressed', String(routePreviewPaused));
+    }
+    if (pauseLbl) {
+      pauseLbl.textContent = routePreviewPaused ? 'Resume' : 'Pause';
+    }
+    if (speedBtn) {
+      speedBtn.hidden = !routePreviewActive;
+      speedBtn.textContent = routePreviewSpeed === 'calm' ? 'Speed: Calm' : 'Speed: Brisk';
+    }
+  }
+
+  function stopPreviewTimer() {
+    if (previewTimerId) {
+      clearInterval(previewTimerId);
+      previewTimerId = null;
+    }
+  }
+
+  function startPlannedRoute(fromIndex) {
+    routePreviewActive = true;
+    routePreviewPaused = false;
+    simMode = true;
+    userPinnedInspector = false;
+    previewCursor = typeof fromIndex === 'number' ? fromIndex : 0;
+    lastPreviewTs = performance.now();
+
+    document.querySelectorAll('[data-jump]').forEach(function (btn) {
+      btn.classList.remove('active');
+    });
+
+    stopPreviewTimer();
+    previewTimerId = setInterval(function () {
+      if (!routePreviewActive || routePreviewPaused) {
+        lastPreviewTs = performance.now();
+        return;
+      }
+      const nowTs = performance.now();
+      const dtSec = Math.min(0.4, Math.max(0.02, (nowTs - lastPreviewTs) / 1000));
+      lastPreviewTs = nowTs;
+
+      const secPerCountry = routePreviewSpeed === 'calm' ? 1.4 : 0.55;
+      previewCursor += dtSec / secPerCountry;
+      if (previewCursor >= STOPS.length - 1) {
+        previewCursor = 0;
+      }
+      tick(true);
+    }, 120);
+
+    syncPreviewControlsUI();
+    tick(true);
+    playSfx('bell');
+    showToast('Showing Santa\'s planned 126-country route!');
+  }
+
   /* ── Broadcast State & Main Tick ───────────────────────────────────────── */
   function tick(emitNow) {
-    const now = new Date();
-    if (simMode && simAutoPlay) {
-      simHour += 0.14;
-      if (simHour > 26) simHour = 0;
-    }
+    const now = getNow();
 
-    // Gentle energy drain on reindeer every few ticks so kids can keep feeding
     if (!emitNow && Math.random() < 0.28) {
       const idx = Math.floor(Math.random() * REINDEER.length);
       if (REINDEER[idx].energy > 58) {
@@ -1173,20 +1606,16 @@
 
   function jumpToStop(stopId, playSound) {
     const stop = getStopById(stopId);
+    routePreviewActive = false;
+    routePreviewPaused = false;
+    stopPreviewTimer();
     simMode = true;
-    simAutoPlay = false;
     simHour = stop.eveHour;
+    previewCursor = getStopIndexById(stop.id);
     inspectedStopId = stop.id;
     userPinnedInspector = true;
 
-    const playBtn = document.getElementById('st-sim-play-btn');
-    const playLbl = document.getElementById('st-sim-play-label');
-    if (playBtn) {
-      playBtn.classList.remove('active');
-      playBtn.setAttribute('aria-pressed', 'false');
-    }
-    if (playLbl) playLbl.textContent = 'Auto-Fly 24h';
-
+    syncPreviewControlsUI();
     document.querySelectorAll('[data-jump]').forEach(function (btn) {
       btn.classList.toggle('active', btn.dataset.jump === stop.id);
     });
@@ -1194,25 +1623,21 @@
     tick(true);
     if (playSound !== false) {
       playSfx('whoosh');
-      showToast('Time-Travelled to ' + stop.city + ', ' + stop.country + '!');
+      showToast('Time-Travelled to ' + stop.flag + ' ' + stop.country + '!');
     }
   }
 
   function returnToLive() {
     simMode = false;
-    simAutoPlay = false;
+    routePreviewActive = false;
+    routePreviewPaused = false;
+    stopPreviewTimer();
     userPinnedInspector = false;
 
     document.querySelectorAll('[data-jump]').forEach(function (btn) {
       btn.classList.remove('active');
     });
-    const playBtn = document.getElementById('st-sim-play-btn');
-    const playLbl = document.getElementById('st-sim-play-label');
-    if (playBtn) {
-      playBtn.classList.remove('active');
-      playBtn.setAttribute('aria-pressed', 'false');
-    }
-    if (playLbl) playLbl.textContent = 'Auto-Fly 24h';
+    syncPreviewControlsUI();
 
     tick(true);
     playSfx('bell');
@@ -1280,7 +1705,6 @@
       return;
     }
 
-    // If Web Audio fireplace fallback is running, stop it cleanly when toggling fireplace
     if (key === 'fireplace' && fireplaceNodes) {
       stopFireplace();
       setSoundboardButtonState('fireplace', false);
@@ -1294,7 +1718,6 @@
       return;
     }
 
-    // Clicking an already-playing clip stops it cleanly
     if (!audio.paused && !audio.ended) {
       stopSoundboardClip(key);
       if (spec.loop) {
@@ -1303,7 +1726,6 @@
       return;
     }
 
-    // Stop any other one-shot clip so sounds do not clash, while keeping fireplace loop running
     if (!spec.loop) {
       Object.keys(SOUNDBOARD_CLIPS).forEach(function (otherKey) {
         if (otherKey !== key && !SOUNDBOARD_CLIPS[otherKey].loop) {
@@ -1335,7 +1757,7 @@
 
   /* ── Event Wiring ──────────────────────────────────────────────────────── */
   function bindEvents() {
-    // Soundboard quick strip (real AAC MP4 clips with Web Audio synth fallback)
+    // Soundboard quick strip
     document.querySelectorAll('.st-soundboard [data-sfx]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         playSoundboard(btn.dataset.sfx);
@@ -1346,38 +1768,49 @@
     const liveBtn = document.getElementById('st-live-btn');
     if (liveBtn) liveBtn.addEventListener('click', returnToLive);
 
-    // Auto-Fly 24h toggle
-    const playBtn = document.getElementById('st-sim-play-btn');
-    const playLbl = document.getElementById('st-sim-play-label');
-    if (playBtn) {
-      playBtn.addEventListener('click', function () {
-        simMode = true;
-        simAutoPlay = !simAutoPlay;
-        playBtn.classList.toggle('active', simAutoPlay);
-        playBtn.setAttribute('aria-pressed', String(simAutoPlay));
-        if (playLbl) playLbl.textContent = simAutoPlay ? 'Pause Flight' : 'Auto-Fly 24h';
-        if (simAutoPlay) {
-          userPinnedInspector = false;
-          playSfx('bell');
-          showToast('Auto-flying Santa across all 24 hours of Christmas Eve!');
-        }
-        tick(true);
+    // See Santa's Planned Route button
+    const routeBtn = document.getElementById('st-route-preview-btn');
+    if (routeBtn) {
+      routeBtn.addEventListener('click', function () {
+        startPlannedRoute(0);
       });
     }
 
-    // 24-hour range scrubber
+    // Pause / Resume Planned Route
+    const pauseBtn = document.getElementById('st-route-pause-btn');
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function () {
+        if (!routePreviewActive) return;
+        routePreviewPaused = !routePreviewPaused;
+        lastPreviewTs = performance.now();
+        syncPreviewControlsUI();
+        tick(true);
+        playSfx('pop');
+      });
+    }
+
+    // Calm / Brisk Speed toggle
+    const speedBtn = document.getElementById('st-route-speed-btn');
+    if (speedBtn) {
+      speedBtn.addEventListener('click', function () {
+        routePreviewSpeed = routePreviewSpeed === 'calm' ? 'brisk' : 'calm';
+        syncPreviewControlsUI();
+        tick(true);
+        playSfx('pop');
+      });
+    }
+
+    // 24-hour range scrubber (Dec 24 10:12 UTC -> Dec 25 12:00 UTC)
     const slider = document.getElementById('st-sim-slider');
     if (slider) {
       slider.addEventListener('input', function () {
+        routePreviewActive = false;
+        routePreviewPaused = false;
+        stopPreviewTimer();
         simMode = true;
-        simAutoPlay = false;
         userPinnedInspector = false;
-        simHour = parseFloat(slider.value) || 0;
-        if (playBtn) {
-          playBtn.classList.remove('active');
-          playBtn.setAttribute('aria-pressed', 'false');
-        }
-        if (playLbl) playLbl.textContent = 'Auto-Fly 24h';
+        simHour = parseFloat(slider.value) || 10.2;
+        syncPreviewControlsUI();
         document.querySelectorAll('[data-jump]').forEach(function (btn) {
           btn.classList.remove('active');
         });
@@ -1385,7 +1818,7 @@
       });
     }
 
-    // Quick jump pills
+    // Quick jump country pills
     document.querySelectorAll('[data-jump]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         jumpToStop(btn.dataset.jump, true);
@@ -1428,7 +1861,8 @@
         match = STOPS.find(function (s) { return s.id === detail.stopId; });
       }
       if (!match && detail.iso) {
-        match = STOPS.find(function (s) { return s.iso === detail.iso; });
+        const normIso = detail.iso === 'UK' ? 'GB' : detail.iso;
+        match = STOPS.find(function (s) { return s.iso === normIso; });
       }
       if (match) {
         inspectedStopId = match.id;
@@ -1447,7 +1881,7 @@
         const noteEl = document.getElementById('st-mrs-check-note');
         if (dispatchEl) dispatchEl.textContent = MRS_DISPATCHES[mrsDispatchIdx];
         if (noteEl) noteEl.textContent = 'Checked in ' + mrsCheckins + (mrsCheckins === 1 ? ' time' : ' times') + ' today';
-        updateMissionControl(currentState, new Date());
+        updateMissionControl(currentState, getNow());
         playSfx('chime');
         showToast('Fresh North Pole dispatch from Mrs Claus!');
       });
@@ -1508,7 +1942,7 @@
       });
     });
 
-    // Reindeer individual feed buttons (delegated)
+    // Reindeer individual feed buttons
     const rGrid = document.getElementById('st-reindeer-grid');
     if (rGrid) {
       rGrid.addEventListener('click', function (e) {
@@ -1529,27 +1963,48 @@
     }
   }
 
+  /* ── Deterministic Testing Helper ──────────────────────────────────────── */
+  function _setTestDate(isoStringOrNull) {
+    if (!isoStringOrNull) {
+      testDateOverride = null;
+    } else {
+      const parsed = new Date(isoStringOrNull);
+      if (isNaN(parsed.getTime())) return null;
+      testDateOverride = parsed;
+    }
+    simMode = false;
+    routePreviewActive = false;
+    routePreviewPaused = false;
+    stopPreviewTimer();
+    syncPreviewControlsUI();
+    tick(true);
+    return currentState;
+  }
+
   /* ── Public API (exposed immediately so companion modules never miss it) ─ */
-  currentState = computeState(new Date());
+  currentState = computeState(getNow());
 
   window.SantaTracker = {
     STOPS: STOPS,
     REINDEER: REINDEER,
     getState: function () {
-      return currentState || computeState(new Date());
+      return currentState || computeState(getNow());
     },
     playSfx: playSfx,
     playSoundboard: playSoundboard,
+    startPlannedRoute: startPlannedRoute,
     jumpToStop: jumpToStop,
     returnToLive: returnToLive,
     showToast: showToast,
-    formatInt: formatInt
+    formatInt: formatInt,
+    _setTestDate: _setTestDate
   };
 
   function init() {
     renderReindeerGrid();
     bindEvents();
     initSnowfall();
+    syncPreviewControlsUI();
     tick(true);
     setInterval(function () { tick(false); }, 1000);
   }

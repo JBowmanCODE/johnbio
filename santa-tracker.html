@@ -44,10 +44,10 @@
   <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/header.css?v=8">
   <link rel="stylesheet" href="/footer.css?v=5">
-  <link rel="stylesheet" href="/santa-tracker.css?v=3">
+  <link rel="stylesheet" href="/santa-tracker.css?v=4">
 
   <!-- SEO -->
-  <meta name="description" content="Track Santa live on a 36-stop world map, check the Official Nice List, feed all nine reindeer and build your own snowman postcard for free.">
+  <meta name="description" content="Track Santa live across 126 countries on a world map, preview the planned route, check the Nice List, feed reindeer and build a snowman for free.">
   <meta name="keywords" content="santa tracker, live santa map, build a snowman game, nice list certificate, elf name generator, reindeer feeding game, christmas eve tracker">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://johnb.io/santa-tracker">
@@ -58,7 +58,7 @@
   <meta property="og:title" content="Santa AI Tracker - Live Map &amp; Snowman Game">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://johnb.io/santa-tracker">
-  <meta property="og:description" content="Follow Father Christmas across 36 global stops, feed all nine reindeer, generate an Official Nice List certificate and build your own snowman postcard.">
+  <meta property="og:description" content="Follow Father Christmas across 126 countries on a smooth proximity route, preview Santa's planned route, feed all nine reindeer, print a Nice List certificate and build a snowman.">
   <meta property="og:image" content="https://johnb.io/images/santa_tracker_og.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Santa AI Tracker - Live Map &amp; Snowman Game - JohnB.io">
-  <meta name="twitter:description" content="Track Santa live around the world, feed the reindeer, print a Nice List certificate and build your own snowman postcard.">
+  <meta name="twitter:description" content="Track Santa live across 126 countries, preview the planned route, feed the reindeer, print a Nice List certificate and build your own snowman postcard.">
   <meta name="twitter:image" content="https://johnb.io/images/santa_tracker_og.webp">
   <meta name="twitter:image:alt" content="Santa AI Tracker live world map and snowman game on JohnB.io">
 
@@ -80,7 +80,7 @@
     "url": "https://johnb.io/santa-tracker",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "Web",
-    "description": "Free family Santa tracker with an interactive 36-stop world map, Christmas Eve time-travel simulator, live North Pole mission counters, Nice List certificate maker, reindeer feeding stable and canvas snowman builder.",
+    "description": "Free family Santa tracker with an interactive 126-country proximity world map, Planned Route preview, live 24 December midnight guard, North Pole mission counters, Nice List certificate maker, reindeer feeding stable and canvas snowman builder.",
     "image": "https://johnb.io/images/santa_tracker_og.webp",
     "offers": {
       "@type": "Offer",
@@ -108,18 +108,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "When does the live Santa Tracker start following Christmas Eve deliveries?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The live route starts at 10:00 UTC on 24 December, when midnight reaches Kiritimati in Kiribati (UTC+14), and follows midnight west across 36 global stops until Pago Pago (UTC-11) and the return to the North Pole. Before 24 December, the radar tracks North Pole prep and reindeer test flights while counting down to Christmas Day, and you can use the 24-hour Time-Travel Simulator at any time of year." }
+        "name": "When does the live Santa Tracker start and when does Santa reach our country?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Live mode switches on across all of 24 December and 25 December, following a smooth 126-country east-to-west proximity route from Kiribati (UTC+14) to American Samoa (UTC-11) and back to the North Pole. A built-in 24 December midnight safety guard makes sure Santa never marks your home country as visited before local midnight, and every country worldwide finishes delivery after midnight and before 5:00 AM local time." }
+      },
+      {
+        "@type": "Question",
+        "name": "How can children see Santa's planned route before Christmas Eve?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Click the See Santa's Planned Route button right above the world map at any time of year. Santa smoothly flies country by country along the full 126-country route at a calm, kid-friendly pace so families can watch each country light up, pause or switch to brisk speed, scrub the 24-hour Christmas Eve slider, or jump straight to countries like Kiribati, Australia, Japan, United Kingdom, Brazil, United States and Samoa." }
       },
       {
         "@type": "Question",
         "name": "Is the Santa AI Tracker free and safe for children?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everything on the page is free with no sign-up, no accounts and no personal data stored on any server. The Nice List checker, Elf Name generator, certificate PNG export and Snowman Building Game all run directly inside your browser." }
-      },
-      {
-        "@type": "Question",
-        "name": "How does the Christmas Eve Time-Travel Simulator work?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Drag the 24-hour slider beneath the world map or click any quick-jump city pill such as Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop to move Santa's sleigh to that exact point in Christmas Eve. Click Auto-Fly 24h to watch the full global flight in fast-forward, or hit Live Now to snap back to real time." }
       },
       {
         "@type": "Question",
@@ -157,7 +157,7 @@
       </div>
 
       <h1 class="st-title">SANTA <span class="st-gradient">AI TRACKER</span></h1>
-      <p class="st-desc">Follow Father Christmas across 36 global stops on the live radar, feed all nine reindeer, check the Official Nice List, print a certificate and build your own snowman postcard.</p>
+      <p class="st-desc">Follow Father Christmas across 126 countries on a smooth proximity radar, preview Santa's planned route, feed all nine reindeer, print an Official Nice List certificate and build your own snowman postcard.</p>
 
       <!-- Live Christmas Eve Countdown -->
       <div class="st-countdown-wrap" aria-label="Countdown to Christmas">
@@ -227,14 +227,14 @@
         <div class="st-radar-mode-tag" id="st-radar-mode-tag">Live Test Flight</div>
       </div>
 
-      <!-- Live Location Banner -->
+      <!-- Live Location Banner (Country Only) -->
       <div class="st-location-banner" id="st-location-banner">
         <div class="st-loc-primary">
-          <span class="st-loc-flag" id="st-cur-flag" aria-hidden="true">&#127988;</span>
+          <span class="st-loc-flag" id="st-cur-flag" aria-hidden="true">&#10052;&#65039;</span>
           <div class="st-loc-text">
-            <span class="st-loc-label">Santa's Current Location</span>
+            <span class="st-loc-label">Santa's Current Country</span>
             <div class="st-loc-place">
-              <strong id="st-cur-city">North Pole Workshop</strong><span class="st-loc-comma">, </span><span id="st-cur-country">North Pole</span>
+              <strong id="st-cur-country">North Pole</strong>
             </div>
             <div class="st-loc-sub">
               <span id="st-cur-greeting">Merry Christmas!</span>
@@ -246,8 +246,8 @@
 
         <div class="st-loc-next">
           <div class="st-loc-next-item">
-            <span class="st-loc-label">Next Stop</span>
-            <strong id="st-next-stop">Kiritimati, Kiribati</strong>
+            <span class="st-loc-label">Next Country</span>
+            <strong id="st-next-stop">Kiribati</strong>
           </div>
           <div class="st-loc-next-item">
             <span class="st-loc-label">Estimated Arrival</span>
@@ -256,36 +256,51 @@
         </div>
       </div>
 
-      <!-- Time-Travel Simulator Bar -->
+      <!-- Personalised Home Country Status & Dec 24 Midnight Guard Banner -->
+      <div class="st-visitor-banner" id="st-visitor-banner" role="status" aria-live="polite">
+        <div class="st-visitor-left">
+          <span class="material-symbols-outlined st-visitor-icon" aria-hidden="true">home_pin</span>
+          <span id="st-visitor-text">Tracking live for your country - all presents arrive after midnight and before 5:00 AM your time.</span>
+        </div>
+        <span class="st-visitor-eta" id="st-visitor-eta">126 countries planned</span>
+      </div>
+
+      <!-- Planned Route Preview & Time-Travel Simulator Bar -->
       <div class="st-sim-bar" id="st-sim-bar">
         <div class="st-sim-top">
           <div class="st-sim-actions">
-            <button type="button" class="st-btn st-btn--primary st-btn--sm active" id="st-live-btn">
-              <span class="material-symbols-outlined" aria-hidden="true">sensors</span>Live Now
+            <button type="button" class="st-btn st-btn--gold st-btn--sm" id="st-route-preview-btn" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">route</span>
+              <span id="st-route-preview-label">See Santa's Planned Route</span>
             </button>
-            <button type="button" class="st-btn st-btn--gold st-btn--sm" id="st-sim-play-btn" aria-pressed="false">
-              <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
-              <span id="st-sim-play-label">Auto-Fly 24h</span>
+            <button type="button" class="st-btn st-btn--sm" id="st-route-pause-btn" aria-pressed="false" hidden>
+              <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+              <span id="st-route-pause-label">Pause</span>
+            </button>
+            <button type="button" class="st-btn st-btn--sm" id="st-route-speed-btn" hidden>Speed: Calm</button>
+            <button type="button" class="st-btn st-btn--primary st-btn--sm active" id="st-live-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">sensors</span>Back to Live
             </button>
           </div>
 
           <div class="st-sim-scrubber">
             <label for="st-sim-slider" class="st-sim-slider-label">
               <span>Christmas Eve Time-Travel</span>
-              <strong id="st-sim-clock">Dec 24 &middot; 10:00 UTC</strong>
+              <strong id="st-sim-clock">Dec 24 &middot; 10:12 UTC</strong>
             </label>
-            <input type="range" id="st-sim-slider" class="st-range" min="0" max="26" step="0.05" value="0" aria-label="Scrub through all 24 hours of Christmas Eve">
+            <input type="range" id="st-sim-slider" class="st-range" min="10.2" max="36" step="0.05" value="10.2" aria-label="Scrub through Santa's Christmas Eve flight">
           </div>
         </div>
 
-        <div class="st-sim-pills" role="group" aria-label="Quick jump to major Christmas Eve stops">
-          <span class="st-sim-pills-label">Jump to:</span>
-          <button type="button" class="st-chip" data-jump="kiribati">Kiribati First Stop</button>
-          <button type="button" class="st-chip" data-jump="sydney">Sydney</button>
-          <button type="button" class="st-chip" data-jump="tokyo">Tokyo</button>
-          <button type="button" class="st-chip" data-jump="london">UK Midnight</button>
-          <button type="button" class="st-chip" data-jump="new-york">New York</button>
-          <button type="button" class="st-chip" data-jump="honolulu">Hawaii Final Stop</button>
+        <div class="st-sim-pills" role="group" aria-label="Quick jump to countries on Santa's route">
+          <span class="st-sim-pills-label">Jump to country:</span>
+          <button type="button" class="st-chip" data-jump="kiribati">Kiribati</button>
+          <button type="button" class="st-chip" data-jump="australia">Australia</button>
+          <button type="button" class="st-chip" data-jump="japan">Japan</button>
+          <button type="button" class="st-chip" data-jump="united-kingdom">United Kingdom</button>
+          <button type="button" class="st-chip" data-jump="brazil">Brazil</button>
+          <button type="button" class="st-chip" data-jump="united-states">United States</button>
+          <button type="button" class="st-chip" data-jump="samoa">Samoa</button>
         </div>
       </div>
 
@@ -328,31 +343,31 @@
         </div>
       </div>
 
-      <!-- Interactive Stop Inspector -->
+      <!-- Interactive Country Inspector -->
       <div class="st-stop-inspector" id="st-stop-inspector" aria-live="polite">
         <div class="st-inspector-main">
           <div class="st-inspector-head">
             <span class="st-inspector-flag" id="st-insp-flag" aria-hidden="true">&#127468;&#127463;</span>
             <div>
               <div class="st-inspector-badges">
-                <span class="st-pill-tag" id="st-insp-status">Stop Inspector</span>
+                <span class="st-pill-tag" id="st-insp-status">Country Inspector</span>
                 <span class="st-pill-tag st-pill-tag--muted" id="st-insp-utc">UTC+0</span>
               </div>
-              <h3 id="st-insp-title">London &amp; Leeds, United Kingdom</h3>
+              <h3 id="st-insp-title">United Kingdom</h3>
             </div>
           </div>
           <p class="st-inspector-greeting">Local festive greeting: <strong id="st-insp-greeting">Happy Christmas!</strong></p>
-          <p class="st-inspector-fact" id="st-insp-fact">Click any glowing stop pin or country on the map to inspect Santa's local greeting, arrival schedule and fun Christmas tradition.</p>
+          <p class="st-inspector-fact" id="st-insp-fact">Click any glowing country dot on the world map to inspect Santa's local greeting, delivery window and Christmas tradition.</p>
         </div>
         <div class="st-inspector-actions">
-          <button type="button" class="st-btn st-btn--sm" id="st-insp-prev" aria-label="Inspect previous stop">
-            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>Prev Stop
+          <button type="button" class="st-btn st-btn--sm" id="st-insp-prev" aria-label="Inspect previous country">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>Prev Country
           </button>
           <button type="button" class="st-btn st-btn--gold st-btn--sm" id="st-insp-fly">
             <span class="material-symbols-outlined" aria-hidden="true">flight_takeoff</span>Fly Santa Here
           </button>
-          <button type="button" class="st-btn st-btn--sm" id="st-insp-next" aria-label="Inspect next stop">
-            Next Stop<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          <button type="button" class="st-btn st-btn--sm" id="st-insp-next" aria-label="Inspect next country">
+            Next Country<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
           </button>
         </div>
       </div>
@@ -614,8 +629,8 @@
 
       <div class="tool-info-body">
         <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">One Festive Hub for Christmas Eve Tracking and Family Fun</h2>
-        <p>Santa AI Tracker brings a real-time timezone sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.</p>
-        <p>On 24 December, the radar switches straight into live delivery mode as midnight arrives in Kiribati and rolls west across Australia, Asia, Europe, the UK, the Americas and Hawaii. On any other day of the year, families can scrub the 24-hour Christmas Eve simulator to watch Santa visit every city on demand.</p>
+        <p>Santa AI Tracker brings a 126-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.</p>
+        <p>Across 24 December and 25 December, the radar runs in live delivery mode from Kiribati across Oceania, Asia, Africa, Europe, the United Kingdom, the Americas and American Samoa, with a built-in midnight guard so your country is never marked visited before local midnight and always finishes before 5:00 AM. On any other day of the year, tap See Santa's Planned Route to watch the full flight country by country.</p>
       </div>
 
       <div class="tool-accordions">
@@ -628,16 +643,16 @@
           <div class="tool-accordion-body">
             <dl class="info-faq">
               <div class="faq-item">
-                <dt>When does the live Santa Tracker start following Christmas Eve deliveries?</dt>
-                <dd>The live route starts at 10:00 UTC on 24 December, when midnight reaches Kiritimati in Kiribati (UTC+14), and follows midnight west across 36 global stops until Pago Pago (UTC-11) and the return to the North Pole. Before 24 December, the radar tracks North Pole prep and reindeer test flights while counting down to Christmas Day, and you can use the 24-hour Time-Travel Simulator at any time of year.</dd>
+                <dt>When does the live Santa Tracker start and when does Santa reach our country?</dt>
+                <dd>Live mode switches on across all of 24 December and 25 December, following a smooth 126-country east-to-west proximity route from Kiribati (UTC+14) to American Samoa (UTC-11) and back to the North Pole. A built-in 24 December midnight safety guard makes sure Santa never marks your home country as visited before local midnight, and every country worldwide finishes delivery after midnight and before 5:00 AM local time.</dd>
+              </div>
+              <div class="faq-item">
+                <dt>How can children see Santa's planned route before Christmas Eve?</dt>
+                <dd>Click the See Santa's Planned Route button right above the world map at any time of year. Santa smoothly flies country by country along the full 126-country route at a calm, kid-friendly pace so families can watch each country light up, pause or switch to brisk speed, scrub the 24-hour Christmas Eve slider, or jump straight to countries like Kiribati, Australia, Japan, United Kingdom, Brazil, United States and Samoa.</dd>
               </div>
               <div class="faq-item">
                 <dt>Is the Santa AI Tracker free and safe for children?</dt>
                 <dd>Yes. Everything on the page is free with no sign-up, no accounts and no personal data stored on any server. The Nice List checker, Elf Name generator, certificate PNG export and Snowman Building Game all run directly inside your browser.</dd>
-              </div>
-              <div class="faq-item">
-                <dt>How does the Christmas Eve Time-Travel Simulator work?</dt>
-                <dd>Drag the 24-hour slider beneath the world map or click any quick-jump city pill such as Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop to move Santa's sleigh to that exact point in Christmas Eve. Click Auto-Fly 24h to watch the full global flight in fast-forward, or hit Live Now to snap back to real time.</dd>
               </div>
               <div class="faq-item">
                 <dt>Can we download the Nice List Certificate and Snowman Postcard?</dt>
@@ -662,7 +677,8 @@
           </summary>
           <div class="tool-accordion-body">
             <ol class="info-steps">
-              <li><strong>Track Santa's timezone route.</strong> The flight engine checks your real UTC clock. Between 24 December 10:00 UTC and 25 December 12:00 UTC, Santa follows midnight from UTC+14 to UTC-11 across 36 global cities. Outside that window, Santa runs North Pole test flights and you can drag the 24-hour simulator slider to preview any hour of Christmas Eve.</li>
+              <li><strong>Follow Santa's 126-country proximity route.</strong> The flight engine checks your real clock and local timezone. On 24 December and 25 December, Santa glides neighbour by neighbour from UTC+14 to UTC-11 so every country receives presents after local midnight and before 5:00 AM, while the midnight guard keeps your home country unvisited until 25 December begins.</li>
+              <li><strong>Preview the route year-round.</strong> Click See Santa's Planned Route above the map to watch the sleigh fly smoothly from country to country at a calm pace, pause at any time, switch to brisk speed, or jump directly to featured countries.</li>
               <li><strong>Explore North Pole Mission Control.</strong> Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.</li>
               <li><strong>Keep all nine reindeer fuelled.</strong> Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.</li>
               <li><strong>Build and save a snowman postcard.</strong> Customise a three-tier snowman across four winter scenes, drag props into place, tap Shake Snow Globe to make it dance and download a high-resolution PNG postcard.</li>
@@ -677,9 +693,9 @@
           </summary>
           <div class="tool-accordion-body">
             <ul class="info-points">
-              <li><strong>36 real global stops in timezone order.</strong> Every city includes its country flag, local Christmas greeting, UTC offset and festive fact, with clickable pins directly on the world radar map.</li>
-              <li><strong>Works year-round with Time-Travel Simulator.</strong> Jump straight to Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop, or turn on Auto-Fly to watch the full 24-hour flight in fast-forward.</li>
-              <li><strong>Privacy-first family design.</strong> Child names entered for the Nice List certificate or Snowman postcard stay locally in your browser and are never saved to a database.</li>
+              <li><strong>126 real countries in smooth geographic proximity order.</strong> Every consecutive hop visits a neighbouring country across serpentine timezone bands with zero wild north-south zig-zags, and every dot displays its country flag, local Christmas greeting and festive fact.</li>
+              <li><strong>Built-in 24 December midnight guard and before-5-AM guarantee.</strong> Your home country is highlighted on the map, never marked visited before local midnight on 24 December, and always completed before 5:00 AM on Christmas morning.</li>
+              <li><strong>Kid-friendly Planned Route preview.</strong> Tap See Santa's Planned Route to watch Santa glide across the world at a calm, readable pace, or jump straight to Kiribati, Australia, Japan, United Kingdom, Brazil, United States or Samoa.</li>
               <li><strong>Festive soundboard plus live UI sound effects.</strong> Play custom Jingle Bells, Sleigh Whoosh, Ho Ho Ho and looping Fireplace Crackle audio clips from the hero soundboard, alongside instant Web Audio carrot crunches and chimes across the map, stable and snowman game.</li>
               <li><strong>Works offline or with a built-in radar fallback.</strong> If external map scripts are blocked on a school or family network, the tracker switches smoothly to a local HTML5 Canvas world radar map.</li>
             </ul>
@@ -693,9 +709,9 @@
           </summary>
           <div class="tool-accordion-body">
             <ol class="info-sources">
-              <li><a href="https://www.timeanddate.com/worldclock/" target="_blank" rel="noopener noreferrer">timeanddate.com - World Clock &amp; UTC Time Zones</a> - reference for UTC+14 (Kiritimati) through UTC-11 (Pago Pago) midnight progression.</li>
+              <li><a href="https://www.timeanddate.com/worldclock/" target="_blank" rel="noopener noreferrer">timeanddate.com - World Clock &amp; UTC Time Zones</a> - reference for UTC+14 (Kiribati) through UTC-11 (American Samoa) midnight progression.</li>
               <li><a href="https://www.amcharts.com/docs/v5/charts/map-chart/" target="_blank" rel="noopener noreferrer">amCharts 5 Map Chart Documentation</a> - interactive Natural Earth world map projection, flight arcs and live country colouring.</li>
-              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener noreferrer">MDN Web Docs - Web Audio API</a> - browser-side sound synthesis for festive sleigh bells, chimes and fireplace audio.</li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener noreferrer">MDN Web Docs - Web Audio API</a> - browser-side sound synthesis for reindeer crunches and festive chimes.</li>
               <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener noreferrer">MDN Web Docs - HTML5 Canvas API</a> - offscreen certificate rendering, snowfall overlay and interactive snowman builder.</li>
             </ol>
           </div>
@@ -739,8 +755,8 @@
   <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
 
   <script src="/scripts.js?v=13" defer></script>
-  <script src="/santa-tracker.js?v=3" defer></script>
-  <script src="/santa-tracker-map.js?v=1" defer></script>
+  <script src="/santa-tracker.js?v=4" defer></script>
+  <script src="/santa-tracker-map.js?v=2" defer></script>
   <script src="/santa-tracker-snowman.js?v=1" defer></script>
   <script>
     const btt = document.getElementById('back-to-top');

@@ -3,7 +3,7 @@ const projects = [
   {
     id: 'santa-tracker',
     title: 'Santa AI Tracker - Live Map & Snowman Game',
-    desc: 'Track Santa live around the world on an interactive 36-stop timezone radar with 24-hour Christmas Eve time-travel controls, live North Pole mission stats, a Nice List certificate generator, feedable reindeer and a snowman builder with downloadable postcards.',
+    desc: 'Track Santa live across 126 countries on an interactive timezone radar with a Planned Route preview, 24-hour Christmas Eve time-travel controls, live North Pole mission stats, a Nice List certificate generator, feedable reindeer and a snowman builder with downloadable postcards.',
     category: 'ai',
     badge: 'AI TOOL',
     color: 'cyan',

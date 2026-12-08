@@ -25,6 +25,8 @@
   const COLORS = {
     upcomingFill: 0x1b1d2e,
     upcomingStroke: 0x2e3350,
+    visitorFill: 0x162d47,
+    visitorStroke: 0x00eefc,
     visitedFill: 0x166534,
     visitedStroke: 0x22c55e,
     currentFill: 0xff2e63,
@@ -34,6 +36,7 @@
     crimson: 0xff2e63,
     emerald: 0x22c55e,
     cyan: 0x00eefc,
+    plannedRoute: 0x38bdf8,
     graticule: 0x4b6196,
     tooltipBg: 0x121526,
     textLight: 0xf8f5fd,
@@ -45,15 +48,15 @@
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Minimal default stop list only if window.SantaTracker never appears after 3s
+  // Minimal country-only fallback stop list if window.SantaTracker never loads after 3s
   const FALLBACK_STOPS = [
-    { id: 'north-pole', iso: '', country: 'North Pole', city: 'North Pole Village', flag: '❄️', lat: 84, lng: 0, utcOffset: 0, greeting: 'Ho Ho Ho!', fact: 'Santa’s workshop headquarters.' },
-    { id: 'kiribati', iso: 'KI', country: 'Kiribati', city: 'Kiritimati', flag: '🇰🇮', lat: 1.87, lng: -157.4, utcOffset: 14, greeting: 'Mauri!', fact: 'First inhabited island to welcome Christmas.' },
-    { id: 'sydney', iso: 'AU', country: 'Australia', city: 'Sydney', flag: '🇦🇺', lat: -33.87, lng: 151.21, utcOffset: 11, greeting: 'Merry Christmas!', fact: 'Summer Christmas by Sydney Harbour.' },
-    { id: 'tokyo', iso: 'JP', country: 'Japan', city: 'Tokyo', flag: '🇯🇵', lat: 35.68, lng: 139.69, utcOffset: 9, greeting: 'Meri Kurisumasu!', fact: 'Famous for sparkling winter illuminations.' },
-    { id: 'london', iso: 'GB', country: 'United Kingdom', city: 'London', flag: '🇬🇧', lat: 51.51, lng: -0.13, utcOffset: 0, greeting: 'Happy Christmas!', fact: 'Mince pies and carrots await by the fireplace.' },
-    { id: 'new-york', iso: 'US', country: 'United States', city: 'New York', flag: '🇺🇸', lat: 40.71, lng: -74.01, utcOffset: -5, greeting: 'Merry Christmas!', fact: 'Flying past the Rockefeller Center tree.' },
-    { id: 'honolulu', iso: 'US', country: 'United States', city: 'Honolulu', flag: '🇺🇸', lat: 21.31, lng: -157.86, utcOffset: -10, greeting: 'Mele Kalikimaka!', fact: 'One of the final stops across the Pacific.' },
+    { id: 'kiribati', iso: 'KI', country: 'Kiribati', flag: '🇰🇮', lat: 1.87, lng: -157.4, utcOffset: 14, greeting: 'Mauri!', fact: 'First country in the world to welcome Christmas.' },
+    { id: 'australia', iso: 'AU', country: 'Australia', flag: '🇦🇺', lat: -25.27, lng: 133.78, utcOffset: 10, greeting: 'Merry Christmas!', fact: 'Warm summer Christmas celebrations across the continent.' },
+    { id: 'japan', iso: 'JP', country: 'Japan', flag: '🇯🇵', lat: 36.2, lng: 138.25, utcOffset: 9, greeting: 'Meri Kurisumasu!', fact: 'Famous for sparkling winter illuminations nationwide.' },
+    { id: 'united-kingdom', iso: 'GB', country: 'United Kingdom', flag: '🇬🇧', lat: 54.0, lng: -2.0, utcOffset: 0, greeting: 'Happy Christmas!', fact: 'Mince pies and carrots await by the fireplace.' },
+    { id: 'brazil', iso: 'BR', country: 'Brazil', flag: '🇧🇷', lat: -14.24, lng: -51.93, utcOffset: -3, greeting: 'Feliz Natal!', fact: 'Midnight family feasts and festive fireworks.' },
+    { id: 'united-states', iso: 'US', country: 'United States', flag: '🇺🇸', lat: 39.83, lng: -98.58, utcOffset: -6, greeting: 'Merry Christmas!', fact: 'Milk and cookies left out from coast to coast.' },
+    { id: 'north-pole', iso: '', country: 'North Pole', flag: '❄️', lat: 84, lng: 0, utcOffset: 0, greeting: 'Ho Ho Ho!', fact: 'Santa’s workshop headquarters.' },
   ];
 
   // Simplified world landmass polygons [lng, lat] for crisp offline/fallback radar
@@ -94,6 +97,8 @@
   let followBtnEl = null;
   let badgeModeEl = null;
   let badgeCoordsEl = null;
+  let legendVisitorEl = null;
+  let legendPlannedEl = null;
   let loadingEl = null;
 
   let followSanta = false;
@@ -104,19 +109,24 @@
 
   // ── UTILITIES ───────────────────────────────────────────────────────────────
 
+  function isNorthPoleStop(stop) {
+    if (!stop) return false;
+    const id = String(stop.id || '').toLowerCase();
+    const country = String(stop.country || '');
+    return id.includes('north-pole') || /north\s*pole/i.test(country);
+  }
+
   function normaliseIso(iso, stop) {
     if (!iso) return '';
+    if (stop && isNorthPoleStop(stop)) return '';
     const code = String(iso).trim().toUpperCase();
-    // Prevent North Pole placeholder 'NP' from lighting up Nepal
-    if (
-      stop &&
-      (String(stop.id || '').toLowerCase().includes('north-pole') ||
-        /north\s*pole/i.test(String(stop.city || '') + ' ' + String(stop.country || '')))
-    ) {
-      return '';
-    }
     if (code === 'UK') return 'GB';
     return code;
+  }
+
+  function getStopCountryLabel(stop) {
+    if (!stop) return 'North Pole';
+    return stop.country || stop.id || 'North Pole';
   }
 
   function clampLat(lat, maxAbs = 84) {
@@ -154,7 +164,7 @@
       const iterable = raw instanceof Set ? Array.from(raw) : Array.isArray(raw) ? raw : [];
       iterable.forEach((code) => {
         const norm = normaliseIso(code);
-        if (norm && norm !== 'NP') set.add(norm);
+        if (norm) set.add(norm);
       });
     }
     return set;
@@ -163,6 +173,11 @@
   function getCurrentIso(state) {
     if (!state || !state.currentStop) return '';
     return normaliseIso(state.currentStop.iso, state.currentStop);
+  }
+
+  function getVisitorIso(state) {
+    if (!state) return '';
+    return normaliseIso(state.visitorCountryIso);
   }
 
   function findStopByIso(iso) {
@@ -195,8 +210,58 @@
   }
 
   /**
-   * Compute ordered visited stop indices, golden flight trail coordinates,
-   * and dashed cyan preview arc coordinates cleanly across all tracker modes.
+   * Split a polyline of [lng, lat] points into antimeridian-safe segments
+   * whenever |lng2 - lng1| > 180 so amCharts and Canvas never draw a
+   * giant horizontal streak across the Pacific Date Line.
+   */
+  function splitAntimeridianSegments(coords) {
+    if (!Array.isArray(coords) || coords.length < 2) return [];
+    const segments = [];
+    let current = [coords[0]];
+
+    for (let i = 1; i < coords.length; i++) {
+      const prev = coords[i - 1];
+      const next = coords[i];
+      const lng1 = prev[0];
+      const lat1 = prev[1];
+      const lng2 = next[0];
+      const lat2 = next[1];
+
+      if (Math.abs(lng2 - lng1) > 180) {
+        const d = deltaLng(lng1, lng2);
+        if (Math.abs(d) > 0.001) {
+          const exitEdge = d > 0 ? 179.95 : -179.95;
+          const entryEdge = d > 0 ? -179.95 : 179.95;
+          const t = Math.max(0, Math.min(1, (exitEdge - lng1) / d));
+          const latCross = clampLat(lat1 + (lat2 - lat1) * t, 84);
+          current.push([exitEdge, latCross]);
+          if (current.length >= 2) segments.push(current);
+          current = [[entryEdge, latCross], next];
+        } else {
+          if (current.length >= 2) segments.push(current);
+          current = [next];
+        }
+      } else {
+        current.push(next);
+      }
+    }
+
+    if (current.length >= 2) segments.push(current);
+    return segments;
+  }
+
+  function pushUniqueCoord(list, lng, lat) {
+    const wLng = wrapLng(lng);
+    const cLat = clampLat(lat, 84);
+    const last = list[list.length - 1];
+    if (!last || Math.abs(deltaLng(last[0], wLng)) > 0.02 || Math.abs(last[1] - cLat) > 0.02) {
+      list.push([wLng, cLat]);
+    }
+  }
+
+  /**
+   * Compute ordered visited stop IDs, antimeridian-safe golden flight trail segments,
+   * dashed cyan preview segments to next stop, and faint upcoming planned route segments.
    */
   function computeRouteGeometry(state, allStops) {
     const santaLat = clampLat(state?.lat ?? state?.currentStop?.lat ?? 84, 84);
@@ -206,12 +271,16 @@
     const next = state?.nextStop || null;
     const visitedIsoSet = getVisitedIsoSet(state);
 
+    const stopById = new Map();
+    allStops.forEach((s) => {
+      if (s && s.id) stopById.set(s.id, s);
+    });
+
     const curIdx = cur ? allStops.findIndex((s) => s.id === cur.id) : -1;
     const prevIdx = prev ? allStops.findIndex((s) => s.id === prev.id) : -1;
     const nextIdx = next ? allStops.findIndex((s) => s.id === next.id) : -1;
 
-    // Determine whether Santa is interpolated between currentStop -> nextStop
-    // or between prevStop -> currentStop.
+    // Detect whether Santa is interpolated between prev -> cur vs cur -> next
     let santaBetweenPrevAndCur = false;
     if (prev && cur && prev.id !== cur.id && next && next.id !== cur.id) {
       const vPrevCurLng = deltaLng(prev.lng, cur.lng);
@@ -230,47 +299,71 @@
     const visitedStopIds = new Set();
     const visitedCoords = [];
 
-    const hasDeliveryRun = Boolean(state?.isLiveEve || state?.simMode || visitedIsoSet.size > 0);
+    const rawVisitedIds = state?.visitedStopIds
+      ? state.visitedStopIds instanceof Set
+        ? Array.from(state.visitedStopIds)
+        : Array.isArray(state.visitedStopIds)
+          ? state.visitedStopIds
+          : null
+      : null;
 
-    if (hasDeliveryRun && curIdx >= 0 && allStops.length > 0) {
-      const endIdx = santaBetweenPrevAndCur && prevIdx >= 0 ? prevIdx : curIdx;
-      for (let i = 0; i <= endIdx; i++) {
-        const s = allStops[i];
-        if (!s || !Number.isFinite(Number(s.lat)) || !Number.isFinite(Number(s.lng))) continue;
-        visitedStopIds.add(s.id);
-        visitedCoords.push([wrapLng(s.lng), clampLat(s.lat, 84)]);
-      }
-      // Append Santa's live interpolated point if distinct from last vertex
-      const last = visitedCoords[visitedCoords.length - 1];
-      if (!last || Math.abs(deltaLng(last[0], santaLng)) > 0.02 || Math.abs(last[1] - santaLat) > 0.02) {
-        visitedCoords.push([santaLng, santaLat]);
-      }
-    } else {
-      // North Pole Prep / Reindeer Test Flight: crisp short golden trail from prevStop -> Santa
-      if (prev && Number.isFinite(Number(prev.lat)) && Number.isFinite(Number(prev.lng))) {
-        visitedCoords.push([wrapLng(prev.lng), clampLat(prev.lat, 84)]);
-      } else if (cur && Number.isFinite(Number(cur.lat)) && Number.isFinite(Number(cur.lng))) {
-        visitedCoords.push([wrapLng(cur.lng), clampLat(cur.lat, 84)]);
-      }
-      const last = visitedCoords[visitedCoords.length - 1];
-      if (!last || Math.abs(deltaLng(last[0], santaLng)) > 0.02 || Math.abs(last[1] - santaLat) > 0.02) {
-        visitedCoords.push([santaLng, santaLat]);
-      }
-      // Still mark stops whose ISO is in visitedIsos
-      allStops.forEach((s) => {
-        const iso = normaliseIso(s.iso, s);
-        if (iso && visitedIsoSet.has(iso)) visitedStopIds.add(s.id);
+    if (rawVisitedIds && rawVisitedIds.length > 0) {
+      // Exact chronological visited order supplied by window.SantaTracker
+      // (works cleanly for both full ~90-country runs AND short prep circuits)
+      rawVisitedIds.forEach((id) => {
+        visitedStopIds.add(id);
+        const s = stopById.get(id);
+        if (s && Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng))) {
+          pushUniqueCoord(visitedCoords, s.lng, s.lat);
+        }
       });
+      pushUniqueCoord(visitedCoords, santaLng, santaLat);
+    } else {
+      const hasDeliveryRun = Boolean(state?.isLiveEve || state?.simMode || state?.routePreviewActive);
+      if (hasDeliveryRun && curIdx >= 0 && allStops.length > 0) {
+        const endIdx = santaBetweenPrevAndCur && prevIdx >= 0 ? prevIdx : curIdx;
+        for (let i = 0; i <= endIdx; i++) {
+          const s = allStops[i];
+          if (!s || !Number.isFinite(Number(s.lat)) || !Number.isFinite(Number(s.lng))) continue;
+          visitedStopIds.add(s.id);
+          pushUniqueCoord(visitedCoords, s.lng, s.lat);
+        }
+        pushUniqueCoord(visitedCoords, santaLng, santaLat);
+      } else {
+        if (prev && Number.isFinite(Number(prev.lat)) && Number.isFinite(Number(prev.lng))) {
+          pushUniqueCoord(visitedCoords, prev.lng, prev.lat);
+        } else if (cur && Number.isFinite(Number(cur.lat)) && Number.isFinite(Number(cur.lng))) {
+          pushUniqueCoord(visitedCoords, cur.lng, cur.lat);
+        }
+        pushUniqueCoord(visitedCoords, santaLng, santaLat);
+        allStops.forEach((s) => {
+          const iso = normaliseIso(s.iso, s);
+          if (iso && visitedIsoSet.has(iso)) visitedStopIds.add(s.id);
+        });
+      }
     }
 
     // Dashed cyan preview arc to next stop (or currentStop if approaching it)
     const previewTarget = santaBetweenPrevAndCur && cur ? cur : next;
     const previewCoords = [];
     if (previewTarget && Number.isFinite(Number(previewTarget.lat)) && Number.isFinite(Number(previewTarget.lng))) {
-      const targetLng = wrapLng(previewTarget.lng);
-      const targetLat = clampLat(previewTarget.lat, 84);
-      if (Math.abs(deltaLng(santaLng, targetLng)) > 0.02 || Math.abs(santaLat - targetLat) > 0.02) {
-        previewCoords.push([santaLng, santaLat], [targetLng, targetLat]);
+      pushUniqueCoord(previewCoords, santaLng, santaLat);
+      pushUniqueCoord(previewCoords, previewTarget.lng, previewTarget.lat);
+    }
+
+    // Faint dotted planned upcoming route ahead (when routePreviewActive is true)
+    const plannedCoords = [];
+    if (state?.routePreviewActive && allStops.length > 1) {
+      const startIdx = nextIdx >= 0 ? nextIdx : curIdx >= 0 ? Math.min(allStops.length - 1, curIdx + 1) : 0;
+      if (previewTarget && Number.isFinite(Number(previewTarget.lat)) && Number.isFinite(Number(previewTarget.lng))) {
+        pushUniqueCoord(plannedCoords, previewTarget.lng, previewTarget.lat);
+      } else {
+        pushUniqueCoord(plannedCoords, santaLng, santaLat);
+      }
+      for (let i = startIdx; i < allStops.length; i++) {
+        const s = allStops[i];
+        if (!s || !Number.isFinite(Number(s.lat)) || !Number.isFinite(Number(s.lng))) continue;
+        pushUniqueCoord(plannedCoords, s.lng, s.lat);
       }
     }
 
@@ -280,8 +373,9 @@
       curIdx,
       nextIdx,
       visitedStopIds,
-      visitedCoords,
-      previewCoords,
+      visitedSegments: splitAntimeridianSegments(visitedCoords),
+      previewSegments: splitAntimeridianSegments(previewCoords),
+      plannedSegments: splitAntimeridianSegments(plannedCoords),
     };
   }
 
@@ -509,7 +603,7 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px 14px;
+        gap: 8px 13px;
         padding: 7px 12px;
         border-radius: 10px;
         background: rgba(11, 14, 28, 0.78);
@@ -520,6 +614,7 @@
         font-size: 0.72rem;
         color: rgba(248, 245, 253, 0.88);
         pointer-events: none;
+        max-width: calc(100% - 24px);
       }
 
       #${CONTAINER_ID} .st-map-legend-item {
@@ -527,6 +622,10 @@
         align-items: center;
         gap: 6px;
         white-space: nowrap;
+      }
+
+      #${CONTAINER_ID} .st-map-legend-item[hidden] {
+        display: none;
       }
 
       #${CONTAINER_ID} .st-map-swatch {
@@ -548,6 +647,12 @@
         box-shadow: 0 0 6px rgba(255, 46, 99, 0.7);
       }
 
+      #${CONTAINER_ID} .st-map-swatch--visitor {
+        background: #162d47;
+        border: 1.5px solid #00eefc;
+        box-shadow: 0 0 6px rgba(0, 238, 252, 0.65);
+      }
+
       #${CONTAINER_ID} .st-map-swatch--upcoming {
         background: #1b1d2e;
         border: 1px solid #48507a;
@@ -564,6 +669,12 @@
         width: 16px;
         height: 0;
         border-top: 2px dashed #00eefc;
+      }
+
+      #${CONTAINER_ID} .st-map-swatch--planned {
+        width: 16px;
+        height: 0;
+        border-top: 2px dotted rgba(56, 189, 248, 0.65);
       }
 
       #${CONTAINER_ID} .st-map-loading {
@@ -640,11 +751,19 @@
         font-style: normal;
       }
 
+      #${CONTAINER_ID} .st-map-fallback-tooltip .st-map-tt-home {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.69rem;
+        color: #38bdf8;
+        font-weight: 600;
+      }
+
       @media (max-width: 640px) {
         #${CONTAINER_ID} {
           height: 370px;
           min-height: 330px;
-          border-radius: 14px;
+          border-radius: inherit;
         }
         #${CONTAINER_ID} .st-map-hud-tl {
           top: 8px;
@@ -676,9 +795,10 @@
           bottom: 8px;
           left: 8px;
           right: 8px;
+          max-width: none;
           padding: 5px 9px;
-          gap: 6px 10px;
-          font-size: 0.66rem;
+          gap: 5px 9px;
+          font-size: 0.65rem;
         }
       }
 
@@ -724,9 +844,11 @@
       <div class="st-map-legend" aria-hidden="true">
         <span class="st-map-legend-item"><span class="st-map-swatch st-map-swatch--visited"></span>Visited</span>
         <span class="st-map-legend-item"><span class="st-map-swatch st-map-swatch--current"></span>Current</span>
+        <span class="st-map-legend-item" data-st-legend-visitor hidden><span class="st-map-swatch st-map-swatch--visitor"></span>Your Country</span>
         <span class="st-map-legend-item"><span class="st-map-swatch st-map-swatch--upcoming"></span>Upcoming</span>
         <span class="st-map-legend-item"><span class="st-map-swatch st-map-swatch--trail"></span>Flight Path</span>
-        <span class="st-map-legend-item"><span class="st-map-swatch st-map-swatch--next"></span>Next Stop</span>
+        <span class="st-map-legend-item"><span class="st-map-swatch st-map-swatch--next"></span>Next Country</span>
+        <span class="st-map-legend-item" data-st-legend-planned hidden><span class="st-map-swatch st-map-swatch--planned"></span>Planned Route</span>
       </div>
     `;
 
@@ -735,6 +857,8 @@
     followBtnEl = rootEl.querySelector('[data-st-follow]');
     badgeModeEl = rootEl.querySelector('[data-st-mode]');
     badgeCoordsEl = rootEl.querySelector('[data-st-coords]');
+    legendVisitorEl = rootEl.querySelector('[data-st-legend-visitor]');
+    legendPlannedEl = rootEl.querySelector('[data-st-legend-planned]');
 
     followBtnEl.addEventListener('click', () => {
       setFollowSanta(!followSanta, true);
@@ -777,7 +901,9 @@
     if (!state || !containerEl) return;
     const dotEl = containerEl.querySelector('[data-st-dot]');
     if (badgeModeEl) {
-      if (state.isLiveEve && !state.simMode) {
+      if (state.routePreviewActive) {
+        badgeModeEl.textContent = 'Planned Route Preview';
+      } else if (state.isLiveEve && !state.simMode) {
         badgeModeEl.textContent = 'Live Christmas Eve Radar';
       } else if (state.simMode) {
         badgeModeEl.textContent = 'Time-Travel Radar';
@@ -786,13 +912,22 @@
       }
     }
     if (dotEl) {
-      dotEl.classList.toggle('is-sim', Boolean(state.simMode));
-      dotEl.classList.toggle('is-prep', !state.isLiveEve && !state.simMode);
+      dotEl.classList.toggle('is-sim', Boolean(state.simMode || state.routePreviewActive));
+      dotEl.classList.toggle('is-prep', !state.isLiveEve && !state.simMode && !state.routePreviewActive);
     }
     if (badgeCoordsEl) {
       const lat = state.lat ?? state.currentStop?.lat ?? 90;
       const lng = state.lng ?? state.currentStop?.lng ?? 0;
       badgeCoordsEl.textContent = formatCoords(lat, lng);
+    }
+    if (legendVisitorEl) {
+      const visitorIso = getVisitorIso(state);
+      const visitedSet = getVisitedIsoSet(state);
+      const curIso = getCurrentIso(state);
+      legendVisitorEl.hidden = !(visitorIso && visitorIso !== curIso && !visitedSet.has(visitorIso));
+    }
+    if (legendPlannedEl) {
+      legendPlannedEl.hidden = !state.routePreviewActive;
     }
   }
 
@@ -800,7 +935,6 @@
 
   function loadScript(src, timeoutMs = 8500) {
     return new Promise((resolve, reject) => {
-      // Avoid duplicate script tags if already present
       const existing = document.querySelector(`script[src="${src}"]`);
       if (existing && existing.dataset.loaded === 'true') {
         resolve();
@@ -859,7 +993,6 @@
       root.setThemes([am5themes_Animated.new(root)]);
     }
 
-    // Subtle crisp chart container
     const chart = root.container.children.push(
       am5map.MapChart.new(root, {
         panX: 'rotateX',
@@ -955,7 +1088,7 @@
       return tip;
     }
 
-    // 2. Country polygons
+    // 2. Country polygons (country-only tooltips, zero city names)
     const polygonSeries = chart.series.push(
       am5map.MapPolygonSeries.new(root, {
         geoJSON: am5geodata_worldLow,
@@ -981,19 +1114,21 @@
       const iso = normaliseIso(ctx.id);
       const curIso = getCurrentIso(currentState);
       const visitedSet = getVisitedIsoSet(currentState);
+      const visitorIso = getVisitorIso(currentState);
       const matchedStop = findStopByIso(iso);
+      const isHome = Boolean(iso && iso === visitorIso);
 
-      let statusLine = 'Upcoming stop';
+      let statusLine = isHome ? 'Your Country · Santa is approaching!' : 'Upcoming country';
       if (iso && iso === curIso) {
-        statusLine = 'Santa is visiting right now!';
+        statusLine = isHome ? 'Your Country · Santa is here right now!' : 'Santa is visiting right now!';
       } else if (iso && visitedSet.has(iso)) {
-        statusLine = 'Visited by Santa';
+        statusLine = isHome ? 'Your Country · Visited by Santa!' : 'Visited by Santa';
       }
 
-      if (matchedStop) {
-        return `[bold #fbbf24]${matchedStop.flag ? matchedStop.flag + ' ' : ''}${ctx.name}[/]\n${matchedStop.city} · [#00eefc]${statusLine}[/]`;
-      }
-      return `[bold #fbbf24]${ctx.name}[/]\n[#b8bdd4]${statusLine}[/]`;
+      const flagPrefix = matchedStop?.flag ? `${matchedStop.flag} ` : '';
+      const countryName = matchedStop?.country || ctx.name;
+      const greetingLine = matchedStop?.greeting ? `\n[#b8bdd4]“${matchedStop.greeting}”[/]` : '';
+      return `[bold #fbbf24]${flagPrefix}${countryName}[/]\n[#00eefc]${statusLine}[/]${greetingLine}`;
     });
 
     polygonSeries.mapPolygons.template.states.create('hover', {
@@ -1010,11 +1145,21 @@
       dispatchSelectStop(matchedStop ? matchedStop.id : null, iso);
     });
 
-    // 3. Visited golden flight path (soft aura + crisp golden core)
+    // 3. Faint dotted upcoming planned route ahead (visible in Planned Route mode)
+    const plannedRouteSeries = chart.series.push(am5map.MapLineSeries.new(root, {}));
+    plannedRouteSeries.mapLines.template.setAll({
+      stroke: am5.color(COLORS.plannedRoute),
+      strokeWidth: 1.5,
+      strokeOpacity: 0.36,
+      strokeDasharray: [2, 5],
+      interactive: false,
+    });
+
+    // 4. Visited golden flight path (soft aura + crisp golden core, antimeridian-safe)
     const visitedGlowSeries = chart.series.push(am5map.MapLineSeries.new(root, {}));
     visitedGlowSeries.mapLines.template.setAll({
       stroke: am5.color(COLORS.gold),
-      strokeWidth: 6.5,
+      strokeWidth: 6.0,
       strokeOpacity: 0.16,
       interactive: false,
     });
@@ -1022,22 +1167,70 @@
     const visitedLineSeries = chart.series.push(am5map.MapLineSeries.new(root, {}));
     visitedLineSeries.mapLines.template.setAll({
       stroke: am5.color(COLORS.gold),
-      strokeWidth: 2.3,
+      strokeWidth: 2.25,
       strokeOpacity: 0.92,
       interactive: false,
     });
 
-    // 4. Dashed cyan preview arc to next stop
+    // 5. Dashed cyan preview arc to next country
     const previewLineSeries = chart.series.push(am5map.MapLineSeries.new(root, {}));
     previewLineSeries.mapLines.template.setAll({
       stroke: am5.color(COLORS.cyan),
-      strokeWidth: 2.2,
+      strokeWidth: 2.15,
       strokeOpacity: 0.88,
       strokeDasharray: [6, 5],
       interactive: false,
     });
 
-    // 5. Clickable city stop pins
+    // 6. Subtle pulsing icy-cyan beacon on visitor's home country (while unvisited)
+    const visitorPointSeries = chart.series.push(
+      am5map.MapPointSeries.new(root, {
+        longitudeField: 'longitude',
+        latitudeField: 'latitude',
+      })
+    );
+    visitorPointSeries.bullets.push((bulletRoot) => {
+      const container = am5.Container.new(bulletRoot, {
+        interactive: false,
+        interactiveChildren: false,
+      });
+
+      const ring = container.children.push(
+        am5.Circle.new(bulletRoot, {
+          radius: 7,
+          fill: am5.color(COLORS.cyan),
+          fillOpacity: 0.16,
+          stroke: am5.color(COLORS.cyan),
+          strokeWidth: 1.5,
+          strokeOpacity: 0.85,
+          centerX: am5.p50,
+          centerY: am5.p50,
+        })
+      );
+
+      if (!REDUCED_MOTION) {
+        ring.animate({
+          key: 'scale',
+          from: 1,
+          to: 2.6,
+          duration: 2400,
+          easing: am5.ease.out(am5.ease.cubic),
+          loops: Infinity,
+        });
+        ring.animate({
+          key: 'opacity',
+          from: 0.8,
+          to: 0,
+          duration: 2400,
+          easing: am5.ease.out(am5.ease.cubic),
+          loops: Infinity,
+        });
+      }
+
+      return am5.Bullet.new(bulletRoot, { sprite: container });
+    });
+
+    // 7. Clickable country stop pins (scaled neatly for ~90 countries, zero city names)
     const stopPointSeries = chart.series.push(
       am5map.MapPointSeries.new(root, {
         longitudeField: 'longitude',
@@ -1055,13 +1248,13 @@
         cursorOverStyle: 'pointer',
         interactive: true,
         interactiveChildren: false,
-        tooltipText: `[bold #fbbf24]${ctx.flag ? ctx.flag + ' ' : ''}${ctx.city || ''}, ${ctx.country || ''}[/]\n[#00eefc]“${ctx.greeting || 'Merry Christmas!'}”[/]`,
+        tooltipText: `[bold #fbbf24]${ctx.flag ? ctx.flag + ' ' : ''}${ctx.country || ''}[/]\n[#00eefc]“${ctx.greeting || 'Merry Christmas!'}”[/]`,
       });
 
-      // Invisible generous hit area for easy touch & mouse hover/clicking
+      // Balanced hit area so ~90 country pins stay easy to tap without overlapping
       container.children.push(
         am5.Circle.new(bulletRoot, {
-          radius: 11,
+          radius: 7.5,
           fill: am5.color(0x000000),
           fillOpacity: 0,
           centerX: am5.p50,
@@ -1071,12 +1264,12 @@
 
       const halo = container.children.push(
         am5.Circle.new(bulletRoot, {
-          radius: 7,
-          fill: am5.color(COLORS.gold),
-          fillOpacity: 0.16,
-          stroke: am5.color(COLORS.gold),
-          strokeOpacity: 0.4,
-          strokeWidth: 1,
+          radius: 4.0,
+          fill: am5.color(0x94a3b8),
+          fillOpacity: 0.1,
+          stroke: am5.color(0x64748b),
+          strokeOpacity: 0.28,
+          strokeWidth: 0.85,
           centerX: am5.p50,
           centerY: am5.p50,
         })
@@ -1084,10 +1277,10 @@
 
       const dot = container.children.push(
         am5.Circle.new(bulletRoot, {
-          radius: 3.6,
-          fill: am5.color(0xdbe2f4),
+          radius: 2.2,
+          fill: am5.color(0xcbd5f5),
           stroke: am5.color(0x0a0f22),
-          strokeWidth: 1.2,
+          strokeWidth: 0.85,
           centerX: am5.p50,
           centerY: am5.p50,
         })
@@ -1098,7 +1291,7 @@
       });
 
       if (ctx.id) {
-        stopBulletMap.set(ctx.id, { dot, halo, container });
+        stopBulletMap.set(ctx.id, { dot, halo, container, iso: ctx.iso, flag: ctx.flag, country: ctx.country, greeting: ctx.greeting });
       }
 
       return am5.Bullet.new(bulletRoot, {
@@ -1106,7 +1299,7 @@
       });
     });
 
-    // 6. Animated Santa Sleigh marker (single persistent dataItem updated in-place)
+    // 8. Animated Santa Sleigh marker (single persistent dataItem updated in-place)
     const santaPointSeries = chart.series.push(
       am5map.MapPointSeries.new(root, {
         longitudeField: 'longitude',
@@ -1173,7 +1366,6 @@
           loops: Infinity,
         });
 
-        // Staggered second golden pulse
         window.setTimeout(() => {
           if (bulletRoot.isDisposed()) return;
           pulseGold.animate({
@@ -1221,7 +1413,7 @@
         })
       );
 
-      // Rudolph bright nose beacon dot on the leading edge of the badge
+      // Rudolph bright nose beacon dot
       container.children.push(
         am5.Circle.new(bulletRoot, {
           radius: 3.2,
@@ -1282,6 +1474,7 @@
     let polygonsReady = false;
     let lastStopsSignature = '';
     let lastCountryColorKey = '';
+    let lastVisitorBeaconKey = '';
     let lastPinStatusKey = '';
     let lastRouteKey = '';
     let lastSantaLng = null;
@@ -1300,8 +1493,7 @@
         .map((s) => ({
           id: s.id,
           iso: normaliseIso(s.iso, s),
-          city: s.city || s.country || s.id,
-          country: s.country || '',
+          country: getStopCountryLabel(s),
           flag: s.flag || '',
           greeting: s.greeting || 'Merry Christmas!',
           longitude: wrapLng(s.lng),
@@ -1309,13 +1501,15 @@
         }));
       stopPointSeries.data.setAll(pinData);
       lastPinStatusKey = '';
+      lastVisitorBeaconKey = '';
     }
 
     function applyCountryColours(state, force) {
       if (!polygonsReady) return;
       const curIso = getCurrentIso(state);
+      const visitorIso = getVisitorIso(state);
       const visitedSet = getVisitedIsoSet(state);
-      const key = `${curIso}|${Array.from(visitedSet).sort().join(',')}`;
+      const key = `${curIso}|${visitorIso}|${Array.from(visitedSet).sort().join(',')}`;
       if (!force && key === lastCountryColorKey) return;
       lastCountryColorKey = key;
 
@@ -1327,54 +1521,98 @@
             fill: am5.color(COLORS.currentFill),
             stroke: am5.color(COLORS.currentStroke),
             strokeWidth: 1.75,
+            strokeOpacity: 1,
           });
         } else if (visitedSet.has(iso)) {
           polygon.setAll({
             fill: am5.color(COLORS.visitedFill),
             stroke: am5.color(COLORS.visitedStroke),
             strokeWidth: 0.95,
+            strokeOpacity: 0.95,
+          });
+        } else if (visitorIso && iso === visitorIso) {
+          polygon.setAll({
+            fill: am5.color(COLORS.visitorFill),
+            stroke: am5.color(COLORS.visitorStroke),
+            strokeWidth: 1.85,
+            strokeOpacity: 0.95,
           });
         } else {
           polygon.setAll({
             fill: am5.color(COLORS.upcomingFill),
             stroke: am5.color(COLORS.upcomingStroke),
             strokeWidth: 0.6,
+            strokeOpacity: 1,
           });
         }
       });
     }
 
+    function applyVisitorBeacon(state, allStops) {
+      const curIso = getCurrentIso(state);
+      const visitorIso = getVisitorIso(state);
+      const visitedSet = getVisitedIsoSet(state);
+      const showBeacon = Boolean(visitorIso && visitorIso !== curIso && !visitedSet.has(visitorIso));
+      const key = showBeacon ? visitorIso : 'off';
+      if (key === lastVisitorBeaconKey) return;
+      lastVisitorBeaconKey = key;
+
+      if (!showBeacon) {
+        visitorPointSeries.data.setAll([]);
+        return;
+      }
+      const homeStop = allStops.find((s) => normaliseIso(s.iso, s) === visitorIso);
+      if (homeStop && Number.isFinite(Number(homeStop.lat)) && Number.isFinite(Number(homeStop.lng))) {
+        visitorPointSeries.data.setAll([
+          {
+            longitude: wrapLng(homeStop.lng),
+            latitude: clampLat(homeStop.lat, 84),
+          },
+        ]);
+      } else {
+        visitorPointSeries.data.setAll([]);
+      }
+    }
+
     function applyStopPinColours(state, visitedStopIds) {
       const curId = state?.currentStop?.id || '';
       const nextId = state?.nextStop?.id || '';
-      const key = `${curId}|${nextId}|${visitedStopIds.size}`;
+      const visitorIso = getVisitorIso(state);
+      const key = `${curId}|${nextId}|${visitorIso}|${visitedStopIds.size}`;
       if (key === lastPinStatusKey) return;
       lastPinStatusKey = key;
 
       stopBulletMap.forEach((refs, id) => {
+        const isHome = Boolean(visitorIso && refs.iso === visitorIso);
+        const homeNote = isHome ? '\n[#38bdf8]Your Country[/]' : '';
+        refs.container.set(
+          'tooltipText',
+          `[bold #fbbf24]${refs.flag ? refs.flag + ' ' : ''}${refs.country || ''}[/]\n[#00eefc]“${refs.greeting || 'Merry Christmas!'}”[/]${homeNote}`
+        );
+
         if (id === curId) {
           refs.dot.setAll({
-            radius: 5.2,
+            radius: 4.5,
             fill: am5.color(COLORS.crimson),
             stroke: am5.color(COLORS.gold),
-            strokeWidth: 1.8,
+            strokeWidth: 1.6,
           });
           refs.halo.setAll({
-            radius: 10,
+            radius: 8.8,
             fill: am5.color(COLORS.crimson),
             fillOpacity: 0.28,
             stroke: am5.color(COLORS.gold),
-            strokeOpacity: 0.8,
+            strokeOpacity: 0.85,
           });
         } else if (id === nextId) {
           refs.dot.setAll({
-            radius: 4.4,
+            radius: 3.6,
             fill: am5.color(COLORS.cyan),
             stroke: am5.color(0x0a0f22),
-            strokeWidth: 1.3,
+            strokeWidth: 1.2,
           });
           refs.halo.setAll({
-            radius: 9,
+            radius: 7.4,
             fill: am5.color(COLORS.cyan),
             fillOpacity: 0.22,
             stroke: am5.color(COLORS.cyan),
@@ -1382,54 +1620,73 @@
           });
         } else if (visitedStopIds.has(id)) {
           refs.dot.setAll({
-            radius: 4,
+            radius: 2.8,
             fill: am5.color(COLORS.emerald),
             stroke: am5.color(COLORS.gold),
-            strokeWidth: 1.1,
+            strokeWidth: 0.95,
           });
           refs.halo.setAll({
-            radius: 7.5,
+            radius: 5.2,
             fill: am5.color(COLORS.emerald),
-            fillOpacity: 0.18,
+            fillOpacity: 0.16,
             stroke: am5.color(COLORS.gold),
-            strokeOpacity: 0.45,
+            strokeOpacity: 0.4,
+          });
+        } else if (isHome) {
+          refs.dot.setAll({
+            radius: 3.6,
+            fill: am5.color(COLORS.cyan),
+            stroke: am5.color(0xffffff),
+            strokeWidth: 1.2,
+          });
+          refs.halo.setAll({
+            radius: 7.6,
+            fill: am5.color(COLORS.cyan),
+            fillOpacity: 0.2,
+            stroke: am5.color(COLORS.cyan),
+            strokeOpacity: 0.8,
           });
         } else {
           refs.dot.setAll({
-            radius: 3.1,
+            radius: 2.2,
             fill: am5.color(0xcbd5f5),
             stroke: am5.color(0x0a0f22),
-            strokeWidth: 1,
+            strokeWidth: 0.85,
           });
           refs.halo.setAll({
-            radius: 5.8,
+            radius: 4.0,
             fill: am5.color(0x94a3b8),
-            fillOpacity: 0.12,
+            fillOpacity: 0.1,
             stroke: am5.color(0x64748b),
-            strokeOpacity: 0.35,
+            strokeOpacity: 0.28,
           });
         }
       });
     }
 
-    function updateRouteLines(route) {
-      const vLen = route.visitedCoords.length;
-      const pLen = route.previewCoords.length;
-      const lastV = vLen ? route.visitedCoords[vLen - 1] : [0, 0];
-      const lastP = pLen ? route.previewCoords[pLen - 1] : [0, 0];
-      const key = `${vLen}:${lastV[0].toFixed(2)},${lastV[1].toFixed(2)}|${pLen}:${lastP[0].toFixed(2)},${lastP[1].toFixed(2)}`;
+    function segmentsToGeoData(segments) {
+      return segments.map((coords) => ({
+        geometry: {
+          type: 'LineString',
+          coordinates: coords,
+        },
+      }));
+    }
+
+    function updateRouteLines(route, routePreviewActive) {
+      const vSegs = route.visitedSegments;
+      const pSegs = route.previewSegments;
+      const uSegs = route.plannedSegments;
+      const vLastSeg = vSegs.length ? vSegs[vSegs.length - 1] : null;
+      const vLastPt = vLastSeg ? vLastSeg[vLastSeg.length - 1] : [0, 0];
+      const pLastSeg = pSegs.length ? pSegs[pSegs.length - 1] : null;
+      const pLastPt = pLastSeg ? pLastSeg[pLastSeg.length - 1] : [0, 0];
+      const key = `${vSegs.length}:${vLastSeg ? vLastSeg.length : 0}:${vLastPt[0].toFixed(2)},${vLastPt[1].toFixed(2)}|${pSegs.length}:${pLastPt[0].toFixed(2)},${pLastPt[1].toFixed(2)}|${routePreviewActive ? uSegs.length : 0}:${route.curIdx}`;
       if (key === lastRouteKey) return;
       lastRouteKey = key;
 
-      if (vLen >= 2) {
-        const lineData = [
-          {
-            geometry: {
-              type: 'LineString',
-              coordinates: route.visitedCoords,
-            },
-          },
-        ];
+      if (vSegs.length > 0) {
+        const lineData = segmentsToGeoData(vSegs);
         visitedGlowSeries.data.setAll(lineData);
         visitedLineSeries.data.setAll(lineData);
       } else {
@@ -1437,17 +1694,16 @@
         visitedLineSeries.data.setAll([]);
       }
 
-      if (pLen >= 2) {
-        previewLineSeries.data.setAll([
-          {
-            geometry: {
-              type: 'LineString',
-              coordinates: route.previewCoords,
-            },
-          },
-        ]);
+      if (pSegs.length > 0) {
+        previewLineSeries.data.setAll(segmentsToGeoData(pSegs));
       } else {
         previewLineSeries.data.setAll([]);
+      }
+
+      if (routePreviewActive && uSegs.length > 0) {
+        plannedRouteSeries.data.setAll(segmentsToGeoData(uSegs));
+      } else {
+        plannedRouteSeries.data.setAll([]);
       }
     }
 
@@ -1476,8 +1732,8 @@
       if (santaBadgeContainer) {
         const cur = state?.currentStop;
         const next = state?.nextStop;
-        const here = cur ? `${cur.flag ? cur.flag + ' ' : ''}${cur.city}, ${cur.country}` : 'North Pole Skies';
-        const heading = next ? `\nNext: [#00eefc]${next.flag ? next.flag + ' ' : ''}${next.city}[/]` : '';
+        const here = cur ? `${cur.flag ? cur.flag + ' ' : ''}${getStopCountryLabel(cur)}` : 'North Pole Skies';
+        const heading = next ? `\nNext: [#00eefc]${next.flag ? next.flag + ' ' : ''}${getStopCountryLabel(next)}[/]` : '';
         santaBadgeContainer.set('tooltipText', `[bold #fbbf24]Santa’s Sleigh[/]\n${here}${heading}`);
       }
     }
@@ -1506,7 +1762,6 @@
       }
     });
 
-    // Ensure stop pins sync once ready
     if (stops.length) {
       syncStopsIfNeeded(stops);
     }
@@ -1517,8 +1772,9 @@
         syncStopsIfNeeded(allStops);
         const route = computeRouteGeometry(state, allStops);
         applyCountryColours(state, false);
+        applyVisitorBeacon(state, allStops);
         applyStopPinColours(state, route.visitedStopIds);
-        updateRouteLines(route);
+        updateRouteLines(route, Boolean(state?.routePreviewActive));
         updateSantaMarker(state, route);
         if (followSanta) {
           focusSanta(state, false);
@@ -1559,7 +1815,6 @@
     let height = 460;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Camera state (pan in normalised world coords, zoom 1..6)
     let zoom = 1;
     let centerLng = 10;
     let centerLat = 15;
@@ -1577,17 +1832,41 @@
       draw(performance.now());
     }
 
-    // Equirectangular-curved projection with horizontal wrap around centerLng
     function project(lng, lat) {
       const dLng = deltaLng(centerLng, lng);
       const scaleX = (width / 360) * zoom;
       const scaleY = (height / 172) * zoom;
-      // Subtle Natural-Earth-like pole pinch
       const latRad = (clampLat(lat, 85) * Math.PI) / 180;
       const pinch = 0.72 + 0.28 * Math.cos(latRad);
       const x = width * 0.5 + dLng * scaleX * pinch;
       const y = height * 0.5 - (clampLat(lat, 85) - centerLat) * scaleY;
       return { x, y, dLng };
+    }
+
+    function drawSegments(segments, strokeStyle, lineWidth, dash) {
+      if (!segments || !segments.length) return;
+      ctx.save();
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (dash) ctx.setLineDash(dash);
+      segments.forEach((seg) => {
+        if (seg.length < 2) return;
+        ctx.beginPath();
+        let prev = null;
+        seg.forEach(([lng, lat]) => {
+          const p = project(lng, lat);
+          if (!prev || Math.abs(p.x - prev.x) > width * 0.45) {
+            ctx.moveTo(p.x, p.y);
+          } else {
+            ctx.lineTo(p.x, p.y);
+          }
+          prev = p;
+        });
+        ctx.stroke();
+      });
+      ctx.restore();
     }
 
     function draw(now) {
@@ -1654,21 +1933,28 @@
       const route = routeCache || computeRouteGeometry(state, stops);
       const curId = state?.currentStop?.id || '';
       const nextId = state?.nextStop?.id || '';
+      const visitorIso = getVisitorIso(state);
+      const visitedIsoSet = getVisitedIsoSet(state);
 
-      // 3. Soft emerald/crimson aura glow around visited & current stops
+      // 3. Soft emerald/crimson/cyan aura glow around visited, current & home stops
       stops.forEach((s) => {
         if (!Number.isFinite(Number(s.lat)) || !Number.isFinite(Number(s.lng))) return;
+        const iso = normaliseIso(s.iso, s);
         const isCurrent = s.id === curId;
-        const isVisited = route.visitedStopIds.has(s.id);
-        if (!isCurrent && !isVisited) return;
+        const isVisited = route.visitedStopIds.has(s.id) || (iso && visitedIsoSet.has(iso));
+        const isHomeUnvisited = Boolean(visitorIso && iso === visitorIso && !isCurrent && !isVisited);
+        if (!isCurrent && !isVisited && !isHomeUnvisited) return;
         const p = project(s.lng, s.lat);
-        const r = (isCurrent ? 28 : 18) * Math.sqrt(zoom);
+        const r = (isCurrent ? 26 : isHomeUnvisited ? 20 : 14) * Math.sqrt(zoom);
         const grad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
         if (isCurrent) {
           grad.addColorStop(0, 'rgba(255, 46, 99, 0.55)');
           grad.addColorStop(1, 'rgba(255, 46, 99, 0)');
+        } else if (isHomeUnvisited) {
+          grad.addColorStop(0, 'rgba(0, 238, 252, 0.42)');
+          grad.addColorStop(1, 'rgba(0, 238, 252, 0)');
         } else {
-          grad.addColorStop(0, 'rgba(34, 197, 94, 0.34)');
+          grad.addColorStop(0, 'rgba(34, 197, 94, 0.28)');
           grad.addColorStop(1, 'rgba(22, 101, 52, 0)');
         }
         ctx.fillStyle = grad;
@@ -1677,98 +1963,97 @@
         ctx.fill();
       });
 
-      // 4. Golden visited flight path (antimeridian-safe segment drawing)
-      if (route.visitedCoords.length >= 2) {
-        const drawPath = (strokeStyle, lineWidth) => {
-          ctx.strokeStyle = strokeStyle;
-          ctx.lineWidth = lineWidth;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.beginPath();
-          let prev = null;
-          route.visitedCoords.forEach(([lng, lat]) => {
-            const p = project(lng, lat);
-            if (!prev || Math.abs(p.x - prev.x) > width * 0.45) {
-              ctx.moveTo(p.x, p.y);
-            } else {
-              ctx.lineTo(p.x, p.y);
-            }
-            prev = p;
-          });
-          ctx.stroke();
-        };
-        drawPath('rgba(251, 191, 36, 0.22)', 6);
-        drawPath('#fbbf24', 2.2);
+      // 4. Faint dotted upcoming planned route (Planned Route mode)
+      if (state?.routePreviewActive && route.plannedSegments.length > 0) {
+        drawSegments(route.plannedSegments, 'rgba(56, 189, 248, 0.36)', 1.5, [2, 5]);
       }
 
-      // 5. Dashed cyan preview arc to next stop
-      if (route.previewCoords.length >= 2) {
-        const a = project(route.previewCoords[0][0], route.previewCoords[0][1]);
-        const b = project(route.previewCoords[1][0], route.previewCoords[1][1]);
-        if (Math.abs(a.x - b.x) < width * 0.55) {
-          ctx.save();
-          ctx.strokeStyle = '#00eefc';
-          ctx.lineWidth = 2.1;
-          ctx.setLineDash([6, 5]);
-          ctx.beginPath();
-          const midX = (a.x + b.x) * 0.5;
-          const midY = (a.y + b.y) * 0.5 - Math.min(32, Math.hypot(b.x - a.x, b.y - a.y) * 0.18);
-          ctx.moveTo(a.x, a.y);
-          ctx.quadraticCurveTo(midX, midY, b.x, b.y);
-          ctx.stroke();
-          ctx.restore();
-        }
+      // 5. Antimeridian-safe golden visited flight path
+      if (route.visitedSegments.length > 0) {
+        drawSegments(route.visitedSegments, 'rgba(251, 191, 36, 0.22)', 6, null);
+        drawSegments(route.visitedSegments, '#fbbf24', 2.2, null);
       }
 
-      // 6. Clickable city stop pins
+      // 6. Antimeridian-safe dashed cyan preview arc to next country
+      if (route.previewSegments.length > 0) {
+        drawSegments(route.previewSegments, '#00eefc', 2.1, [6, 5]);
+      }
+
+      // 7. Clickable country pins (scaled neatly for ~90 countries)
+      const homePulsePhase = REDUCED_MOTION ? 0.4 : (now % 2400) / 2400;
       stops.forEach((s) => {
         if (!Number.isFinite(Number(s.lat)) || !Number.isFinite(Number(s.lng))) return;
         const p = project(s.lng, s.lat);
+        const iso = normaliseIso(s.iso, s);
         const isCurrent = s.id === curId;
         const isNext = s.id === nextId;
-        const isVisited = route.visitedStopIds.has(s.id);
+        const isVisited = route.visitedStopIds.has(s.id) || (iso && visitedIsoSet.has(iso));
+        const isHomeUnvisited = Boolean(visitorIso && iso === visitorIso && !isCurrent && !isVisited);
         const isHover = hoveredStop && hoveredStop.id === s.id;
 
+        if (isHomeUnvisited) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 7 + homePulsePhase * 13, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(0, 238, 252, ${(1 - homePulsePhase) * 0.85})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
         ctx.beginPath();
-        ctx.arc(p.x, p.y, isHover ? 8 : isCurrent ? 7 : 5, 0, Math.PI * 2);
+        ctx.arc(
+          p.x,
+          p.y,
+          isHover ? 7.5 : isCurrent ? 7.2 : isHomeUnvisited || isNext ? 6.2 : isVisited ? 4.4 : 3.6,
+          0,
+          Math.PI * 2
+        );
         ctx.fillStyle = isCurrent
           ? 'rgba(255, 46, 99, 0.35)'
-          : isNext
-            ? 'rgba(0, 238, 252, 0.28)'
+          : isHomeUnvisited || isNext
+            ? 'rgba(0, 238, 252, 0.26)'
             : isVisited
-              ? 'rgba(34, 197, 94, 0.25)'
-              : 'rgba(148, 163, 184, 0.18)';
+              ? 'rgba(34, 197, 94, 0.22)'
+              : 'rgba(148, 163, 184, 0.14)';
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, isHover ? 4.8 : isCurrent ? 4.4 : 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = isCurrent ? '#ff2e63' : isNext ? '#00eefc' : isVisited ? '#22c55e' : '#cbd5f5';
+        ctx.arc(
+          p.x,
+          p.y,
+          isHover ? 4.4 : isCurrent ? 4.2 : isHomeUnvisited || isNext ? 3.4 : isVisited ? 2.6 : 2.1,
+          0,
+          Math.PI * 2
+        );
+        ctx.fillStyle = isCurrent
+          ? '#ff2e63'
+          : isHomeUnvisited || isNext
+            ? '#00eefc'
+            : isVisited
+              ? '#22c55e'
+              : '#cbd5f5';
         ctx.fill();
-        ctx.strokeStyle = isCurrent || isVisited ? '#fbbf24' : '#0a0f22';
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = isHomeUnvisited ? '#ffffff' : isCurrent || isVisited ? '#fbbf24' : '#0a0f22';
+        ctx.lineWidth = isHomeUnvisited || isCurrent ? 1.2 : 0.9;
         ctx.stroke();
       });
 
-      // 7. Animated pulsing Santa sleigh marker
+      // 8. Animated pulsing Santa sleigh marker
       const sp = project(route.santaLng, route.santaLat);
       const phase1 = REDUCED_MOTION ? 0.35 : (now % 2000) / 2000;
       const phase2 = REDUCED_MOTION ? 0.65 : ((now + 950) % 2000) / 2000;
 
-      // Crimson outer pulse
       ctx.beginPath();
       ctx.arc(sp.x, sp.y, 10 + phase1 * 26, 0, Math.PI * 2);
       ctx.strokeStyle = `rgba(255, 46, 99, ${(1 - phase1) * 0.85})`;
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Gold inner pulse
       ctx.beginPath();
       ctx.arc(sp.x, sp.y, 9 + phase2 * 20, 0, Math.PI * 2);
       ctx.strokeStyle = `rgba(251, 191, 36, ${(1 - phase2) * 0.85})`;
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      // Glowing sleigh badge
       ctx.beginPath();
       ctx.arc(sp.x, sp.y, 14, 0, Math.PI * 2);
       ctx.fillStyle = '#1f0b1d';
@@ -1782,13 +2067,11 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('🛷', sp.x, sp.y + 0.5);
 
-      // Rudolph red nose dot
       ctx.beginPath();
       ctx.arc(sp.x + 11, sp.y - 8, 3, 0, Math.PI * 2);
       ctx.fillStyle = '#ff2e63';
       ctx.fill();
 
-      // SANTA tag pill
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
       if (typeof ctx.roundRect === 'function') {
@@ -1809,7 +2092,7 @@
       const x = clientX - rect.left;
       const y = clientY - rect.top;
       let best = null;
-      let bestDist = 18;
+      let bestDist = 14;
       stops.forEach((s) => {
         if (!Number.isFinite(Number(s.lat)) || !Number.isFinite(Number(s.lng))) return;
         const p = project(s.lng, s.lat);
@@ -1822,7 +2105,6 @@
       return best;
     }
 
-    // Pan + hover + click interactions
     let dragging = false;
     let dragMoved = false;
     let dragStart = { x: 0, y: 0, lng: 0, lat: 0 };
@@ -1843,7 +2125,7 @@
           dragMoved = true;
           if (followSanta) setFollowSanta(false, false);
         }
-        centerLng = wrapLng(dragStart.lng - (dx / ((width / 360) * zoom)));
+        centerLng = wrapLng(dragStart.lng - dx / ((width / 360) * zoom));
         centerLat = clampLat(dragStart.lat + dy / ((height / 172) * zoom), 65);
         tooltipEl.classList.remove('is-visible');
         draw(performance.now());
@@ -1855,7 +2137,10 @@
       canvas.style.cursor = hit ? 'pointer' : 'grab';
       if (hit) {
         const s = hit.stop;
-        tooltipEl.innerHTML = `<strong>${escapeHtml((s.flag ? s.flag + ' ' : '') + s.city)}${s.country ? ', ' + escapeHtml(s.country) : ''}</strong><em>“${escapeHtml(s.greeting || 'Merry Christmas!')}”</em>`;
+        const visitorIso = getVisitorIso(currentState);
+        const isHome = Boolean(visitorIso && normaliseIso(s.iso, s) === visitorIso);
+        const homeTag = isHome ? '<span class="st-map-tt-home">Your Country</span>' : '';
+        tooltipEl.innerHTML = `<strong>${escapeHtml((s.flag ? s.flag + ' ' : '') + getStopCountryLabel(s))}</strong><em>“${escapeHtml(s.greeting || 'Merry Christmas!')}”</em>${homeTag}`;
         tooltipEl.style.left = `${Math.max(90, Math.min(width - 90, hit.x))}px`;
         tooltipEl.style.top = `${Math.max(54, hit.y)}px`;
         tooltipEl.classList.add('is-visible');
@@ -2030,6 +2315,9 @@
           lat: first.lat,
           lng: first.lng,
           visitedIsos: [],
+          visitedStopIds: [],
+          visitorCountryIso: null,
+          routePreviewActive: false,
           isLiveEve: false,
           simMode: false,
           stops,
@@ -2066,7 +2354,6 @@
       engineApi.update(currentState, stops);
     }
 
-    // Expose lightweight read-only control handle for debugging / integration
     window.SantaTrackerMap = {
       getEngine: () => activeEngine,
       isFollowing: () => followSanta,
