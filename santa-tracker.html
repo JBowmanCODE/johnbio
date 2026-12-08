@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/header.css?v=8">
   <link rel="stylesheet" href="/footer.css?v=5">
-  <link rel="stylesheet" href="/santa-tracker.css?v=4">
+  <link rel="stylesheet" href="/santa-tracker.css?v=5">
 
   <!-- SEO -->
   <meta name="description" content="Track Santa live across 126 countries on a world map, preview the planned route, check the Nice List, feed reindeer and build a snowman for free.">
@@ -158,6 +158,48 @@
 
       <h1 class="st-title">SANTA <span class="st-gradient">AI TRACKER</span></h1>
       <p class="st-desc">Follow Father Christmas across 126 countries on a smooth proximity radar, preview Santa's planned route, feed all nine reindeer, print an Official Nice List certificate and build your own snowman postcard.</p>
+
+      <!-- "Where's Santa?" Official Song Player -->
+      <div class="st-song-player" id="st-song-player" aria-label="Where's Santa official song player">
+        <audio id="st-song-audio" preload="none" src="/audio/santa/wheres-santa-song.mp4"></audio>
+
+        <div class="st-song-top">
+          <button type="button" class="st-btn st-btn--primary st-song-play-btn" id="st-song-play-btn" aria-pressed="false">
+            <span class="material-symbols-outlined" id="st-song-play-icon" aria-hidden="true">play_arrow</span>
+            <span id="st-song-play-label">Play "Where's Santa?" Song</span>
+          </button>
+
+          <div class="st-song-meta">
+            <span class="st-song-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">music_note</span>
+              "Where's Santa?" Official Song
+            </span>
+            <div class="st-song-eq" id="st-song-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="st-song-toggles">
+            <button type="button" class="st-btn st-btn--sm st-song-icon-btn" id="st-song-loop-btn" aria-pressed="false" aria-label="Loop song" title="Loop song">
+              <span class="material-symbols-outlined" aria-hidden="true">repeat</span>
+            </button>
+            <button type="button" class="st-btn st-btn--sm st-song-icon-btn" id="st-song-mute-btn" aria-pressed="false" aria-label="Mute song" title="Mute song">
+              <span class="material-symbols-outlined" id="st-song-mute-icon" aria-hidden="true">volume_up</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="st-song-progress-row">
+          <span class="st-song-time" id="st-song-cur">0:00</span>
+          <div class="st-song-seek" id="st-song-seek" role="slider" tabindex="0" aria-label="Seek Where's Santa song" aria-valuemin="0" aria-valuemax="153" aria-valuenow="0" aria-valuetext="0:00 of 2:33">
+            <div class="st-song-track">
+              <div class="st-song-fill" id="st-song-fill"></div>
+              <div class="st-song-thumb" id="st-song-thumb"></div>
+            </div>
+          </div>
+          <span class="st-song-time" id="st-song-dur">2:33</span>
+        </div>
+      </div>
 
       <!-- Live Christmas Eve Countdown -->
       <div class="st-countdown-wrap" aria-label="Countdown to Christmas">
@@ -755,7 +797,7 @@
   <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
 
   <script src="/scripts.js?v=13" defer></script>
-  <script src="/santa-tracker.js?v=4" defer></script>
+  <script src="/santa-tracker.js?v=5" defer></script>
   <script src="/santa-tracker-map.js?v=2" defer></script>
   <script src="/santa-tracker-snowman.js?v=1" defer></script>
   <script>

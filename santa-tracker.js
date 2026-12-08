@@ -2000,9 +2000,168 @@
     _setTestDate: _setTestDate
   };
 
+  /* ── "Where's Santa?" Official Song Player ─────────────────────────────── */
+  function initSongPlayer() {
+    const wrap = document.getElementById('st-song-player');
+    const audio = document.getElementById('st-song-audio');
+    const playBtn = document.getElementById('st-song-play-btn');
+    const playIcon = document.getElementById('st-song-play-icon');
+    const playLabel = document.getElementById('st-song-play-label');
+    const loopBtn = document.getElementById('st-song-loop-btn');
+    const muteBtn = document.getElementById('st-song-mute-btn');
+    const muteIcon = document.getElementById('st-song-mute-icon');
+    const seekEl = document.getElementById('st-song-seek');
+    const fillEl = document.getElementById('st-song-fill');
+    const thumbEl = document.getElementById('st-song-thumb');
+    const curEl = document.getElementById('st-song-cur');
+    const durEl = document.getElementById('st-song-dur');
+
+    if (!wrap || !audio || !playBtn) return;
+
+    const DEFAULT_DUR = 153.2;
+    let dragging = false;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m + ':' + String(r).padStart(2, '0');
+    }
+
+    function getDuration() {
+      return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : DEFAULT_DUR;
+    }
+
+    function syncProgress(overrideSec) {
+      const dur = getDuration();
+      const cur = typeof overrideSec === 'number' ? overrideSec : (audio.currentTime || 0);
+      const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+      if (fillEl) fillEl.style.width = pct.toFixed(2) + '%';
+      if (thumbEl) thumbEl.style.left = pct.toFixed(2) + '%';
+      if (curEl) curEl.textContent = fmtTime(cur);
+      if (durEl) durEl.textContent = fmtTime(dur);
+      if (seekEl) {
+        seekEl.setAttribute('aria-valuemax', String(Math.round(dur)));
+        seekEl.setAttribute('aria-valuenow', String(Math.round(cur)));
+        seekEl.setAttribute('aria-valuetext', fmtTime(cur) + ' of ' + fmtTime(dur));
+      }
+    }
+
+    function syncPlayState() {
+      const playing = !audio.paused && !audio.ended;
+      wrap.classList.toggle('is-playing', playing);
+      playBtn.setAttribute('aria-pressed', String(playing));
+      if (playIcon) playIcon.textContent = playing ? 'pause' : 'play_arrow';
+      if (playLabel) playLabel.textContent = playing ? 'Pause Song' : 'Play "Where\'s Santa?" Song';
+    }
+
+    function seekFromClientX(clientX) {
+      if (!seekEl) return;
+      const rect = seekEl.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const target = ratio * getDuration();
+      try {
+        audio.currentTime = target;
+      } catch (e) {}
+      syncProgress(target);
+    }
+
+    playBtn.addEventListener('click', function () {
+      if (!audio.paused && !audio.ended) {
+        audio.pause();
+        syncPlayState();
+        return;
+      }
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(syncPlayState).catch(function () {
+          syncPlayState();
+          showToast('Tap play again to start the "Where\'s Santa?" song');
+        });
+      } else {
+        syncPlayState();
+      }
+    });
+
+    if (loopBtn) {
+      loopBtn.addEventListener('click', function () {
+        audio.loop = !audio.loop;
+        loopBtn.classList.toggle('active', audio.loop);
+        loopBtn.setAttribute('aria-pressed', String(audio.loop));
+        showToast(audio.loop ? 'Song loop on' : 'Song loop off');
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener('click', function () {
+        audio.muted = !audio.muted;
+        muteBtn.classList.toggle('active', audio.muted);
+        muteBtn.setAttribute('aria-pressed', String(audio.muted));
+        if (muteIcon) muteIcon.textContent = audio.muted ? 'volume_off' : 'volume_up';
+        muteBtn.setAttribute('aria-label', audio.muted ? 'Unmute song' : 'Mute song');
+      });
+    }
+
+    if (seekEl) {
+      seekEl.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        if (seekEl.setPointerCapture) {
+          try { seekEl.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        seekFromClientX(e.clientX);
+      });
+      seekEl.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        seekFromClientX(e.clientX);
+      });
+      const endDrag = function () { dragging = false; };
+      seekEl.addEventListener('pointerup', endDrag);
+      seekEl.addEventListener('pointercancel', endDrag);
+
+      seekEl.addEventListener('keydown', function (e) {
+        const dur = getDuration();
+        let next = audio.currentTime || 0;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          next = Math.min(dur, next + 5);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          next = Math.max(0, next - 5);
+        } else if (e.key === 'Home') {
+          next = 0;
+        } else if (e.key === 'End') {
+          next = dur;
+        } else {
+          return;
+        }
+        e.preventDefault();
+        try { audio.currentTime = next; } catch (err) {}
+        syncProgress(next);
+      });
+    }
+
+    audio.addEventListener('loadedmetadata', function () { syncProgress(); });
+    audio.addEventListener('timeupdate', function () {
+      if (!dragging) syncProgress();
+    });
+    audio.addEventListener('play', syncPlayState);
+    audio.addEventListener('pause', syncPlayState);
+    audio.addEventListener('ended', function () {
+      syncPlayState();
+      syncProgress(0);
+    });
+    audio.addEventListener('error', function () {
+      syncPlayState();
+      showToast('Could not load song audio - please try again');
+    });
+
+    syncProgress(0);
+    syncPlayState();
+  }
+
   function init() {
     renderReindeerGrid();
     bindEvents();
+    initSongPlayer();
     initSnowfall();
     syncPreviewControlsUI();
     tick(true);

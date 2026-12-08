@@ -441,6 +441,178 @@
   margin: 0 auto 1.25rem;
 }
 
+/* ── "Where's Santa?" Official Song Player ───────────────────────────────── */
+.st-song-player {
+  max-width: 720px;
+  margin: 0 auto 1.25rem;
+  padding: 0.9rem 1.05rem 0.85rem;
+  border-radius: 1.05rem;
+  background: linear-gradient(135deg, rgba(255, 46, 99, 0.14), rgba(14, 14, 24, 0.92) 55%, rgba(251, 191, 36, 0.12));
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(255, 46, 99, 0.08);
+  text-align: left;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.st-song-player.is-playing {
+  border-color: rgba(255, 46, 99, 0.72);
+  box-shadow: 0 14px 38px rgba(255, 46, 99, 0.24), 0 0 24px rgba(251, 191, 36, 0.16);
+}
+
+.st-song-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.st-song-play-btn {
+  background: linear-gradient(135deg, #ff2e63 0%, #e11d48 58%, #f59e0b 100%);
+  border-color: rgba(254, 240, 138, 0.65);
+  box-shadow: 0 6px 22px rgba(255, 46, 99, 0.38);
+  padding: 0.64rem 1.05rem;
+}
+
+.st-song-play-btn:hover {
+  background: linear-gradient(135deg, #ff4778 0%, #f43f5e 55%, #fbbf24 100%);
+  box-shadow: 0 8px 28px rgba(255, 46, 99, 0.5);
+}
+
+.st-song-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.st-song-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-song-badge .material-symbols-outlined {
+  font-size: 0.98rem;
+  color: var(--st-gold);
+}
+
+.st-song-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  padding: 0 0.15rem;
+  flex-shrink: 0;
+}
+
+.st-song-eq span {
+  width: 3px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--st-gold), var(--st-crimson));
+  opacity: 0.45;
+  transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.st-song-player.is-playing .st-song-eq span {
+  opacity: 1;
+  animation: stEqBounce 0.72s ease-in-out infinite alternate;
+}
+
+.st-song-player.is-playing .st-song-eq span:nth-child(2) { animation-delay: 0.14s; }
+.st-song-player.is-playing .st-song-eq span:nth-child(3) { animation-delay: 0.28s; }
+.st-song-player.is-playing .st-song-eq span:nth-child(4) { animation-delay: 0.08s; }
+.st-song-player.is-playing .st-song-eq span:nth-child(5) { animation-delay: 0.22s; }
+
+@keyframes stEqBounce {
+  0% { height: 4px; }
+  100% { height: 18px; }
+}
+
+.st-song-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.st-song-icon-btn {
+  padding: 0.48rem 0.56rem;
+}
+
+.st-song-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.st-song-time {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--st-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.3rem;
+  text-align: center;
+}
+
+.st-song-seek {
+  flex: 1 1 auto;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  min-width: 0;
+}
+
+.st-song-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.st-song-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2e63, #fbbf24);
+  box-shadow: 0 0 12px rgba(255, 46, 99, 0.45);
+}
+
+.st-song-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fde68a;
+  border: 2px solid #ff2e63;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
 /* ── Countdown Strip ─────────────────────────────────────────────────────── */
 .st-countdown-wrap {
   display: inline-flex;
@@ -1671,6 +1843,15 @@
     font-size: 0.73rem;
     padding: 0.38rem 0.65rem;
   }
+  .st-song-player {
+    padding: 0.78rem 0.8rem;
+  }
+  .st-song-play-btn {
+    width: 100%;
+  }
+  .st-song-badge {
+    font-size: 0.72rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1680,7 +1861,8 @@
   .st-reindeer-card.is-rudolph .st-reindeer-avatar::after,
   .st-sparkle-pop,
   .st-nice-result,
-  .st-chip.is-playing {
+  .st-chip.is-playing,
+  .st-song-player.is-playing .st-song-eq span {
     animation: none !important;
   }
   .st-snow-canvas {
