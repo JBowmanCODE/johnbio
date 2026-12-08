@@ -738,7 +738,7 @@ Across 24 December and 25 December, the radar runs in live delivery mode from Ki
 
 1. **Follow Santa's 256-country proximity route.** The flight engine checks your real clock and local timezone. On 24 December and 25 December, Santa glides neighbour by neighbour from UTC+14 to UTC-11 so every country receives presents after local midnight and before 5:00 AM, while the midnight guard keeps your home country unvisited until 25 December begins.
 2. **Preview the route year-round.** Click See Santa's Planned Route above the map to watch the sleigh fly smoothly from country to country at a calm pace, pause at any time, switch to brisk speed, or jump directly to featured countries.
-3. **Explore North Pole Mission Control.** Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.
+3. **Explore North Pole Mission Control.** Live counters track presents made and delivered, elf shift splits across five workshop departments, Mrs Claus's hourly operations and engineering log, and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.
 4. **Play all five fullscreen-ready festive games.** Dodge falling Christmas items in Elf on the Shelf, build and save a custom Snowman postcard, match paper and bows in Help the Elves Wrap Presents, take turns in Pin the Tail on the Reindeer, and match cravings in Feed the Reindeer until all nine hit 100% flight energy.
 
 ## Key Points

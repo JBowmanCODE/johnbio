@@ -371,25 +371,25 @@
     'America/Santo_Domingo': 'DO', 'America/Nassau': 'BS'
   };
 
-  /* ── Mrs Claus Hourly Schedule ─────────────────────────────────────────── */
+  /* ── Mrs Claus Hourly Operations & Engineering Schedule ────────────────── */
   const MRS_CLAUS_SCHEDULE = [
-    { zone: 'Bakery & Cocoa Wing', temp: 'Oven: 190\u00B0C', activity: 'Baking cinnamon mince pies for the night shift', detail: 'Tucking warm spiced mince pies into Santa\'s thermos basket and checking the gingerbread house roof.' },
-    { zone: 'Flight Desk', temp: 'Aurora: Strong', activity: 'Checking Arctic wind maps with Head Elf Bernard', detail: 'Reviewing snow-cloud radar over the Arctic Circle, the North Atlantic and the Pacific islands.' },
-    { zone: 'Reindeer Barn', temp: 'Barn: Cosy 12\u00B0C', activity: 'Brushing Rudolph\'s harness and polishing sleigh bells', detail: 'Making sure every brass bell rings true and every reindeer blanket is freshly fluffed.' },
-    { zone: 'Gift Wrap Hall', temp: 'Ribbon Stock: 99%', activity: 'Inspecting golden bows and velvet gift tags', detail: 'Spotting hand-written wishes from children around the world and double-checking fragile parcels.' },
-    { zone: 'Cosy Kitchen', temp: 'Kettle: Boiling', activity: 'Stirring a giant cauldron of marshmallow hot cocoa', detail: 'Pouring steaming mugs for elves rotating off the midnight toy-assembly shift.' },
-    { zone: 'Tailor Room', temp: 'Velvet: Ready', activity: 'Mending Santa\'s mittens and airing his red winter coat', detail: 'Adding an extra thermal lining so Father Christmas stays snug at 34,000 feet.' },
-    { zone: 'North Pole Post Office', temp: 'Letters: Sorted', activity: 'Reading late wish-list letters from around the globe', detail: 'Logging last-minute kindness notes straight onto the Official Nice List ledger.' },
-    { zone: 'Sleigh Hangar', temp: 'Runway: Clear', activity: 'Testing sleigh runners on fresh powder snow', detail: 'Watching the Sleigh Tech elves tune the stardust navigation compass for zero wobble.' }
+    { zone: 'Sleigh Garage', temp: 'Weld Torch: Active', activity: 'Welding reinforced titanium runners onto the sleigh', detail: 'Torque-checking heavy-duty cargo straps, tuning landing-gear suspension for steep icy roofs and signing off the chassis.' },
+    { zone: 'Runway Operations', temp: 'Plough: Full Power', activity: 'Driving the North Pole heavy snowplough across Runway 1', detail: 'Clearing fresh Arctic drifts from the takeoff strip and inspecting high-beam runway beacon towers in freezing gales.' },
+    { zone: 'Avionics & Tech Bay', temp: 'Radar: Locked', activity: 'Calibrating Rudolph\'s fog beacon and supersonic radar', detail: 'Fine-tuning the stardust navigation computer, testing wind-shear sensors and balancing the workshop conveyor turbines.' },
+    { zone: 'Flight Command', temp: 'Corridors: Clear', activity: 'Plotting 256-country Mach-3 flight corridors', detail: 'Mapping polar jet streams, sequencing all 24 timezone windows and coordinating global air-traffic clearance with Head Elf Bernard.' },
+    { zone: 'Reindeer Training Track', temp: 'Track: Fast Ice', activity: 'Leading Arctic sprint and heavy-lift harness drills', detail: 'Timing Donner, Blitzen and Rudolph through high-speed rooftop climb intervals and load-bearing cargo pulls.' },
+    { zone: 'Workshop Floor', temp: 'Lines: 100% Output', activity: 'Running safety audits on the heavy timber toy-mills', detail: 'Inspecting all 125,000-elf production lines, upgrading hydraulic lift cranes and clearing bottlenecks in cargo loading.' },
+    { zone: 'Sleigh Hangar', temp: 'Suspension: Tested', activity: 'Stress-testing titanium skids and winter brake flaps', detail: 'Running full-load weight simulations on the sleigh frame and locking down the insulated weather shields.' },
+    { zone: 'Arctic Power Station', temp: 'Turbines: Nominal', activity: 'Overhauling the North Pole geothermal power grid', detail: 'Balancing aurora-collector voltage across the main hangar, beacon towers and automated present-sorting lines.' }
   ];
 
   const MRS_DISPATCHES = [
-    'Dispatch: Sleigh weather looks crisp and clear over the Arctic Circle. Extra blankets packed for Dasher and Rudolph.',
-    'Dispatch: A fresh batch of 14,000 gingerbread stars just came out of the North Pole ovens.',
-    'Dispatch: Rudolph\'s nose glow passed its pre-flight fog test at 99.8% brightness.',
-    'Dispatch: Elf choir practice in the Main Square is currently singing Jingle Bells in four-part harmony.',
-    'Dispatch: Head Elf Bernard reports zero tangled fairy lights in the entire Toy Assembly hall today.',
-    'Dispatch: Mrs Claus just added extra carrots and magic oats to the emergency sleigh snack pouch.'
+    'Dispatch: Heavy snowplough cleared the main Arctic runway. Titanium sleigh runners torqued to spec and cleared for Mach-3 takeoff.',
+    'Dispatch: Supersonic radar array calibrated across all 256 countries with zero crosswind drift detected.',
+    'Dispatch: Rudolph\'s high-beam fog beacon passed its freezing-gale visibility test at 99.8% output.',
+    'Dispatch: Donner and Blitzen smashed their heavy-lift climb record on the Arctic training track.',
+    'Dispatch: Heavy timber toy-mills and hydraulic cargo cranes passed Mrs Claus\'s full safety inspection.',
+    'Dispatch: Global flight corridors locked in across all 24 timezones - landing gear suspension tuned for steep icy roofs.'
   ];
 
   const TOP_TOYS = [
