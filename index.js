@@ -1,6 +1,18 @@
 const projects = [
   // ── TOP 6 (visible by default) ──────────────────────────────────────────
   {
+    id: 'santa-tracker',
+    title: 'Santa AI Tracker - Live Map & Snowman Game',
+    desc: 'Track Santa live around the world on an interactive 36-stop timezone radar with 24-hour Christmas Eve time-travel controls, live North Pole mission stats, a Nice List certificate generator, feedable reindeer and a snowman builder with downloadable postcards.',
+    category: 'ai',
+    badge: 'AI TOOL',
+    color: 'cyan',
+    icons: ['ac_unit', 'public'],
+    href: 'https://johnb.io/santa-tracker',
+    img: '/images/santa_tracker_og.webp',
+    thumbIcon: 'ac_unit',
+  },
+  {
     id: 'air-strings',
     title: 'Air Strings — Hand-Tracking Beat Maker',
     desc: 'Turn your webcam into a neon musical studio. Track both hands in real time to strum glowing guitar strings, piano beams, laser harps, drum kits and bongos, layer quantised loops and download your beat as WAV. 100% private in your browser.',

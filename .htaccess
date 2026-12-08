@@ -287,6 +287,9 @@ AddType audio/x-m4a .m4a
     <Files "verify.md">
         Header set Link '<https://johnb.io/verify>; rel="canonical"'
     </Files>
+    <Files "santa-tracker.md">
+        Header set Link '<https://johnb.io/santa-tracker>; rel="canonical"'
+    </Files>
     <Files "air-strings.md">
         Header set Link '<https://johnb.io/air-strings>; rel="canonical"'
     </Files>
