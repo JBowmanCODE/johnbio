@@ -1424,61 +1424,458 @@
     }
   }
 
-  /* ── Canvas Snowfall Overlay ───────────────────────────────────────────── */
+  /* ── Canvas Snowfall Overlay + Festive Song Shower ─────────────────────── */
+  let setFestiveShowerActive = function () {};
+
+  function createFestiveSprites() {
+    const sprites = [];
+    const S = 64;
+    const half = S / 2;
+
+    function makeCanvas() {
+      const c = document.createElement('canvas');
+      c.width = S;
+      c.height = S;
+      return c;
+    }
+
+    // 1. Custom Mince Pie sprite (fluted golden pastry, spiced filling, pastry star on top)
+    function makeMincePie() {
+      const c = makeCanvas();
+      const g = c.getContext('2d');
+      g.save();
+      g.translate(half, half + 4);
+      g.shadowColor = 'rgba(251, 191, 36, 0.45)';
+      g.shadowBlur = 8;
+
+      // Pastry base cup
+      const baseGrad = g.createLinearGradient(-20, 0, 20, 14);
+      baseGrad.addColorStop(0, '#d97706');
+      baseGrad.addColorStop(0.5, '#f59e0b');
+      baseGrad.addColorStop(1, '#b45309');
+      g.fillStyle = baseGrad;
+      g.beginPath();
+      g.moveTo(-21, -2);
+      g.lineTo(-16, 14);
+      g.quadraticCurveTo(0, 19, 16, 14);
+      g.lineTo(21, -2);
+      g.closePath();
+      g.fill();
+
+      // Fluted pastry rim
+      g.fillStyle = '#fbbf24';
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        g.beginPath();
+        g.arc(Math.cos(a) * 19, -3 + Math.sin(a) * 8.5, 4.2, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      // Spiced dark fruit filling peeking out
+      g.fillStyle = '#5c1f16';
+      g.beginPath();
+      g.ellipse(0, -3, 17, 7.5, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Golden pastry lid
+      const topGrad = g.createRadialGradient(-4, -6, 2, 0, -4, 16);
+      topGrad.addColorStop(0, '#fde68a');
+      topGrad.addColorStop(1, '#d97706');
+      g.fillStyle = topGrad;
+      g.beginPath();
+      g.ellipse(0, -4, 14, 6.2, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // 5-point pastry star on top
+      g.fillStyle = '#fef3c7';
+      g.strokeStyle = '#b45309';
+      g.lineWidth = 1.2;
+      g.beginPath();
+      for (let p = 0; p < 10; p++) {
+        const rad = p % 2 === 0 ? 9.5 : 4.2;
+        const ang = (p * Math.PI) / 5 - Math.PI / 2;
+        const px = Math.cos(ang) * rad;
+        const py = -6 + Math.sin(ang) * rad * 0.68;
+        if (p === 0) g.moveTo(px, py);
+        else g.lineTo(px, py);
+      }
+      g.closePath();
+      g.fill();
+      g.stroke();
+
+      // Powdered sugar speckles
+      g.shadowBlur = 0;
+      g.fillStyle = 'rgba(255,255,255,0.85)';
+      [[-8, -7], [7, -8], [0, -10], [-3, -3], [9, -2]].forEach(function (pt) {
+        g.beginPath();
+        g.arc(pt[0], pt[1], 1.1, 0, Math.PI * 2);
+        g.fill();
+      });
+      g.restore();
+      return c;
+    }
+
+    // 2. Custom Candy Cane sprite
+    function makeCandyCane() {
+      const c = makeCanvas();
+      const g = c.getContext('2d');
+      g.save();
+      g.translate(half, half);
+      g.rotate(-0.18);
+      g.lineCap = 'round';
+      g.shadowColor = 'rgba(255, 46, 99, 0.38)';
+      g.shadowBlur = 7;
+
+      g.strokeStyle = '#ffffff';
+      g.lineWidth = 9;
+      g.beginPath();
+      g.moveTo(4, 21);
+      g.lineTo(4, -7);
+      g.arc(-5, -7, 9, 0, Math.PI, true);
+      g.stroke();
+
+      g.strokeStyle = '#ff2e63';
+      g.lineWidth = 5;
+      g.setLineDash([5, 6]);
+      g.beginPath();
+      g.moveTo(4, 20);
+      g.lineTo(4, -7);
+      g.arc(-5, -7, 9, 0, Math.PI, true);
+      g.stroke();
+      g.restore();
+      return c;
+    }
+
+    // 3. Custom Holly Berries sprite
+    function makeHolly() {
+      const c = makeCanvas();
+      const g = c.getContext('2d');
+      g.save();
+      g.translate(half, half);
+      g.shadowColor = 'rgba(34, 197, 94, 0.4)';
+      g.shadowBlur = 7;
+
+      function leaf(rot) {
+        g.save();
+        g.rotate(rot);
+        g.fillStyle = '#16a34a';
+        g.strokeStyle = '#86efac';
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.quadraticCurveTo(10, -10, 22, -2);
+        g.quadraticCurveTo(12, 10, 0, 0);
+        g.fill();
+        g.stroke();
+        g.restore();
+      }
+      leaf(-0.45);
+      leaf(Math.PI + 0.45);
+      leaf(Math.PI * 0.55);
+
+      g.fillStyle = '#ff2e63';
+      [[-4, 1], [4, 1], [0, -4]].forEach(function (pt) {
+        g.beginPath();
+        g.arc(pt[0], pt[1], 4.2, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = 'rgba(255,255,255,0.6)';
+        g.beginPath();
+        g.arc(pt[0] - 1.2, pt[1] - 1.2, 1.2, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#ff2e63';
+      });
+      g.restore();
+      return c;
+    }
+
+    // 4. Custom Gingerbread Man sprite
+    function makeGingerbread() {
+      const c = makeCanvas();
+      const g = c.getContext('2d');
+      g.save();
+      g.translate(half, half);
+      g.shadowColor = 'rgba(251, 191, 36, 0.35)';
+      g.shadowBlur = 6;
+
+      g.fillStyle = '#b45309';
+      g.strokeStyle = '#fde68a';
+      g.lineWidth = 1.5;
+      // Head
+      g.beginPath();
+      g.arc(0, -13, 9, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      // Body + arms + legs
+      g.lineCap = 'round';
+      g.strokeStyle = '#b45309';
+      g.lineWidth = 10;
+      g.beginPath();
+      g.moveTo(-14, -1);
+      g.lineTo(14, -1);
+      g.moveTo(0, -4);
+      g.lineTo(0, 10);
+      g.moveTo(0, 8);
+      g.lineTo(-9, 20);
+      g.moveTo(0, 8);
+      g.lineTo(9, 20);
+      g.stroke();
+
+      // Icing eyes, smile & buttons
+      g.shadowBlur = 0;
+      g.fillStyle = '#fff';
+      g.beginPath();
+      g.arc(-3, -15, 1.5, 0, Math.PI * 2);
+      g.arc(3, -15, 1.5, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = '#fff';
+      g.lineWidth = 1.4;
+      g.beginPath();
+      g.arc(0, -12, 3.5, 0.15 * Math.PI, 0.85 * Math.PI);
+      g.stroke();
+
+      g.fillStyle = '#ff2e63';
+      g.beginPath();
+      g.arc(0, 0, 2.2, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#22c55e';
+      g.beginPath();
+      g.arc(0, 6, 2.2, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      return c;
+    }
+
+    // 5. Custom Festive Bauble Ornament sprite
+    function makeOrnament() {
+      const c = makeCanvas();
+      const g = c.getContext('2d');
+      g.save();
+      g.translate(half, half + 3);
+      g.shadowColor = 'rgba(0, 238, 252, 0.4)';
+      g.shadowBlur = 8;
+
+      g.fillStyle = '#fbbf24';
+      g.fillRect(-5, -21, 10, 6);
+      g.strokeStyle = '#fde68a';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(0, -23, 4, 0, Math.PI * 2);
+      g.stroke();
+
+      const grad = g.createRadialGradient(-6, -6, 3, 0, 0, 18);
+      grad.addColorStop(0, '#ff6b93');
+      grad.addColorStop(0.6, '#ff2e63');
+      grad.addColorStop(1, '#9f1239');
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(0, 0, 17, 0, Math.PI * 2);
+      g.fill();
+
+      g.strokeStyle = '#fbbf24';
+      g.lineWidth = 2.6;
+      g.beginPath();
+      g.moveTo(-16, 0);
+      g.quadraticCurveTo(0, 6, 16, 0);
+      g.stroke();
+
+      g.fillStyle = 'rgba(255,255,255,0.65)';
+      g.beginPath();
+      g.ellipse(-6, -7, 4, 2.2, -0.5, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      return c;
+    }
+
+    // Emoji sprite helper (pre-rendered once for locked 60 FPS)
+    function makeEmojiSprite(emoji, gentleTiltOnly) {
+      const c = makeCanvas();
+      const g = c.getContext('2d');
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = '44px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      g.shadowColor = 'rgba(251, 191, 36, 0.35)';
+      g.shadowBlur = 8;
+      g.fillText(emoji, half, half + 2);
+      return { canvas: c, gentleTiltOnly: Boolean(gentleTiltOnly) };
+    }
+
+    const mincePieCanvas = makeMincePie();
+    sprites.push({ canvas: mincePieCanvas, gentleTiltOnly: true });
+    sprites.push({ canvas: mincePieCanvas, gentleTiltOnly: true }); // Extra mince pies!
+    sprites.push({ canvas: makeCandyCane(), gentleTiltOnly: false });
+    sprites.push({ canvas: makeHolly(), gentleTiltOnly: false });
+    sprites.push({ canvas: makeGingerbread(), gentleTiltOnly: true });
+    sprites.push({ canvas: makeOrnament(), gentleTiltOnly: true });
+
+    // Presents, Trees, Santa, Elves, Snowmen, Reindeer, Bells, Stockings, Stars
+    [
+      ['\uD83C\uDF81', false], // Present
+      ['\uD83C\uDF81', false], // Extra Present
+      ['\uD83C\uDF84', true],  // Christmas Tree
+      ['\uD83C\uDF85', true],  // Santa
+      ['\uD83E\uDDDD', true],  // Elf
+      ['\u26C4', true],        // Snowman
+      ['\uD83E\uDD8C', true],  // Reindeer
+      ['\uD83D\uDD14', true],  // Sleigh Bell
+      ['\uD83E\uDDE6', true],  // Stocking
+      ['\uD83C\uDF1F', false], // Glowing Star
+      ['\u2B50', false]        // Golden Star
+    ].forEach(function (entry) {
+      sprites.push(makeEmojiSprite(entry[0], entry[1]));
+    });
+
+    return sprites;
+  }
+
   function initSnowfall() {
     const canvas = document.getElementById('st-snow-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let width = 0;
     let height = 0;
     let flakes = [];
+    let festiveItems = [];
+    let festiveSprites = null;
+    let showerActive = false;
+    let spawnAccumulator = 0;
     let rafId = null;
+
+    function buildFlake(randomY) {
+      return {
+        x: Math.random() * (width || window.innerWidth),
+        y: randomY ? Math.random() * (height || window.innerHeight) : -6 - Math.random() * 40,
+        r: 1.1 + Math.random() * 2.6,
+        vy: 0.45 + Math.random() * 1.15,
+        vx: -0.35 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.3 + Math.random() * 0.55
+      };
+    }
+
+    function spawnFestiveItem(initialOffsetY) {
+      if (!festiveSprites) festiveSprites = createFestiveSprites();
+      const sprite = festiveSprites[Math.floor(Math.random() * festiveSprites.length)];
+      const size = 20 + Math.random() * 22; // 20-42px
+      const depthFactor = (size - 20) / 22; // 0..1
+      return {
+        sprite: sprite,
+        x: 16 + Math.random() * Math.max(40, width - 32),
+        y: typeof initialOffsetY === 'number' ? initialOffsetY : (-size - Math.random() * 90),
+        size: size,
+        vy: 1.05 + depthFactor * 1.15 + Math.random() * 0.35,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.014 + Math.random() * 0.018,
+        swayAmp: 0.45 + Math.random() * 0.95,
+        rot: (Math.random() - 0.5) * 0.45,
+        rotSpeed: sprite.gentleTiltOnly ? (0.012 + Math.random() * 0.014) : ((Math.random() - 0.5) * 0.026),
+        twinklePhase: Math.random() * Math.PI * 2,
+        baseAlpha: 0.74 + depthFactor * 0.22
+      };
+    }
+
+    function targetFlakeCount() {
+      const base = width < 640 ? 42 : 85;
+      return showerActive ? base + (width < 640 ? 20 : 38) : base;
+    }
+
+    function targetFestiveCount() {
+      return width < 640 ? 40 : 52;
+    }
 
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      const count = width < 640 ? 42 : 85;
-      if (flakes.length !== count) {
-        flakes = [];
-        for (let i = 0; i < count; i++) {
-          flakes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: 1.1 + Math.random() * 2.6,
-            vy: 0.45 + Math.random() * 1.1,
-            vx: -0.35 + Math.random() * 0.7,
-            phase: Math.random() * Math.PI * 2,
-            alpha: 0.3 + Math.random() * 0.55
-          });
-        }
-      }
+      const desired = targetFlakeCount();
+      while (flakes.length < desired) flakes.push(buildFlake(true));
+      if (flakes.length > desired) flakes.length = desired;
     }
 
     function draw() {
-      if (!snowEnabled) {
+      if (!snowEnabled && festiveItems.length === 0) {
         rafId = null;
+        canvas.style.zIndex = '';
         return;
       }
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i];
-        f.phase += 0.015;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.phase) * 0.35;
-        if (f.y > height + 6) {
-          f.y = -6;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width + 6) f.x = -6;
-        if (f.x < -6) f.x = width + 6;
 
-        ctx.fillStyle = 'rgba(248, 245, 253, ' + f.alpha.toFixed(2) + ')';
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+      ctx.clearRect(0, 0, width, height);
+
+      // Keep snowfall overlay lifted above cards while festive items are drifting
+      canvas.style.zIndex = (showerActive || festiveItems.length > 0) ? '40' : '';
+
+      // 1. Snowflakes
+      if (snowEnabled) {
+        const desiredFlakes = targetFlakeCount();
+        if (flakes.length < desiredFlakes) {
+          flakes.push(buildFlake(false));
+        } else if (flakes.length > desiredFlakes && !showerActive) {
+          flakes.pop();
+        }
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += 0.015;
+          f.y += showerActive ? f.vy * 1.18 : f.vy;
+          f.x += f.vx + Math.sin(f.phase) * 0.35;
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+
+          ctx.fillStyle = 'rgba(248, 245, 253, ' + f.alpha.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+
+      // 2. Festive Song Shower items (spawn while playing, gently drift off on pause/ended)
+      if (showerActive && !reducedMotionQuery.matches) {
+        const cap = targetFestiveCount();
+        if (festiveItems.length < cap) {
+          spawnAccumulator += 0.35;
+          while (spawnAccumulator >= 1 && festiveItems.length < cap) {
+            festiveItems.push(spawnFestiveItem());
+            spawnAccumulator -= 1;
+          }
+        }
+      }
+
+      for (let j = festiveItems.length - 1; j >= 0; j--) {
+        const item = festiveItems[j];
+        item.swayPhase += item.swaySpeed;
+        item.twinklePhase += 0.055;
+        item.y += item.vy;
+        item.x += Math.sin(item.swayPhase) * item.swayAmp;
+
+        if (item.sprite.gentleTiltOnly) {
+          item.rot = Math.sin(item.swayPhase * 1.1) * 0.24;
+        } else {
+          item.rot += item.rotSpeed;
+        }
+
+        if (item.y > height + item.size + 20) {
+          if (showerActive && !reducedMotionQuery.matches) {
+            festiveItems[j] = spawnFestiveItem();
+          } else {
+            festiveItems.splice(j, 1);
+          }
+          continue;
+        }
+
+        const twinkle = 0.88 + Math.sin(item.twinklePhase) * 0.12;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, item.baseAlpha * twinkle);
+        ctx.translate(item.x, item.y);
+        ctx.rotate(item.rot);
+        ctx.drawImage(item.sprite.canvas, -item.size / 2, -item.size / 2, item.size, item.size);
+        ctx.restore();
+      }
+
       rafId = requestAnimationFrame(draw);
     }
 
@@ -1489,7 +1886,8 @@
     const toggleLbl = document.getElementById('st-snow-label');
 
     function syncSnowUI() {
-      canvas.classList.toggle('st-snow-hidden', !snowEnabled);
+      const shouldShowCanvas = snowEnabled || festiveItems.length > 0;
+      canvas.classList.toggle('st-snow-hidden', !shouldShowCanvas);
       if (toggleBtn) {
         toggleBtn.classList.toggle('active', snowEnabled);
         toggleBtn.setAttribute('aria-pressed', String(snowEnabled));
@@ -1497,10 +1895,31 @@
       if (toggleLbl) {
         toggleLbl.textContent = snowEnabled ? 'Snowfall: On' : 'Snowfall: Off';
       }
-      if (snowEnabled && !rafId) {
+      if (shouldShowCanvas && !rafId) {
         draw();
       }
     }
+
+    setFestiveShowerActive = function (isActive) {
+      if (reducedMotionQuery.matches) {
+        showerActive = false;
+        return;
+      }
+      showerActive = Boolean(isActive);
+      if (showerActive) {
+        if (!snowEnabled) {
+          snowEnabled = true;
+        }
+        // Kick off an immediate joyful cascade across the top edge
+        const cap = targetFestiveCount();
+        const burst = Math.min(16, Math.max(0, cap - festiveItems.length));
+        for (let b = 0; b < burst; b++) {
+          festiveItems.push(spawnFestiveItem(-24 - b * 24 - Math.random() * 35));
+        }
+        syncSnowUI();
+      }
+      // On pause/ended: showerActive = false stops spawning; existing items drift smoothly off bottom!
+    };
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', function () {
@@ -2143,14 +2562,26 @@
     audio.addEventListener('timeupdate', function () {
       if (!dragging) syncProgress();
     });
-    audio.addEventListener('play', syncPlayState);
-    audio.addEventListener('pause', syncPlayState);
+    audio.addEventListener('play', function () {
+      syncPlayState();
+      setFestiveShowerActive(true);
+    });
+    audio.addEventListener('playing', function () {
+      syncPlayState();
+      setFestiveShowerActive(true);
+    });
+    audio.addEventListener('pause', function () {
+      syncPlayState();
+      setFestiveShowerActive(false);
+    });
     audio.addEventListener('ended', function () {
       syncPlayState();
+      setFestiveShowerActive(false);
       syncProgress(0);
     });
     audio.addEventListener('error', function () {
       syncPlayState();
+      setFestiveShowerActive(false);
       showToast('Could not load song audio - please try again');
     });
 
@@ -2161,8 +2592,8 @@
   function init() {
     renderReindeerGrid();
     bindEvents();
-    initSongPlayer();
     initSnowfall();
+    initSongPlayer();
     syncPreviewControlsUI();
     tick(true);
     setInterval(function () { tick(false); }, 1000);
