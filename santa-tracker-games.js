@@ -168,6 +168,9 @@
 
       .stg-canvas-wrap {
         position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         width: 100%;
         max-width: 100%;
         border-radius: 18px;
@@ -607,24 +610,26 @@
         align-items: center;
         justify-content: center;
         gap: 0.35rem;
+        min-height: 58px;
         padding: 0.85rem 0.65rem;
         border-radius: 14px;
-        border: 1.5px solid rgba(0, 238, 252, 0.4);
-        background: rgba(0, 238, 252, 0.1);
+        border: 1.5px solid rgba(0, 238, 252, 0.48);
+        background: rgba(0, 238, 252, 0.12);
         color: #fff;
         font-family: 'Space Grotesk', sans-serif;
-        font-size: 0.94rem;
+        font-size: 1rem;
         font-weight: 700;
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
+        -webkit-touch-callout: none;
         touch-action: none;
         transition: background 0.12s ease, transform 0.1s ease, border-color 0.12s ease;
       }
 
       .stg-steer-btn:hover,
       .stg-steer-btn.is-held {
-        background: rgba(0, 238, 252, 0.24);
+        background: rgba(0, 238, 252, 0.28);
         border-color: var(--stg-cyan);
         transform: scale(0.98);
       }
@@ -642,30 +647,88 @@
         }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 680px) {
         .stg-shell {
-          padding: 0.95rem;
-          border-radius: 18px;
+          padding: 0;
+          border: none;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+        .stg-topbar {
+          gap: 0.5rem;
+          margin-bottom: 0.65rem;
         }
         .stg-hud {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.35rem;
+          margin-bottom: 0.65rem;
+        }
+        .stg-hud .stg-stat {
+          padding: 0.44rem 0.35rem;
+          border-radius: 10px;
+          text-align: center;
+        }
+        .stg-hud .stg-stat-label {
+          font-size: 0.58rem;
+          letter-spacing: 0.03em;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .stg-hud .stg-stat-val {
+          font-size: 1.02rem;
+          margin-top: 0.1rem;
         }
         .stg-shelf-hud {
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 0.45rem;
+          gap: 0.4rem;
+          margin-bottom: 0.6rem;
         }
         .stg-shelf-hud .stg-stat {
-          padding: 0.5rem 0.55rem;
+          padding: 0.45rem 0.45rem;
+          text-align: center;
         }
         .stg-shelf-hud .stg-stat-val {
           font-size: 1.08rem;
         }
+        .stg-grid {
+          gap: 0.7rem;
+        }
+        .stg-col {
+          gap: 0.6rem;
+        }
+        .stg-canvas-wrap {
+          border-radius: 14px;
+        }
+        .stg-panel {
+          padding: 0.72rem;
+          border-radius: 14px;
+        }
+        .stg-choice-btn,
+        .stg-btn,
+        .stg-mode-btn {
+          min-height: 44px;
+        }
+        .stg-choice-btn {
+          padding: 0.52rem 0.58rem;
+          font-size: 0.8rem;
+        }
+        .stg-player-field {
+          min-height: 44px;
+        }
         .stg-shelf-pad {
           grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 0.5rem;
+        }
+        .stg-shelf-pad .stg-steer-btn {
+          min-height: 60px;
+          font-size: 1.04rem;
         }
         .stg-shelf-pad .stg-btn--primary {
           grid-column: 1 / -1;
           order: 3;
+          min-height: 48px;
         }
         .stg-mode-switch {
           width: 100%;
@@ -673,11 +736,106 @@
         .stg-mode-btn {
           flex: 1 1 auto;
           text-align: center;
-          padding: 0.46rem 0.55rem;
-          font-size: 0.78rem;
+          padding: 0.46rem 0.5rem;
+          font-size: 0.76rem;
         }
         .stg-tail-controls .stg-btn {
           width: 100%;
+        }
+      }
+
+      /* ── Fullscreen Mode Optimisations (.st-is-fullscreen) ── */
+      .st-is-fullscreen .stg-shell {
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .st-is-fullscreen .stg-topbar {
+        margin-bottom: 0.55rem;
+      }
+
+      .st-is-fullscreen .stg-hud,
+      .st-is-fullscreen .stg-shelf-hud {
+        margin-bottom: 0.55rem;
+      }
+
+      .st-is-fullscreen .stg-grid {
+        gap: 0.68rem;
+      }
+
+      .st-is-fullscreen .stg-col {
+        gap: 0.55rem;
+      }
+
+      .st-is-fullscreen .stg-canvas--wrap {
+        width: min(100%, calc(36dvh * 600 / 360));
+        height: auto;
+        margin: 0 auto;
+      }
+
+      .st-is-fullscreen .stg-canvas--tail {
+        width: min(100%, calc(48dvh * 640 / 400));
+        height: auto;
+        margin: 0 auto;
+      }
+
+      .st-is-fullscreen .stg-canvas--shelf {
+        width: min(100%, calc(50dvh * 640 / 400));
+        height: auto;
+        margin: 0 auto;
+      }
+
+      @media (min-width: 921px) {
+        .st-is-fullscreen .stg-canvas--wrap {
+          width: min(100%, calc(60dvh * 600 / 360));
+        }
+        .st-is-fullscreen .stg-canvas--tail {
+          width: min(100%, calc(62dvh * 640 / 400));
+        }
+        .st-is-fullscreen .stg-canvas--shelf {
+          width: min(100%, calc(62dvh * 640 / 400));
+        }
+      }
+
+      @media (max-height: 520px) and (orientation: landscape) {
+        .st-is-fullscreen .stg-grid {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: 0.7rem;
+          align-items: start;
+        }
+        .st-is-fullscreen .stg-canvas--wrap {
+          width: min(100%, calc(54dvh * 600 / 360));
+        }
+        .st-is-fullscreen .stg-canvas--tail {
+          width: min(100%, calc(56dvh * 640 / 400));
+        }
+        .st-is-fullscreen .stg-canvas--shelf {
+          width: min(100%, calc(52dvh * 640 / 400));
+        }
+        .st-is-fullscreen .stg-grid > .stg-col:last-child {
+          max-height: calc(100dvh - 5.2rem);
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        .st-is-fullscreen .stg-shelf-pad {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+        }
+        .st-is-fullscreen .stg-shelf-pad .stg-btn--primary {
+          grid-column: auto;
+          order: 0;
+        }
+        .st-is-fullscreen .stg-shelf-pad .stg-steer-btn {
+          min-height: 48px;
+        }
+        .st-is-fullscreen .stg-hud {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .st-is-fullscreen .stg-feedback {
+          padding: 0.36rem 0.6rem;
+          font-size: 0.78rem;
         }
       }
 
@@ -1016,6 +1174,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     setupCanvas();
+    window.addEventListener('resize', setupCanvas);
+    window.addEventListener('santa:fullscreen', setupCanvas);
 
     function setFeedback(msg, tone) {
       feedbackEl.textContent = msg;
@@ -1802,6 +1962,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     setupCanvas();
+    window.addEventListener('resize', setupCanvas);
+    window.addEventListener('santa:fullscreen', setupCanvas);
 
     function spawnTailConfetti(x, y, count) {
       const cols = ['#fbbf24', '#ff2e63', '#00eefc', '#22c55e', '#ffffff'];
@@ -2639,6 +2801,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     setupCanvas();
+    window.addEventListener('resize', setupCanvas);
+    window.addEventListener('santa:fullscreen', setupCanvas);
 
     function setShelfFeedback(msg, tone) {
       feedbackEl.textContent = msg;
@@ -2787,6 +2951,7 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
       canvasDragging = true;
       canvas.setPointerCapture?.(e.pointerId);
       if (state.phase !== 'playing') {
@@ -2794,6 +2959,14 @@
       }
       steerToPointer(e);
     });
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+    }, { passive: false });
 
     canvas.addEventListener('pointermove', (e) => {
       if (state.phase !== 'playing') return;

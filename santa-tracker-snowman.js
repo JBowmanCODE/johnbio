@@ -70,6 +70,9 @@
 
     .sts-canvas-frame {
       position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid rgba(0, 238, 252, 0.3);
@@ -82,6 +85,7 @@
     .sts-canvas {
       display: block;
       width: 100%;
+      max-width: 100%;
       height: auto;
       aspect-ratio: 640 / 520;
       touch-action: none;
@@ -416,21 +420,130 @@
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 680px) {
       .sts-shell {
-        padding: 0.95rem;
-        border-radius: 18px;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .sts-layout {
+        gap: 0.75rem;
+      }
+      .sts-stage-col,
+      .sts-controls-col {
+        gap: 0.65rem;
+      }
+      .sts-canvas-frame {
+        border-radius: 14px;
+      }
+      .sts-panel {
+        padding: 0.72rem;
+        border-radius: 14px;
+      }
+      .sts-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.36rem;
+      }
+      .sts-tab {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.38rem 0.3rem;
+        font-size: 0.75rem;
+      }
+      .sts-chip,
+      .sts-btn,
+      .sts-toggle-pill {
+        min-height: 42px;
       }
       .sts-items-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.38rem;
+      }
+      .sts-item-btn {
+        padding: 0.38rem 0.2rem;
+        gap: 0.2rem;
+      }
+      .sts-thumb {
+        width: 42px;
+        height: 36px;
+      }
+      .sts-item-name {
+        font-size: 0.66rem;
       }
       .sts-btn--dance,
       .sts-btn--save {
         flex: 1 1 100%;
       }
       .sts-canvas-hint {
-        font-size: 0.66rem;
-        padding: 0.24rem 0.55rem;
+        font-size: 0.64rem;
+        padding: 0.22rem 0.52rem;
+      }
+    }
+
+    /* ── Fullscreen Mode Optimisations (.st-is-fullscreen) ── */
+    .st-is-fullscreen .sts-shell {
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .st-is-fullscreen .sts-layout {
+      gap: 0.8rem;
+    }
+
+    .st-is-fullscreen .sts-canvas {
+      width: min(100%, calc(46dvh * 640 / 520));
+      height: auto;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 961px) {
+      .st-is-fullscreen .sts-canvas {
+        width: min(100%, calc(66dvh * 640 / 520));
+      }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      .st-is-fullscreen .sts-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 0.75rem;
+        align-items: start;
+      }
+      .st-is-fullscreen .sts-stage-col {
+        position: sticky;
+        top: 0;
+        gap: 0.45rem;
+      }
+      .st-is-fullscreen .sts-canvas {
+        width: min(100%, calc(64dvh * 640 / 520));
+      }
+      .st-is-fullscreen .sts-controls-col {
+        max-height: calc(100dvh - 4.2rem);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 0.2rem;
+        gap: 0.55rem;
+      }
+      .st-is-fullscreen .sts-items-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .st-is-fullscreen .sts-stage-actions {
+        gap: 0.38rem;
+      }
+      .st-is-fullscreen .sts-btn {
+        min-height: 38px;
+        padding: 0.42rem 0.65rem;
+        font-size: 0.76rem;
+        flex: 1 1 44%;
+      }
+      .st-is-fullscreen .sts-name-bar {
+        padding: 0.36rem 0.6rem;
       }
     }
   `;
@@ -2241,6 +2354,13 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeCanvas();
+
+    const handleViewportChange = () => {
+      resizeCanvas();
+      renderFrame(ctx, performance.now() / 1000, { isExport: false });
+    };
+    window.addEventListener('resize', handleViewportChange);
+    window.addEventListener('santa:fullscreen', handleViewportChange);
 
     // ── Compute Part Anchor Points & Hit-Boxes ───────────────────────────────
     function getPartAnchors(m) {

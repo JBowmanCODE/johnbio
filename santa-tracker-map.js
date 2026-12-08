@@ -797,46 +797,130 @@
         font-weight: 600;
       }
 
-      @media (max-width: 640px) {
+      #${STAGE_ID} > div {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .st-is-fullscreen #${CONTAINER_ID},
+      #radar-map.st-is-fullscreen #${CONTAINER_ID} {
+        height: min(68dvh, 580px);
+        min-height: 300px;
+      }
+
+      @media (max-width: 680px) {
         #${CONTAINER_ID} {
-          height: 370px;
-          min-height: 330px;
+          height: 350px;
+          min-height: 310px;
           border-radius: inherit;
         }
+        .st-is-fullscreen #${CONTAINER_ID},
+        #radar-map.st-is-fullscreen #${CONTAINER_ID} {
+          height: min(56dvh, 520px);
+          min-height: 300px;
+        }
         #${CONTAINER_ID} .st-map-hud-tl {
-          top: 8px;
-          left: 8px;
-          padding: 6px 9px;
-          max-width: calc(100% - 148px);
+          top: 6px;
+          left: 6px;
+          padding: 5px 8px;
+          gap: 2px;
+          border-radius: 9px;
+          max-width: calc(100% - 140px);
         }
         #${CONTAINER_ID} .st-map-radar-row {
-          font-size: 0.64rem;
+          font-size: 0.61rem;
+          gap: 5px;
+        }
+        #${CONTAINER_ID} .st-map-radar-dot {
+          width: 6px;
+          height: 6px;
         }
         #${CONTAINER_ID} .st-map-coords {
-          font-size: 0.65rem;
+          font-size: 0.62rem;
         }
         #${CONTAINER_ID} .st-map-hud-tr {
-          top: 8px;
-          right: 8px;
+          top: 6px;
+          right: 6px;
+          gap: 5px;
+        }
+        #${CONTAINER_ID} .st-map-follow-btn {
+          min-height: 38px;
+          padding: 6px 10px;
+          font-size: 0.7rem;
+          gap: 5px;
+        }
+        #${CONTAINER_ID} .st-map-zoom-group {
+          padding: 3px;
+          gap: 3px;
+          border-radius: 10px;
+        }
+        #${CONTAINER_ID} .st-map-icon-btn {
+          width: 38px;
+          height: 38px;
+          min-width: 38px;
+          min-height: 38px;
+          font-size: 1rem;
+        }
+        #${CONTAINER_ID} .st-map-legend {
+          bottom: 6px;
+          left: 6px;
+          right: 6px;
+          max-width: none;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          pointer-events: auto;
+          padding: 4px 8px;
+          gap: 8px;
+          border-radius: 8px;
+          font-size: 0.63rem;
+        }
+        #${CONTAINER_ID} .st-map-legend::-webkit-scrollbar {
+          display: none;
+        }
+      }
+
+      @media (max-height: 520px) and (orientation: landscape) {
+        .st-is-fullscreen #${CONTAINER_ID},
+        #radar-map.st-is-fullscreen #${CONTAINER_ID} {
+          height: min(74dvh, 420px);
+          min-height: 230px;
+        }
+        #${CONTAINER_ID} .st-map-hud-tl {
+          top: 6px;
+          left: 6px;
+          padding: 4px 8px;
+          gap: 1px;
+        }
+        #${CONTAINER_ID} .st-map-hud-tr {
+          top: 6px;
+          right: 6px;
+          flex-direction: row;
+          align-items: center;
           gap: 6px;
         }
         #${CONTAINER_ID} .st-map-follow-btn {
-          padding: 6px 10px;
-          font-size: 0.72rem;
+          min-height: 36px;
+          padding: 5px 10px;
+          font-size: 0.7rem;
+        }
+        #${CONTAINER_ID} .st-map-zoom-group {
+          flex-direction: row;
+          padding: 2px;
+          gap: 2px;
         }
         #${CONTAINER_ID} .st-map-icon-btn {
-          width: 30px;
-          height: 30px;
-          font-size: 0.92rem;
+          width: 36px;
+          height: 36px;
+          min-width: 36px;
+          min-height: 36px;
         }
         #${CONTAINER_ID} .st-map-legend {
-          bottom: 8px;
-          left: 8px;
-          right: 8px;
-          max-width: none;
-          padding: 5px 9px;
-          gap: 5px 9px;
-          font-size: 0.65rem;
+          bottom: 6px;
+          left: 6px;
+          padding: 4px 8px;
+          font-size: 0.63rem;
         }
       }
 
@@ -1808,6 +1892,33 @@
       syncStopsIfNeeded(stops);
     }
 
+    function handleAmResize() {
+      if (root.isDisposed()) return;
+      try {
+        if (typeof root.resize === 'function') {
+          root.resize();
+        }
+      } catch (_) {}
+      if (chart && typeof chart.markDirtySize === 'function') {
+        chart.markDirtySize();
+      }
+      if (followSanta && currentState) {
+        focusSanta(currentState, true);
+      }
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      let roRaf = 0;
+      const ro = new ResizeObserver(() => {
+        if (roRaf) window.cancelAnimationFrame(roRaf);
+        roRaf = window.requestAnimationFrame(() => {
+          roRaf = 0;
+          handleAmResize();
+        });
+      });
+      ro.observe(stageEl);
+    }
+
     return {
       update(state, allStops) {
         if (root.isDisposed()) return;
@@ -1823,6 +1934,7 @@
         }
       },
       focusSanta,
+      resize: handleAmResize,
       zoomIn() {
         if (!root.isDisposed()) chart.zoomIn();
       },
@@ -2258,6 +2370,12 @@
         }
       },
       focusSanta,
+      resize() {
+        resize();
+        if (followSanta && currentState) {
+          focusSanta(currentState);
+        }
+      },
       zoomIn() {
         zoom = Math.min(6, zoom * 1.35);
         draw(performance.now());
@@ -2326,12 +2444,42 @@
     injectStyles();
     buildShell(containerEl);
 
-    // Subscribe to live state ticks immediately so no early events are missed
+    // Clean resize helper for fullscreen transitions, viewport resizes & orientation flips
+    let resizeTimer1 = 0;
+    let resizeTimer2 = 0;
+    function scheduleResize() {
+      if (!engineApi || typeof engineApi.resize !== 'function') return;
+      engineApi.resize();
+      window.requestAnimationFrame(() => {
+        engineApi?.resize?.();
+      });
+      if (resizeTimer1) window.clearTimeout(resizeTimer1);
+      if (resizeTimer2) window.clearTimeout(resizeTimer2);
+      resizeTimer1 = window.setTimeout(() => {
+        resizeTimer1 = 0;
+        engineApi?.resize?.();
+      }, 120);
+      resizeTimer2 = window.setTimeout(() => {
+        resizeTimer2 = 0;
+        engineApi?.resize?.();
+      }, 260);
+    }
+
+    // Subscribe to live state ticks and fullscreen/viewport layout events immediately
     window.addEventListener('santa:state', (e) => {
       if (e && e.detail) {
         applyState(e.detail);
       }
     });
+    window.addEventListener('santa:fullscreen', () => {
+      scheduleResize();
+    });
+    window.addEventListener('resize', () => {
+      scheduleResize();
+    }, { passive: true });
+    window.addEventListener('orientationchange', () => {
+      scheduleResize();
+    }, { passive: true });
 
     // Wait for window.SantaTracker (up to 3s) AND load amCharts 5 in parallel
     const trackerPromise = waitForSantaTracker(3000).then((tracker) => {
@@ -2401,6 +2549,7 @@
       getEngine: () => activeEngine,
       isFollowing: () => followSanta,
       setFollow: (on) => setFollowSanta(on, true),
+      resize: () => scheduleResize(),
       resetView: () => {
         setFollowSanta(false, false);
         engineApi?.resetView?.();

@@ -2628,6 +2628,105 @@
     }
   }
 
+  /* ── iOS-Safe Viewport-Locked Fullscreen Manager ───────────────────────── */
+  let activeFullscreenId = null;
+  let savedFullscreenScrollY = 0;
+
+  function fireFullscreenResize(targetId, active) {
+    window.dispatchEvent(new CustomEvent('santa:fullscreen', { detail: { targetId: targetId, active: active } }));
+    window.dispatchEvent(new Event('resize'));
+    requestAnimationFrame(function () {
+      window.dispatchEvent(new Event('resize'));
+    });
+    setTimeout(function () {
+      window.dispatchEvent(new CustomEvent('santa:fullscreen', { detail: { targetId: targetId, active: active } }));
+      window.dispatchEvent(new Event('resize'));
+    }, 120);
+  }
+
+  function syncFullscreenButton(sectionId, isActive) {
+    document.querySelectorAll('.st-fs-btn[data-fs-target="' + sectionId + '"]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(isActive));
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const lbl = btn.querySelector('.st-fs-label');
+      if (icon) icon.textContent = isActive ? 'fullscreen_exit' : 'fullscreen';
+      if (lbl) lbl.textContent = isActive ? 'Exit Full Screen' : 'Full Screen';
+    });
+  }
+
+  function exitFullscreen() {
+    if (!activeFullscreenId) return false;
+    const prevId = activeFullscreenId;
+    const sec = document.getElementById(prevId);
+    if (sec) sec.classList.remove('st-is-fullscreen');
+    syncFullscreenButton(prevId, false);
+    document.body.classList.remove('st-fs-lock');
+    activeFullscreenId = null;
+
+    const restoreY = savedFullscreenScrollY;
+    try {
+      window.scrollTo({ top: restoreY, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, restoreY);
+    }
+    requestAnimationFrame(function () {
+      try {
+        window.scrollTo({ top: restoreY, behavior: 'instant' });
+      } catch (e) {
+        window.scrollTo(0, restoreY);
+      }
+    });
+
+    fireFullscreenResize(prevId, false);
+    return false;
+  }
+
+  function toggleFullscreen(sectionId) {
+    const normId = sectionId === 'radar' ? 'radar-map' : sectionId;
+    if (!normId) return exitFullscreen();
+
+    if (activeFullscreenId === normId) {
+      return exitFullscreen();
+    }
+
+    const sec = document.getElementById(normId);
+    if (!sec) return false;
+
+    if (activeFullscreenId) {
+      const oldSec = document.getElementById(activeFullscreenId);
+      if (oldSec) oldSec.classList.remove('st-is-fullscreen');
+      syncFullscreenButton(activeFullscreenId, false);
+    } else {
+      savedFullscreenScrollY = window.scrollY || window.pageYOffset || 0;
+    }
+
+    activeFullscreenId = normId;
+    document.body.classList.add('st-fs-lock');
+    sec.classList.add('st-is-fullscreen');
+    sec.scrollTop = 0;
+    syncFullscreenButton(normId, true);
+
+    fireFullscreenResize(normId, true);
+    return true;
+  }
+
+  function initFullscreenManager() {
+    document.querySelectorAll('.st-fs-btn[data-fs-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        toggleFullscreen(btn.dataset.fsTarget);
+        playSfx('pop');
+      });
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && activeFullscreenId) {
+        e.preventDefault();
+        exitFullscreen();
+        playSfx('pop');
+      }
+    });
+  }
+
   /* ── Deterministic Testing Helper ──────────────────────────────────────── */
   function _setTestDate(isoStringOrNull) {
     if (!isoStringOrNull) {
@@ -2663,6 +2762,7 @@
     showToast: showToast,
     formatInt: formatInt,
     renderFlagImg: renderFlagImg,
+    toggleFullscreen: toggleFullscreen,
     _setTestDate: _setTestDate
   };
 
@@ -2839,6 +2939,7 @@
   function init() {
     renderReindeerGrid();
     bindEvents();
+    initFullscreenManager();
     initSnowfall();
     initSongPlayer();
     syncPreviewControlsUI();

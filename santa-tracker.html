@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/header.css?v=8">
   <link rel="stylesheet" href="/footer.css?v=5">
-  <link rel="stylesheet" href="/santa-tracker.css?v=9">
+  <link rel="stylesheet" href="/santa-tracker.css?v=10">
 
   <!-- SEO -->
   <meta name="description" content="Track Santa live across 256 countries on a world map, preview the planned route, check the Nice List, feed reindeer and build a snowman for free.">
@@ -252,7 +252,7 @@
       </div>
 
       <nav class="st-quick-nav" aria-label="Jump to Santa Tracker section">
-        <a href="#radar" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">public</span>Live Radar Map</a>
+        <a href="#radar-map" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">public</span>Live Radar Map</a>
         <a href="#mission-control" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span>Mission Control</a>
         <a href="#reindeer-stable" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">pets</span>Feed Reindeer</a>
         <a href="#snowman-studio" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">toys</span>Snowman Game</a>
@@ -263,13 +263,19 @@
     </section>
 
     <!-- Section 1: Interactive World Map & Sleigh Radar -->
-    <section class="st-section st-card st-radar-card" id="radar" aria-labelledby="st-radar-heading">
+    <section class="st-section st-card st-radar-card" id="radar-map" aria-labelledby="st-radar-heading">
       <div class="st-section-header">
         <div>
           <p class="st-kicker">North Pole Sleigh Radar</p>
           <h2 id="st-radar-heading">Interactive World Map &amp; Flight Path</h2>
         </div>
-        <div class="st-radar-mode-tag" id="st-radar-mode-tag">Live Test Flight</div>
+        <div class="st-section-head-actions">
+          <div class="st-radar-mode-tag" id="st-radar-mode-tag">Live Test Flight</div>
+          <button type="button" class="st-fs-btn" data-fs-target="radar-map" aria-pressed="false" aria-label="Toggle full screen for Interactive World Map">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
       </div>
 
       <!-- Live Location Banner (Country Only) -->
@@ -655,7 +661,13 @@
           <p class="st-kicker">Interactive Winter Canvas</p>
           <h2 id="st-snowman-heading">Snowman Building Game</h2>
         </div>
-        <span class="st-pill-tag st-pill-tag--cyan">Export Postcard PNG</span>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--cyan">Export Postcard PNG</span>
+          <button type="button" class="st-fs-btn" data-fs-target="snowman-studio" aria-pressed="false" aria-label="Toggle full screen for Snowman Building Game">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
       </div>
       <p class="st-section-intro">Build and dress your own snowman with hats, carrots, scarves, glowing lanterns and winter scenes. Drag accessories right on the canvas, shake the snow globe to make your snowman dance and save a keepsake postcard PNG.</p>
       <div id="st-snowman-studio"></div>
@@ -668,7 +680,13 @@
           <p class="st-kicker">North Pole Workshop Game</p>
           <h2 id="st-wrap-heading">Help the Elves Wrap Presents</h2>
         </div>
-        <span class="st-pill-tag st-pill-tag--crimson">60s Rush or Free-Play</span>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--crimson">60s Rush or Free-Play</span>
+          <button type="button" class="st-fs-btn" data-fs-target="wrap-game" aria-pressed="false" aria-label="Toggle full screen for Help the Elves Wrap Presents">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
       </div>
       <p class="st-section-intro">Match each toy's requested wrapping paper and ribbon bow on the North Pole bench, stamp the official delivery tag and send presents flying straight into Santa's sleigh to build your elf combo streak.</p>
       <div id="st-wrap-game"></div>
@@ -681,7 +699,13 @@
           <p class="st-kicker">Close Your Eyes Party Game</p>
           <h2 id="st-tail-heading">Pin the Tail on the Reindeer</h2>
         </div>
-        <span class="st-pill-tag st-pill-tag--gold">No Peeking!</span>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--gold">No Peeking!</span>
+          <button type="button" class="st-fs-btn" data-fs-target="tail-game" aria-pressed="false" aria-label="Toggle full screen for Pin the Tail on the Reindeer">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
       </div>
       <p class="st-section-intro">Memorise the spot, close your eyes with no peeking, and tap to pin Rudolph's fluffy tail! Play solo behind the starry blindfold curtain or pass the screen around in Party Mode to see who lands the closest pin.</p>
       <div id="st-tail-game"></div>
@@ -694,7 +718,13 @@
           <p class="st-kicker">North Pole Arcade Game</p>
           <h2 id="st-elf-shelf-heading">Elf on the Shelf</h2>
         </div>
-        <span class="st-pill-tag st-pill-tag--emerald">Stay on the Shelf!</span>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--emerald">Stay on the Shelf!</span>
+          <button type="button" class="st-fs-btn" data-fs-target="elf-shelf-game" aria-pressed="false" aria-label="Toggle full screen for Elf on the Shelf">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
       </div>
       <p class="st-section-intro">Move the elf left and right along the mantelpiece to dodge falling presents, snowballs, baubles and candy canes. Stay on the shelf as long as you can!</p>
       <div id="st-elf-shelf-game"></div>
@@ -843,10 +873,10 @@
   <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
 
   <script src="/scripts.js?v=13" defer></script>
-  <script src="/santa-tracker.js?v=9" defer></script>
-  <script src="/santa-tracker-map.js?v=3" defer></script>
-  <script src="/santa-tracker-snowman.js?v=1" defer></script>
-  <script src="/santa-tracker-games.js?v=1" defer></script>
+  <script src="/santa-tracker.js?v=10" defer></script>
+  <script src="/santa-tracker-map.js?v=4" defer></script>
+  <script src="/santa-tracker-snowman.js?v=2" defer></script>
+  <script src="/santa-tracker-games.js?v=2" defer></script>
   <script>
     const btt = document.getElementById('back-to-top');
     window.addEventListener('scroll', () => {
