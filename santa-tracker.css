@@ -1,0 +1,1594 @@
+/* ============================================================================
+   Santa AI Tracker - Live Map, Voice & Snowman Game
+   Festive neon dark UI harmonised with JohnB.io (#0e0e13 base)
+   ============================================================================ */
+
+:root {
+  --st-crimson: #ff2e63;
+  --st-crimson-soft: rgba(255, 46, 99, 0.16);
+  --st-emerald: #22c55e;
+  --st-emerald-soft: rgba(34, 197, 94, 0.16);
+  --st-gold: #fbbf24;
+  --st-gold-soft: rgba(251, 191, 36, 0.16);
+  --st-cyan: #00eefc;
+  --st-cyan-soft: rgba(0, 238, 252, 0.14);
+  --st-snow: #f8f5fd;
+  --st-muted: #acaab1;
+  --st-card-bg: rgba(22, 22, 32, 0.82);
+  --st-card-border: rgba(248, 245, 253, 0.1);
+}
+
+/* ── Ambient Northern Lights & Snowfall Canvas ───────────────────────────── */
+.st-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.st-ambient::before {
+  content: '';
+  position: absolute;
+  top: -18%;
+  left: -12%;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.11) 0%, rgba(0, 238, 252, 0.06) 45%, transparent 72%);
+  border-radius: 50%;
+  animation: stAurora1 26s ease-in-out infinite alternate;
+}
+
+.st-ambient::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: -12%;
+  width: 720px;
+  height: 720px;
+  background: radial-gradient(circle, rgba(255, 46, 99, 0.11) 0%, rgba(251, 191, 36, 0.06) 45%, transparent 72%);
+  border-radius: 50%;
+  animation: stAurora2 30s ease-in-out infinite alternate;
+}
+
+@keyframes stAurora1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(70px, 55px) scale(1.08); }
+}
+
+@keyframes stAurora2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-70px, -50px) scale(1.06); }
+}
+
+.st-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.78;
+  transition: opacity 0.35s ease;
+}
+
+.st-snow-canvas.st-snow-hidden {
+  opacity: 0;
+}
+
+/* ── Main Page Wrapper ───────────────────────────────────────────────────── */
+.st-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 108px 1.25rem 3.5rem;
+}
+
+.st-section {
+  margin-bottom: 1.75rem;
+}
+
+/* ── Shared Reusable Utility Classes (used across all Santa Tracker modules) ─ */
+.st-card {
+  background: var(--st-card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--st-card-border);
+  border-radius: 1.25rem;
+  padding: 1.35rem;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
+  min-width: 0;
+}
+
+.st-kicker {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--st-gold);
+  margin-bottom: 0.28rem;
+}
+
+.st-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.st-section-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--st-snow);
+  line-height: 1.15;
+}
+
+.st-section-header--plain {
+  margin-bottom: 1rem;
+}
+
+.st-section-intro {
+  color: var(--st-muted);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  max-width: 760px;
+  margin-bottom: 1.15rem;
+}
+
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--st-snow);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(248, 245, 253, 0.16);
+  border-radius: 0.72rem;
+  padding: 0.68rem 1.05rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.st-btn .material-symbols-outlined {
+  font-size: 1.08rem;
+}
+
+.st-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(248, 245, 253, 0.3);
+  transform: translateY(-1px);
+}
+
+.st-btn:active {
+  transform: translateY(0);
+}
+
+.st-btn.active {
+  border-color: var(--st-cyan);
+  background: rgba(0, 238, 252, 0.14);
+  color: var(--st-cyan);
+}
+
+.st-btn--sm {
+  font-size: 0.79rem;
+  padding: 0.52rem 0.82rem;
+  border-radius: 0.62rem;
+}
+
+.st-btn--primary {
+  background: linear-gradient(135deg, #ff2e63, #d91c52);
+  border-color: rgba(255, 110, 150, 0.55);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(255, 46, 99, 0.28);
+}
+
+.st-btn--primary:hover {
+  background: linear-gradient(135deg, #ff4575, #e6225b);
+  border-color: rgba(255, 150, 178, 0.75);
+  box-shadow: 0 8px 26px rgba(255, 46, 99, 0.42);
+}
+
+.st-btn--primary.active {
+  background: linear-gradient(135deg, #ff2e63, #d91c52);
+  border-color: #ffd1df;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 46, 99, 0.32), 0 6px 22px rgba(255, 46, 99, 0.4);
+}
+
+.st-btn--gold {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-color: rgba(254, 240, 138, 0.55);
+  color: #16120a;
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.24);
+}
+
+.st-btn--gold:hover {
+  background: linear-gradient(135deg, #fcd34d, #fbbf24);
+  border-color: rgba(254, 240, 138, 0.85);
+  color: #16120a;
+  box-shadow: 0 8px 26px rgba(251, 191, 36, 0.38);
+}
+
+.st-btn--emerald {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: rgba(134, 239, 172, 0.5);
+  color: #071b0e;
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.24);
+}
+
+.st-btn--emerald:hover {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #071b0e;
+}
+
+.st-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--st-snow);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(248, 245, 253, 0.14);
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  white-space: nowrap;
+}
+
+.st-chip .material-symbols-outlined {
+  font-size: 0.96rem;
+}
+
+.st-chip:hover {
+  background: rgba(251, 191, 36, 0.13);
+  border-color: rgba(251, 191, 36, 0.48);
+  transform: translateY(-1px);
+}
+
+.st-chip.active {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: var(--st-gold);
+  color: #fde68a;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.2);
+}
+
+.st-input,
+.st-select {
+  width: 100%;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  color: var(--st-snow);
+  background: rgba(14, 14, 21, 0.9);
+  border: 1px solid rgba(248, 245, 253, 0.18);
+  border-radius: 0.68rem;
+  padding: 0.62rem 0.82rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.st-input:focus,
+.st-select:focus {
+  border-color: var(--st-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 238, 252, 0.16);
+}
+
+.st-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  color: var(--st-emerald);
+  background: var(--st-emerald-soft);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.st-pill-tag--gold {
+  color: #fde68a;
+  background: var(--st-gold-soft);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.st-pill-tag--crimson {
+  color: #ff9ab5;
+  background: var(--st-crimson-soft);
+  border-color: rgba(255, 46, 99, 0.42);
+}
+
+.st-pill-tag--cyan {
+  color: #7df9ff;
+  background: var(--st-cyan-soft);
+  border-color: rgba(0, 238, 252, 0.38);
+}
+
+.st-pill-tag--muted {
+  color: var(--st-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(248, 245, 253, 0.14);
+}
+
+/* ── Hero Section ────────────────────────────────────────────────────────── */
+.st-hero {
+  text-align: center;
+  margin-bottom: 1.85rem;
+  padding: 1.5rem 1.25rem 1.65rem;
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 46, 99, 0.14), transparent 52%),
+    radial-gradient(circle at 80% 0%, rgba(34, 197, 94, 0.12), transparent 50%),
+    rgba(20, 20, 30, 0.78);
+  border: 1px solid rgba(251, 191, 36, 0.24);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.36);
+}
+
+.st-hero-top {
+  margin-bottom: 0.85rem;
+}
+
+.st-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  border-radius: 999px;
+  padding: 0.38rem 0.95rem;
+}
+
+.st-status-badge.is-live {
+  color: #fff;
+  background: rgba(255, 46, 99, 0.24);
+  border-color: rgba(255, 46, 99, 0.75);
+  box-shadow: 0 0 24px rgba(255, 46, 99, 0.35);
+}
+
+.st-status-badge.is-sim {
+  color: #8bfaff;
+  background: rgba(0, 238, 252, 0.14);
+  border-color: rgba(0, 238, 252, 0.52);
+}
+
+.st-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--st-emerald);
+  box-shadow: 0 0 12px var(--st-emerald);
+  animation: stPulse 1.8s ease-in-out infinite;
+}
+
+.st-status-badge.is-live .st-status-dot {
+  background: var(--st-crimson);
+  box-shadow: 0 0 12px var(--st-crimson);
+}
+
+.st-status-badge.is-sim .st-status-dot {
+  background: var(--st-cyan);
+  box-shadow: 0 0 12px var(--st-cyan);
+}
+
+@keyframes stPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.32); opacity: 0.65; }
+}
+
+.st-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.15rem, 5.6vw, 3.85rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.03;
+  color: var(--st-snow);
+  margin-bottom: 0.8rem;
+}
+
+.st-gradient {
+  background: linear-gradient(90deg, #ff2e63 0%, #fbbf24 52%, #00eefc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(255, 46, 99, 0.28));
+}
+
+.st-desc {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--st-muted);
+  max-width: 700px;
+  margin: 0 auto 1.25rem;
+}
+
+/* ── Countdown Strip ─────────────────────────────────────────────────────── */
+.st-countdown-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: 1rem;
+  background: rgba(12, 12, 20, 0.72);
+  border: 1px solid rgba(248, 245, 253, 0.12);
+  margin-bottom: 1.2rem;
+}
+
+.st-countdown-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--st-cyan);
+}
+
+.st-countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.st-cd-unit {
+  min-width: 62px;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.72rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.st-cd-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--st-snow);
+}
+
+.st-cd-txt {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--st-gold);
+  margin-top: 0.16rem;
+}
+
+.st-cd-sep {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: rgba(251, 191, 36, 0.6);
+}
+
+/* ── Hero Controls & Soundboard ──────────────────────────────────────────── */
+.st-hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.05rem;
+}
+
+.st-soundboard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(14, 14, 21, 0.65);
+  border: 1px solid rgba(248, 245, 253, 0.1);
+}
+
+.st-soundboard-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--st-muted);
+  padding: 0 0.3rem 0 0.45rem;
+}
+
+.st-quick-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.st-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--st-muted);
+  text-decoration: none;
+  padding: 0.38rem 0.72rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.st-quick-link .material-symbols-outlined {
+  font-size: 0.98rem;
+  color: var(--st-cyan);
+}
+
+.st-quick-link:hover {
+  color: var(--st-snow);
+  background: rgba(0, 238, 252, 0.09);
+  border-color: rgba(0, 238, 252, 0.28);
+}
+
+/* ── Radar & World Map Section ───────────────────────────────────────────── */
+.st-radar-card {
+  border-color: rgba(0, 238, 252, 0.24);
+}
+
+.st-radar-mode-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--st-cyan);
+  background: rgba(0, 238, 252, 0.12);
+  border: 1px solid rgba(0, 238, 252, 0.34);
+  border-radius: 999px;
+  padding: 0.34rem 0.85rem;
+}
+
+.st-location-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  padding: 0.95rem 1.15rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(255, 46, 99, 0.12), rgba(14, 14, 24, 0.9) 55%, rgba(0, 238, 252, 0.08));
+  border: 1px solid rgba(255, 46, 99, 0.3);
+  margin-bottom: 0.95rem;
+}
+
+.st-loc-primary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.st-loc-flag {
+  font-size: 2.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+.st-loc-label {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--st-gold);
+  margin-bottom: 0.12rem;
+}
+
+.st-loc-place {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.1rem, 2.3vw, 1.45rem);
+  color: var(--st-snow);
+  line-height: 1.2;
+}
+
+.st-loc-sub {
+  font-size: 0.82rem;
+  color: var(--st-muted);
+  margin-top: 0.18rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.st-loc-sub strong {
+  color: var(--st-snow);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-loc-next {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.st-loc-next-item strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.98rem;
+  color: var(--st-snow);
+}
+
+.st-eta-val {
+  color: var(--st-emerald) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Time-Travel Simulator Bar ───────────────────────────────────────────── */
+.st-sim-bar {
+  padding: 0.9rem 1rem;
+  border-radius: 0.95rem;
+  background: rgba(12, 12, 20, 0.78);
+  border: 1px solid rgba(248, 245, 253, 0.1);
+  margin-bottom: 1rem;
+}
+
+.st-sim-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.st-sim-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.st-sim-scrubber {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.st-sim-slider-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--st-muted);
+  margin-bottom: 0.32rem;
+}
+
+.st-sim-slider-label strong {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--st-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-range {
+  width: 100%;
+  accent-color: var(--st-gold);
+  cursor: pointer;
+  height: 6px;
+}
+
+.st-sim-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.st-sim-pills-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--st-muted);
+  margin-right: 0.15rem;
+}
+
+/* ── Map Container ───────────────────────────────────────────────────────── */
+.st-map-frame {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 238, 252, 0.26);
+  background: radial-gradient(circle at 50% 35%, #12172b 0%, #090b15 100%);
+  box-shadow: inset 0 0 42px rgba(0, 238, 252, 0.08);
+  margin-bottom: 1rem;
+}
+
+.st-world-map {
+  width: 100%;
+  height: 490px;
+  min-height: 360px;
+  position: relative;
+}
+
+/* ── Telemetry Strip ─────────────────────────────────────────────────────── */
+.st-telemetry {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.st-tel-card {
+  padding: 0.78rem 0.85rem;
+  border-radius: 0.85rem;
+  background: rgba(14, 14, 22, 0.82);
+  border: 1px solid rgba(248, 245, 253, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.st-tel-icon {
+  font-size: 1.15rem;
+  margin-bottom: 0.15rem;
+}
+
+.st-icon-cyan { color: var(--st-cyan); }
+.st-icon-gold { color: var(--st-gold); }
+.st-icon-crimson { color: var(--st-crimson); }
+.st-icon-emerald { color: var(--st-emerald); }
+
+.st-tel-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--st-muted);
+}
+
+.st-tel-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--st-snow);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-tel-sub {
+  font-size: 0.72rem;
+  color: rgba(248, 245, 253, 0.62);
+}
+
+/* ── Interactive Stop Inspector ──────────────────────────────────────────── */
+.st-stop-inspector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.1rem;
+  border-radius: 0.95rem;
+  background: rgba(16, 18, 30, 0.88);
+  border: 1px solid rgba(251, 191, 36, 0.24);
+}
+
+.st-inspector-main {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.st-inspector-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.st-inspector-flag {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.st-inspector-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.st-inspector-head h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--st-snow);
+}
+
+.st-inspector-greeting {
+  font-size: 0.85rem;
+  color: var(--st-gold);
+  margin-bottom: 0.25rem;
+}
+
+.st-inspector-fact {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--st-muted);
+}
+
+.st-inspector-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+/* ── Mission Control Grid (4 Cards) ──────────────────────────────────────── */
+.st-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.st-mc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.st-mc-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.78rem;
+}
+
+.st-mc-card-head h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--st-snow);
+  line-height: 1.2;
+}
+
+.st-mc-sub {
+  font-size: 0.8rem;
+  color: var(--st-muted);
+  margin-top: 0.16rem;
+}
+
+.st-mc-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.st-mc-icon--crimson {
+  background: var(--st-crimson-soft);
+  color: #ff6b93;
+  border: 1px solid rgba(255, 46, 99, 0.35);
+}
+
+.st-mc-icon--emerald {
+  background: var(--st-emerald-soft);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.st-mc-icon--gold {
+  background: var(--st-gold-soft);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.st-mc-icon--cyan {
+  background: var(--st-cyan-soft);
+  color: var(--st-cyan);
+  border: 1px solid rgba(0, 238, 252, 0.35);
+}
+
+/* Presents Odometer */
+.st-odometer {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.75rem, 3.3vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 46, 99, 0.14), rgba(251, 191, 36, 0.08));
+  border: 1px solid rgba(255, 46, 99, 0.32);
+  border-radius: 0.88rem;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  text-shadow: 0 0 18px rgba(255, 46, 99, 0.35);
+}
+
+.st-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--st-muted);
+  margin-bottom: 0.38rem;
+}
+
+.st-progress-meta span:last-child {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: var(--st-emerald);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-progress-track {
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.st-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.55s ease;
+}
+
+.st-progress-fill--crimson {
+  background: linear-gradient(90deg, #ff2e63, #fbbf24);
+  box-shadow: 0 0 14px rgba(255, 46, 99, 0.45);
+}
+
+.st-mc-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.st-mini-stat {
+  padding: 0.65rem 0.78rem;
+  border-radius: 0.75rem;
+  background: rgba(14, 14, 21, 0.75);
+  border: 1px solid rgba(248, 245, 253, 0.08);
+}
+
+.st-mini-stat span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--st-muted);
+  margin-bottom: 0.14rem;
+}
+
+.st-mini-stat strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  color: var(--st-snow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elves Working vs Sleeping */
+.st-split-numbers {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.8rem;
+}
+
+.st-split-right {
+  text-align: right;
+}
+
+.st-split-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+
+.st-dot-emerald { background: var(--st-emerald); }
+.st-dot-cyan { background: var(--st-cyan); }
+
+.st-split-label {
+  font-size: 0.76rem;
+  color: var(--st-muted);
+}
+
+.st-split-val {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--st-snow);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-split-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  gap: 2px;
+}
+
+.st-split-fill-work {
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  transition: width 0.55s ease;
+}
+
+.st-split-fill-sleep {
+  background: linear-gradient(90deg, #0ea5e9, #00eefc);
+  transition: width 0.55s ease;
+}
+
+.st-split-fill-nice {
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  transition: width 0.55s ease;
+}
+
+.st-split-fill-naughty {
+  background: linear-gradient(90deg, #f59e0b, #ff2e63);
+  transition: width 0.55s ease;
+}
+
+.st-dept-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.st-dept-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.68rem;
+  border-radius: 0.62rem;
+  background: rgba(14, 14, 21, 0.72);
+  border: 1px solid rgba(248, 245, 253, 0.07);
+  font-size: 0.79rem;
+  color: var(--st-muted);
+}
+
+.st-dept-list li strong {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--st-snow);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-dept-list li:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Mrs Claus Activity Card */
+.st-mrs-status-box {
+  padding: 0.9rem 1rem;
+  border-radius: 0.88rem;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(14, 14, 21, 0.82));
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+
+.st-mrs-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.48rem;
+}
+
+.st-mrs-mood {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--st-muted);
+}
+
+.st-mrs-activity {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--st-snow);
+  margin-bottom: 0.3rem;
+}
+
+.st-mrs-detail {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--st-muted);
+}
+
+.st-mrs-dispatch {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.7rem 0.82rem;
+  border-radius: 0.75rem;
+  background: rgba(0, 238, 252, 0.06);
+  border: 1px solid rgba(0, 238, 252, 0.2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--st-snow);
+}
+
+.st-mrs-dispatch .material-symbols-outlined {
+  color: var(--st-cyan);
+  font-size: 1.1rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.st-mrs-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.st-mrs-check-count {
+  font-size: 0.76rem;
+  color: var(--st-muted);
+}
+
+/* Nice List & Elf Name Generator */
+.st-nice-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  margin-bottom: 0.36rem;
+}
+
+.st-nice-good { color: #86efac; }
+.st-nice-warn { color: #fcd34d; }
+
+.st-nice-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.st-nice-inputs {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0.6rem;
+}
+
+.st-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.st-field span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--st-muted);
+}
+
+.st-nice-result {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.88rem;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(251, 191, 36, 0.09));
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  animation: stPopIn 0.28s ease;
+}
+
+.st-nice-result[hidden] {
+  display: none;
+}
+
+@keyframes stPopIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.st-nice-result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #86efac;
+}
+
+.st-nice-result-badge .material-symbols-outlined {
+  font-size: 1.05rem;
+  color: var(--st-gold);
+}
+
+.st-nice-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.st-nice-res-label {
+  display: block;
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--st-muted);
+}
+
+.st-nice-result-grid strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  color: var(--st-snow);
+}
+
+.st-nice-note {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: rgba(248, 245, 253, 0.86);
+}
+
+/* ── Reindeer Stable & Feed-a-Carrot Bar ─────────────────────────────────── */
+.st-reindeer-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--st-snow);
+  background: rgba(255, 46, 99, 0.14);
+  border: 1px solid rgba(255, 46, 99, 0.34);
+  border-radius: 999px;
+  padding: 0.38rem 0.88rem;
+}
+
+.st-reindeer-total .material-symbols-outlined {
+  font-size: 1rem;
+  color: var(--st-crimson);
+}
+
+.st-snack-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.9rem;
+  background: rgba(12, 12, 20, 0.78);
+  border: 1px solid rgba(248, 245, 253, 0.1);
+  margin-bottom: 1.05rem;
+}
+
+.st-snack-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.st-snack-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--st-muted);
+  margin-right: 0.15rem;
+}
+
+.st-reindeer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.st-reindeer-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(15, 16, 26, 0.86);
+  border: 1px solid rgba(248, 245, 253, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.st-reindeer-card:hover {
+  border-color: rgba(251, 191, 36, 0.42);
+  transform: translateY(-2px);
+}
+
+.st-reindeer-card.is-rudolph {
+  border-color: rgba(255, 46, 99, 0.45);
+  background: linear-gradient(145deg, rgba(255, 46, 99, 0.13), rgba(15, 16, 26, 0.92));
+}
+
+.st-reindeer-card.is-fed {
+  box-shadow: 0 0 26px rgba(251, 191, 36, 0.35);
+  border-color: var(--st-gold);
+}
+
+.st-reindeer-top {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.st-reindeer-avatar {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(248, 245, 253, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  flex-shrink: 0;
+}
+
+.st-reindeer-card.is-rudolph .st-reindeer-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff2e63;
+  box-shadow: 0 0 12px 3px rgba(255, 46, 99, 0.85);
+  animation: stPulse 1.4s ease-in-out infinite;
+}
+
+.st-reindeer-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--st-snow);
+}
+
+.st-reindeer-role {
+  font-size: 0.75rem;
+  color: var(--st-muted);
+}
+
+.st-energy-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--st-muted);
+  margin-bottom: 0.25rem;
+}
+
+.st-energy-row strong {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--st-snow);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-energy-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.st-energy-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #fbbf24);
+  transition: width 0.35s ease;
+}
+
+.st-reindeer-card.is-rudolph .st-energy-fill {
+  background: linear-gradient(90deg, #ff2e63, #fbbf24);
+}
+
+.st-reindeer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.st-reindeer-mood {
+  font-size: 0.74rem;
+  color: #fde68a;
+}
+
+.st-sparkle-pop {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--st-gold);
+  pointer-events: none;
+  animation: stFloatUp 0.9s ease forwards;
+}
+
+@keyframes stFloatUp {
+  0% { opacity: 1; transform: translateY(0) scale(0.95); }
+  100% { opacity: 0; transform: translateY(-28px) scale(1.15); }
+}
+
+/* ── Voice & Snowman Mount Sections ──────────────────────────────────────── */
+.st-studio-mount-card {
+  border-color: rgba(251, 191, 36, 0.22);
+}
+
+#st-voice-studio,
+#st-snowman-studio {
+  min-height: 120px;
+}
+
+/* ── Floating Toast Notification ─────────────────────────────────────────── */
+.st-toast {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 90;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(20, 22, 34, 0.96);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 999px;
+  padding: 0.62rem 1.2rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+}
+
+.st-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Responsive Layout (Tablet & Mobile down to 360px) ───────────────────── */
+@media (max-width: 960px) {
+  .st-telemetry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .st-mission-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-reindeer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .st-wrap {
+    padding: 90px 0.85rem 2.75rem;
+  }
+  .st-card {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  .st-hero {
+    padding: 1.15rem 0.9rem 1.25rem;
+  }
+  .st-countdown-wrap {
+    width: 100%;
+    padding: 0.72rem 0.65rem;
+  }
+  .st-cd-unit {
+    min-width: 54px;
+    padding: 0.36rem 0.35rem;
+  }
+  .st-soundboard {
+    border-radius: 1rem;
+    padding: 0.5rem;
+  }
+  .st-world-map {
+    height: 360px;
+    min-height: 340px;
+  }
+  .st-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-telemetry .st-tel-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .st-nice-inputs,
+  .st-nice-result-grid,
+  .st-dept-list,
+  .st-mc-stats-row {
+    grid-template-columns: 1fr;
+  }
+  .st-reindeer-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-location-banner {
+    padding: 0.85rem;
+  }
+  .st-loc-next {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .st-inspector-actions {
+    width: 100%;
+  }
+  .st-inspector-actions .st-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .st-cd-unit {
+    min-width: 48px;
+  }
+  .st-cd-sep {
+    font-size: 1.05rem;
+  }
+  .st-chip {
+    font-size: 0.73rem;
+    padding: 0.38rem 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-ambient::before,
+  .st-ambient::after,
+  .st-status-dot,
+  .st-reindeer-card.is-rudolph .st-reindeer-avatar::after,
+  .st-sparkle-pop,
+  .st-nice-result {
+    animation: none !important;
+  }
+  .st-snow-canvas {
+    display: none;
+  }
+}

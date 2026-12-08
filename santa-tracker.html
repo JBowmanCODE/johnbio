@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa AI Tracker - Live Map, Voice &amp; Snowman Game - JohnB.io</title>
+
+  <!-- Google Analytics -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { analytics_storage: 'denied' });
+    gtag('js', new Date());
+    gtag('config', 'G-0J6PBWMRNY');
+    (function(){
+      var loaded = false;
+      function loadGA(){
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0J6PBWMRNY';
+        document.head.appendChild(s);
+      }
+      ['pointermove','touchstart','scroll','keydown','click'].forEach(function(e){
+        window.addEventListener(e, loadGA, { once: true, passive: true });
+      });
+      window.addEventListener('load', function(){ setTimeout(loadGA, 4000); });
+    })();
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- Fonts & CDN Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.amcharts.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/header.css?v=8">
+  <link rel="stylesheet" href="/footer.css?v=5">
+  <link rel="stylesheet" href="/santa-tracker.css?v=1">
+
+  <!-- SEO -->
+  <meta name="description" content="Track Santa live on a world map, check the Nice List, feed the reindeer, send a Santa AI voice note and build a snowman for free.">
+  <meta name="keywords" content="santa tracker, live santa map, santa ai voice message, build a snowman game, nice list certificate, elf name generator, christmas eve tracker">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://johnb.io/santa-tracker">
+  <link rel="alternate" type="text/markdown" href="https://johnb.io/santa-tracker.md">
+  <meta name="author" content="John Bowman">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Santa AI Tracker - Live Map, Voice &amp; Snowman Game">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://johnb.io/santa-tracker">
+  <meta property="og:description" content="Follow Father Christmas across 36 global stops, feed all nine reindeer, generate a Nice List certificate, play a personalised Santa voice message and build a snowman.">
+  <meta property="og:image" content="https://johnb.io/images/santa_tracker_og.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Santa AI Tracker live world map, voice studio and snowman game on JohnB.io">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Santa AI Tracker - Live Map, Voice &amp; Snowman Game - JohnB.io">
+  <meta name="twitter:description" content="Track Santa live around the world, feed the reindeer, send a personalised Santa voice message and build your own snowman postcard.">
+  <meta name="twitter:image" content="https://johnb.io/images/santa_tracker_og.webp">
+  <meta name="twitter:image:alt" content="Santa AI Tracker live world map, voice studio and snowman game on JohnB.io">
+
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Santa AI Tracker",
+    "url": "https://johnb.io/santa-tracker",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web",
+    "description": "Free family Santa tracker with an interactive 36-stop world map, Christmas Eve time-travel simulator, live North Pole mission counters, reindeer feeding stable, personalised Santa AI voice studio and canvas snowman builder.",
+    "image": "https://johnb.io/images/santa_tracker_og.webp",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "GBP"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "John Bowman",
+      "url": "https://johnb.io/about",
+      "sameAs": ["https://www.linkedin.com/in/john-bowman/"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "JohnB.io",
+      "url": "https://johnb.io"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When does the live Santa Tracker start following Christmas Eve deliveries?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The live route starts at 10:00 UTC on 24 December, when midnight reaches Kiritimati in Kiribati (UTC+14), and follows midnight west across 36 global stops until Pago Pago (UTC-11) and the return to the North Pole. Before 24 December, the radar tracks North Pole prep and reindeer test flights while counting down to Christmas Day, and you can use the 24-hour Time-Travel Simulator at any time of year." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Santa AI Tracker free and safe for children?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everything on the page is free with no sign-up, no accounts and no personal data stored on any server. The Nice List checker, Elf Name generator, certificate PNG export and Snowman Building Game all run directly inside your browser." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Parent Santa Voice Studio work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Parents enter a child's first name, a good deed and an optional gift hint, or pick one of four ready-made festive templates. You can generate an AI Santa MP3 voice note with sleigh bells or play an instant browser Santa voice straight away, then switch on Kid Mode to hide your script so children only see the glowing North Pole incoming call player." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can we download the Nice List Certificate and Snowman Postcard?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter a child's first name and birth month in the Nice List card to generate a custom Official Nice List Certificate PNG, and use the Save Snowman Postcard button in the Snowman Building Game to download a high-resolution festive postcard PNG for printing or sharing with family." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Snowman Building Game work on phones and tablets?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The snowman canvas supports both mouse and touch input. Kids can tap accessories to equip them, drag hats, noses, scarves and props directly on the snowman to adjust their position, tap the sky to drop snowballs and shake the snow globe to make the snowman dance." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn off the falling snow and sound effects?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard chimes, reindeer crunches and fireplace crackles only play when you click a button, and the page respects your device's reduced-motion setting automatically." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="st-ambient" aria-hidden="true"></div>
+  <canvas id="st-snow-canvas" class="st-snow-canvas" aria-hidden="true"></canvas>
+  <div id="header-placeholder"></div>
+
+  <main id="main-content" class="st-wrap">
+
+    <!-- Festive Hero Banner -->
+    <section class="st-hero" aria-label="Santa AI Tracker overview">
+      <div class="st-hero-top">
+        <div class="st-status-badge" id="st-status-badge" role="status" aria-live="polite">
+          <span class="st-status-dot" aria-hidden="true"></span>
+          <span id="st-status-text">North Pole Prep &amp; Reindeer Test Flight</span>
+        </div>
+      </div>
+
+      <h1 class="st-title">SANTA <span class="st-gradient">AI TRACKER</span></h1>
+      <p class="st-desc">Follow Father Christmas across 36 global stops on the live radar, feed all nine reindeer, check the Official Nice List, send a personalised Santa AI voice message and build your own snowman postcard.</p>
+
+      <!-- Live Christmas Eve Countdown -->
+      <div class="st-countdown-wrap" aria-label="Countdown to Christmas">
+        <div class="st-countdown-label" id="st-countdown-label">Countdown to Christmas Morning</div>
+        <div class="st-countdown" id="st-countdown">
+          <div class="st-cd-unit">
+            <span class="st-cd-num" id="st-cd-days">00</span>
+            <span class="st-cd-txt">Days</span>
+          </div>
+          <span class="st-cd-sep" aria-hidden="true">:</span>
+          <div class="st-cd-unit">
+            <span class="st-cd-num" id="st-cd-hours">00</span>
+            <span class="st-cd-txt">Hours</span>
+          </div>
+          <span class="st-cd-sep" aria-hidden="true">:</span>
+          <div class="st-cd-unit">
+            <span class="st-cd-num" id="st-cd-mins">00</span>
+            <span class="st-cd-txt">Mins</span>
+          </div>
+          <span class="st-cd-sep" aria-hidden="true">:</span>
+          <div class="st-cd-unit">
+            <span class="st-cd-num" id="st-cd-secs">00</span>
+            <span class="st-cd-txt">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Controls: Snowfall Toggle + Festive Soundboard + Quick Jump -->
+      <div class="st-hero-controls">
+        <button type="button" class="st-btn st-btn--sm active" id="st-snow-toggle" aria-pressed="true">
+          <span class="material-symbols-outlined" aria-hidden="true">ac_unit</span>
+          <span id="st-snow-label">Snowfall: On</span>
+        </button>
+
+        <div class="st-soundboard" role="group" aria-label="Festive soundboard">
+          <span class="st-soundboard-label">Soundboard:</span>
+          <button type="button" class="st-chip" data-sfx="bell">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>Jingle Bells
+          </button>
+          <button type="button" class="st-chip" data-sfx="whoosh">
+            <span class="material-symbols-outlined" aria-hidden="true">air</span>Sleigh Whoosh
+          </button>
+          <button type="button" class="st-chip" data-sfx="chime">
+            <span class="material-symbols-outlined" aria-hidden="true">celebration</span>Ho Ho Ho Chime
+          </button>
+          <button type="button" class="st-chip" data-sfx="fireplace" id="st-fireplace-btn" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>Fireplace Crackle
+          </button>
+        </div>
+      </div>
+
+      <nav class="st-quick-nav" aria-label="Jump to Santa Tracker section">
+        <a href="#radar" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">public</span>Live Radar Map</a>
+        <a href="#mission-control" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span>Mission Control</a>
+        <a href="#reindeer-stable" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">pets</span>Feed Reindeer</a>
+        <a href="#voice-studio" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>Santa Voice Studio</a>
+        <a href="#snowman-studio" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">toys</span>Snowman Game</a>
+      </nav>
+    </section>
+
+    <!-- Section 1: Interactive World Map & Sleigh Radar -->
+    <section class="st-section st-card st-radar-card" id="radar" aria-labelledby="st-radar-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">North Pole Sleigh Radar</p>
+          <h2 id="st-radar-heading">Interactive World Map &amp; Flight Path</h2>
+        </div>
+        <div class="st-radar-mode-tag" id="st-radar-mode-tag">Live Test Flight</div>
+      </div>
+
+      <!-- Live Location Banner -->
+      <div class="st-location-banner" id="st-location-banner">
+        <div class="st-loc-primary">
+          <span class="st-loc-flag" id="st-cur-flag" aria-hidden="true">&#127988;</span>
+          <div class="st-loc-text">
+            <span class="st-loc-label">Santa's Current Location</span>
+            <div class="st-loc-place">
+              <strong id="st-cur-city">North Pole Workshop</strong><span class="st-loc-comma">, </span><span id="st-cur-country">North Pole</span>
+            </div>
+            <div class="st-loc-sub">
+              <span id="st-cur-greeting">Merry Christmas!</span>
+              <span class="st-loc-sep" aria-hidden="true">&middot;</span>
+              <span>Local time: <strong id="st-cur-local-time">00:00</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-loc-next">
+          <div class="st-loc-next-item">
+            <span class="st-loc-label">Next Stop</span>
+            <strong id="st-next-stop">Kiritimati, Kiribati</strong>
+          </div>
+          <div class="st-loc-next-item">
+            <span class="st-loc-label">Estimated Arrival</span>
+            <strong id="st-next-eta" class="st-eta-val">--:--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time-Travel Simulator Bar -->
+      <div class="st-sim-bar" id="st-sim-bar">
+        <div class="st-sim-top">
+          <div class="st-sim-actions">
+            <button type="button" class="st-btn st-btn--primary st-btn--sm active" id="st-live-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">sensors</span>Live Now
+            </button>
+            <button type="button" class="st-btn st-btn--gold st-btn--sm" id="st-sim-play-btn" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              <span id="st-sim-play-label">Auto-Fly 24h</span>
+            </button>
+          </div>
+
+          <div class="st-sim-scrubber">
+            <label for="st-sim-slider" class="st-sim-slider-label">
+              <span>Christmas Eve Time-Travel</span>
+              <strong id="st-sim-clock">Dec 24 &middot; 10:00 UTC</strong>
+            </label>
+            <input type="range" id="st-sim-slider" class="st-range" min="0" max="26" step="0.05" value="0" aria-label="Scrub through all 24 hours of Christmas Eve">
+          </div>
+        </div>
+
+        <div class="st-sim-pills" role="group" aria-label="Quick jump to major Christmas Eve stops">
+          <span class="st-sim-pills-label">Jump to:</span>
+          <button type="button" class="st-chip" data-jump="kiribati">Kiribati First Stop</button>
+          <button type="button" class="st-chip" data-jump="sydney">Sydney</button>
+          <button type="button" class="st-chip" data-jump="tokyo">Tokyo</button>
+          <button type="button" class="st-chip" data-jump="london">UK Midnight</button>
+          <button type="button" class="st-chip" data-jump="new-york">New York</button>
+          <button type="button" class="st-chip" data-jump="honolulu">Hawaii Final Stop</button>
+        </div>
+      </div>
+
+      <!-- Map Mount -->
+      <div class="st-map-frame">
+        <div id="st-world-map" class="st-world-map" aria-label="Interactive Santa world tracker map"></div>
+      </div>
+
+      <!-- Live Telemetry Strip -->
+      <div class="st-telemetry" aria-label="Live sleigh telemetry">
+        <div class="st-tel-card">
+          <span class="material-symbols-outlined st-tel-icon st-icon-cyan" aria-hidden="true">speed</span>
+          <span class="st-tel-label">Sleigh Speed</span>
+          <strong class="st-tel-val" id="st-tel-speed">1,840 mph</strong>
+          <span class="st-tel-sub" id="st-tel-mach">Mach 2.4</span>
+        </div>
+        <div class="st-tel-card">
+          <span class="material-symbols-outlined st-tel-icon st-icon-gold" aria-hidden="true">altitude</span>
+          <span class="st-tel-label">Altitude</span>
+          <strong class="st-tel-val" id="st-tel-altitude">34,200 ft</strong>
+          <span class="st-tel-sub">Above snow clouds</span>
+        </div>
+        <div class="st-tel-card">
+          <span class="material-symbols-outlined st-tel-icon st-icon-crimson" aria-hidden="true">flare</span>
+          <span class="st-tel-label">Rudolph Nose Glow</span>
+          <strong class="st-tel-val" id="st-tel-rudolph">99.4%</strong>
+          <span class="st-tel-sub">Fog beam active</span>
+        </div>
+        <div class="st-tel-card">
+          <span class="material-symbols-outlined st-tel-icon st-icon-gold" aria-hidden="true">bakery_dining</span>
+          <span class="st-tel-label">Mince Pies Eaten</span>
+          <strong class="st-tel-val" id="st-tel-pies">0</strong>
+          <span class="st-tel-sub">Warm from the hearth</span>
+        </div>
+        <div class="st-tel-card">
+          <span class="material-symbols-outlined st-tel-icon st-icon-emerald" aria-hidden="true">eco</span>
+          <span class="st-tel-label">Carrots Munched</span>
+          <strong class="st-tel-val" id="st-tel-carrots">0</strong>
+          <span class="st-tel-sub">Shared by 9 reindeer</span>
+        </div>
+      </div>
+
+      <!-- Interactive Stop Inspector -->
+      <div class="st-stop-inspector" id="st-stop-inspector" aria-live="polite">
+        <div class="st-inspector-main">
+          <div class="st-inspector-head">
+            <span class="st-inspector-flag" id="st-insp-flag" aria-hidden="true">&#127468;&#127463;</span>
+            <div>
+              <div class="st-inspector-badges">
+                <span class="st-pill-tag" id="st-insp-status">Stop Inspector</span>
+                <span class="st-pill-tag st-pill-tag--muted" id="st-insp-utc">UTC+0</span>
+              </div>
+              <h3 id="st-insp-title">London &amp; Leeds, United Kingdom</h3>
+            </div>
+          </div>
+          <p class="st-inspector-greeting">Local festive greeting: <strong id="st-insp-greeting">Happy Christmas!</strong></p>
+          <p class="st-inspector-fact" id="st-insp-fact">Click any glowing stop pin or country on the map to inspect Santa's local greeting, arrival schedule and fun Christmas tradition.</p>
+        </div>
+        <div class="st-inspector-actions">
+          <button type="button" class="st-btn st-btn--sm" id="st-insp-prev" aria-label="Inspect previous stop">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>Prev Stop
+          </button>
+          <button type="button" class="st-btn st-btn--gold st-btn--sm" id="st-insp-fly">
+            <span class="material-symbols-outlined" aria-hidden="true">flight_takeoff</span>Fly Santa Here
+          </button>
+          <button type="button" class="st-btn st-btn--sm" id="st-insp-next" aria-label="Inspect next stop">
+            Next Stop<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Live North Pole Mission Control Grid -->
+    <section class="st-section" id="mission-control" aria-labelledby="st-mc-heading">
+      <div class="st-section-header st-section-header--plain">
+        <div>
+          <p class="st-kicker">Live Workshop Telemetry</p>
+          <h2 id="st-mc-heading">North Pole Mission Control</h2>
+        </div>
+      </div>
+
+      <div class="st-mission-grid">
+
+        <!-- Card 1: Presents Made / Delivered Odometer -->
+        <article class="st-card st-mc-card" id="st-card-presents">
+          <div class="st-mc-card-head">
+            <div class="st-mc-icon st-mc-icon--crimson">
+              <span class="material-symbols-outlined" aria-hidden="true">redeem</span>
+            </div>
+            <div>
+              <h3 id="st-presents-heading">Presents Wrapped &amp; Loaded</h3>
+              <p class="st-mc-sub" id="st-presents-sub">Sleigh cargo bay loading at the North Pole</p>
+            </div>
+          </div>
+
+          <div class="st-odometer" id="st-presents-count" aria-live="off">2,148,920,410</div>
+
+          <div class="st-progress-wrap">
+            <div class="st-progress-meta">
+              <span id="st-presents-pct">89.5% of Christmas target</span>
+              <span id="st-presents-rate">+428 / sec</span>
+            </div>
+            <div class="st-progress-track" role="progressbar" aria-label="Present delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89" id="st-presents-track">
+              <div class="st-progress-fill st-progress-fill--crimson" id="st-presents-bar" style="width: 89.5%"></div>
+            </div>
+          </div>
+
+          <div class="st-mc-stats-row">
+            <div class="st-mini-stat">
+              <span>Top Toy Request</span>
+              <strong id="st-top-toy">Lego &amp; Robot Pets</strong>
+            </div>
+            <div class="st-mini-stat">
+              <span>Wrapping Paper Used</span>
+              <strong id="st-paper-used">482,910 km</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Elves Working vs Sleeping -->
+        <article class="st-card st-mc-card" id="st-card-elves">
+          <div class="st-mc-card-head">
+            <div class="st-mc-icon st-mc-icon--emerald">
+              <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            </div>
+            <div>
+              <h3>Elves Working vs Sleeping</h3>
+              <p class="st-mc-sub" id="st-elves-shift-label">125,000 North Pole elves on rotating shifts</p>
+            </div>
+          </div>
+
+          <div class="st-split-numbers">
+            <div>
+              <span class="st-split-dot st-dot-emerald" aria-hidden="true"></span>
+              <span class="st-split-label">On Duty</span>
+              <strong class="st-split-val" id="st-elves-working-count">88,750</strong>
+            </div>
+            <div class="st-split-right">
+              <span class="st-split-dot st-dot-cyan" aria-hidden="true"></span>
+              <span class="st-split-label">Cocoa &amp; Sleep</span>
+              <strong class="st-split-val" id="st-elves-sleeping-count">36,250</strong>
+            </div>
+          </div>
+
+          <div class="st-split-bar" aria-label="Ratio of elves working versus sleeping">
+            <div class="st-split-fill-work" id="st-elves-working-bar" style="width: 71%"></div>
+            <div class="st-split-fill-sleep" id="st-elves-sleeping-bar" style="width: 29%"></div>
+          </div>
+
+          <ul class="st-dept-list" id="st-elf-depts" aria-label="Elf workshop departments">
+            <li><span>Toy Assembly</span><strong id="st-dept-toys">34,200</strong></li>
+            <li><span>Gift Wrapping</span><strong id="st-dept-wrap">24,800</strong></li>
+            <li><span>Reindeer Care</span><strong id="st-dept-reindeer">12,650</strong></li>
+            <li><span>Sleigh Tech</span><strong id="st-dept-sleigh">17,100</strong></li>
+            <li><span>Cocoa &amp; Sleep</span><strong id="st-dept-sleep">36,250</strong></li>
+          </ul>
+        </article>
+
+        <!-- Card 3: What Mrs Claus Is Doing Right Now -->
+        <article class="st-card st-mc-card" id="st-card-mrs-claus">
+          <div class="st-mc-card-head">
+            <div class="st-mc-icon st-mc-icon--gold">
+              <span class="material-symbols-outlined" aria-hidden="true">cookie</span>
+            </div>
+            <div>
+              <h3>What Mrs Claus Is Doing Now</h3>
+              <p class="st-mc-sub">North Pole Kitchen &amp; Flight Desk &middot; <span id="st-np-clock">00:00 UTC</span></p>
+            </div>
+          </div>
+
+          <div class="st-mrs-status-box">
+            <div class="st-mrs-badge-row">
+              <span class="st-pill-tag st-pill-tag--gold" id="st-mrs-zone">Bakery &amp; Cocoa Wing</span>
+              <span class="st-mrs-mood" id="st-mrs-temp">Oven: 190&deg;C</span>
+            </div>
+            <h4 class="st-mrs-activity" id="st-mrs-activity">Baking a fresh tray of cinnamon mince pies</h4>
+            <p class="st-mrs-detail" id="st-mrs-detail">Checking Santa's thermal scarf, packing a flask of hot spiced cocoa and taste-testing ginger biscuits with Head Elf Bernard.</p>
+          </div>
+
+          <div class="st-mrs-dispatch" role="status" aria-live="polite">
+            <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+            <p id="st-mrs-dispatch">Dispatch: Sleigh weather looks crisp and clear over the Arctic Circle. Extra blankets packed for Dasher and Rudolph.</p>
+          </div>
+
+          <div class="st-mrs-footer">
+            <button type="button" class="st-btn st-btn--gold st-btn--sm" id="st-mrs-checkin-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">mark_chat_read</span>Check In on Mrs Claus
+            </button>
+            <span class="st-mrs-check-count" id="st-mrs-check-note">Live hourly schedule</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Nice vs Naughty List + Elf Name & Certificate Generator -->
+        <article class="st-card st-mc-card" id="st-card-nice-list">
+          <div class="st-mc-card-head">
+            <div class="st-mc-icon st-mc-icon--cyan">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+            </div>
+            <div>
+              <h3>Nice List Checker &amp; Elf Name</h3>
+              <p class="st-mc-sub">Live global kindness tracker &amp; official certificate</p>
+            </div>
+          </div>
+
+          <div class="st-nice-meter">
+            <div class="st-nice-labels">
+              <span class="st-nice-good">Nice List: <strong id="st-nice-pct">97.8%</strong></span>
+              <span class="st-nice-warn">Needs Extra Kindness: <strong id="st-naughty-pct">2.2%</strong></span>
+            </div>
+            <div class="st-split-bar">
+              <div class="st-split-fill-nice" id="st-nice-bar" style="width: 97.8%"></div>
+              <div class="st-split-fill-naughty" id="st-naughty-bar" style="width: 2.2%"></div>
+            </div>
+          </div>
+
+          <form class="st-nice-form" id="st-nice-form">
+            <div class="st-nice-inputs">
+              <label class="st-field">
+                <span>Child's First Name</span>
+                <input type="text" id="st-child-name" class="st-input" maxlength="28" placeholder="e.g. Oliver or Mia" autocomplete="off" required>
+              </label>
+              <label class="st-field">
+                <span>Birth Month</span>
+                <select id="st-birth-month" class="st-select">
+                  <option value="0">January</option>
+                  <option value="1">February</option>
+                  <option value="2">March</option>
+                  <option value="3">April</option>
+                  <option value="4">May</option>
+                  <option value="5">June</option>
+                  <option value="6">July</option>
+                  <option value="7">August</option>
+                  <option value="8">September</option>
+                  <option value="9">October</option>
+                  <option value="10">November</option>
+                  <option value="11" selected>December</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="st-btn st-btn--primary" id="st-check-nice-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>Check Nice List &amp; Get Elf Name
+            </button>
+          </form>
+
+          <div class="st-nice-result" id="st-nice-result" hidden aria-live="polite">
+            <div class="st-nice-result-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              OFFICIALLY ON SANTA'S NICE LIST!
+            </div>
+            <div class="st-nice-result-grid">
+              <div>
+                <span class="st-nice-res-label">Official Elf Name</span>
+                <strong id="st-elf-name-out">Sparkle Tinsel-Toes</strong>
+              </div>
+              <div>
+                <span class="st-nice-res-label">North Pole Job</span>
+                <strong id="st-elf-job-out">Chief Mince Pie Tester</strong>
+              </div>
+            </div>
+            <p class="st-nice-note" id="st-nice-note-out"></p>
+            <button type="button" class="st-btn st-btn--gold st-btn--sm" id="st-download-cert-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">download</span>Download Official Nice List Certificate (PNG)
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section 3: Reindeer Stable & Feed-a-Carrot Bar -->
+    <section class="st-section st-card" id="reindeer-stable" aria-labelledby="st-reindeer-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">North Pole Reindeer Barn</p>
+          <h2 id="st-reindeer-heading">Reindeer Stable &amp; Feed-a-Carrot Bar</h2>
+        </div>
+        <div class="st-reindeer-total">
+          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+          Snacks Fed: <strong id="st-snacks-fed">0</strong>
+        </div>
+      </div>
+
+      <div class="st-snack-bar">
+        <div class="st-snack-picker" role="group" aria-label="Choose a reindeer treat">
+          <span class="st-snack-label">Pick Treat:</span>
+          <button type="button" class="st-chip active" data-treat="carrot">&#129365; Crunchy Carrot (+12%)</button>
+          <button type="button" class="st-chip" data-treat="oats">&#10024; Magic Reindeer Oats (+18%)</button>
+          <button type="button" class="st-chip" data-treat="pie">&#129383; Warm Mince Pie (+15%)</button>
+        </div>
+        <button type="button" class="st-btn st-btn--emerald st-btn--sm" id="st-feed-all-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>Feed All 9 Reindeer
+        </button>
+      </div>
+
+      <div class="st-reindeer-grid" id="st-reindeer-grid">
+        <!-- Populated by santa-tracker.js -->
+      </div>
+    </section>
+
+    <!-- Section 4: Parent Santa Voice Studio -->
+    <section class="st-section st-card st-studio-mount-card" id="voice-studio" aria-labelledby="st-voice-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">Personalised North Pole Audio</p>
+          <h2 id="st-voice-heading">Parent Santa Voice Studio</h2>
+        </div>
+        <span class="st-pill-tag st-pill-tag--crimson">Kid Mode Ready</span>
+      </div>
+      <p class="st-section-intro">Write a custom message from Father Christmas with your child's name, good deeds and a gift hint, then switch on Kid Mode to hide your text and play a glowing North Pole incoming audio message.</p>
+      <div id="st-voice-studio"></div>
+    </section>
+
+    <!-- Section 5: Snowman Building Game -->
+    <section class="st-section st-card st-studio-mount-card" id="snowman-studio" aria-labelledby="st-snowman-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">Interactive Winter Canvas</p>
+          <h2 id="st-snowman-heading">Snowman Building Game</h2>
+        </div>
+        <span class="st-pill-tag st-pill-tag--cyan">Export Postcard PNG</span>
+      </div>
+      <p class="st-section-intro">Build and dress your own snowman with hats, carrots, scarves, glowing lanterns and winter scenes. Drag accessories right on the canvas, shake the snow globe to make your snowman dance and save a keepsake postcard PNG.</p>
+      <div id="st-snowman-studio"></div>
+    </section>
+
+  </main>
+
+  <div id="share-bar-placeholder"></div>
+
+  <!-- Tool Info / SEO Section -->
+  <section class="tool-info" aria-label="About Santa AI Tracker">
+    <div class="tool-info-inner">
+
+      <div class="tool-info-meta">
+        <span>Last updated: December 2026</span>
+        <span class="tool-info-sep">&middot;</span>
+        <span>By <a href="/about">John Bowman</a> - questions? Connect on <a href="https://www.linkedin.com/in/john-bowman/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</span>
+      </div>
+
+      <div class="tool-info-body">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">One Festive Hub for Christmas Eve Tracking and Family Fun</h2>
+        <p>Santa AI Tracker brings a real-time timezone sleigh map, North Pole mission counters, a reindeer feeding barn, a personalised Santa voice studio and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.</p>
+        <p>On 24 December, the radar switches straight into live delivery mode as midnight arrives in Kiribati and rolls west across Australia, Asia, Europe, the UK, the Americas and Hawaii. On any other day of the year, families can scrub the 24-hour Christmas Eve simulator to watch Santa visit every city on demand.</p>
+      </div>
+
+      <div class="tool-accordions">
+
+        <details class="tool-accordion" open>
+          <summary class="tool-accordion-summary">
+            <span class="tool-accordion-title">Frequently Asked Questions</span>
+            <span class="tool-accordion-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="tool-accordion-body">
+            <dl class="info-faq">
+              <div class="faq-item">
+                <dt>When does the live Santa Tracker start following Christmas Eve deliveries?</dt>
+                <dd>The live route starts at 10:00 UTC on 24 December, when midnight reaches Kiritimati in Kiribati (UTC+14), and follows midnight west across 36 global stops until Pago Pago (UTC-11) and the return to the North Pole. Before 24 December, the radar tracks North Pole prep and reindeer test flights while counting down to Christmas Day, and you can use the 24-hour Time-Travel Simulator at any time of year.</dd>
+              </div>
+              <div class="faq-item">
+                <dt>Is the Santa AI Tracker free and safe for children?</dt>
+                <dd>Yes. Everything on the page is free with no sign-up, no accounts and no personal data stored on any server. The Nice List checker, Elf Name generator, certificate PNG export and Snowman Building Game all run directly inside your browser.</dd>
+              </div>
+              <div class="faq-item">
+                <dt>How does the Parent Santa Voice Studio work?</dt>
+                <dd>Parents enter a child's first name, a good deed and an optional gift hint, or pick one of four ready-made festive templates. You can generate an AI Santa MP3 voice note with sleigh bells or play an instant browser Santa voice straight away, then switch on Kid Mode to hide your script so children only see the glowing North Pole incoming call player.</dd>
+              </div>
+              <div class="faq-item">
+                <dt>Can we download the Nice List Certificate and Snowman Postcard?</dt>
+                <dd>Yes. Enter a child's first name and birth month in the Nice List card to generate a custom Official Nice List Certificate PNG, and use the Save Snowman Postcard button in the Snowman Building Game to download a high-resolution festive postcard PNG for printing or sharing with family.</dd>
+              </div>
+              <div class="faq-item">
+                <dt>Does the Snowman Building Game work on phones and tablets?</dt>
+                <dd>Yes. The snowman canvas supports both mouse and touch input. Kids can tap accessories to equip them, drag hats, noses, scarves and props directly on the snowman to adjust their position, tap the sky to drop snowballs and shake the snow globe to make the snowman dance.</dd>
+              </div>
+              <div class="faq-item">
+                <dt>Can I turn off the falling snow and sound effects?</dt>
+                <dd>Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard chimes, reindeer crunches and fireplace crackles only play when you click a button, and the page respects your device's reduced-motion setting automatically.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+
+        <details class="tool-accordion">
+          <summary class="tool-accordion-summary">
+            <span class="tool-accordion-title">How It Works</span>
+            <span class="tool-accordion-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="tool-accordion-body">
+            <ol class="info-steps">
+              <li><strong>Track Santa's timezone route.</strong> The flight engine checks your real UTC clock. Between 24 December 10:00 UTC and 25 December 12:00 UTC, Santa follows midnight from UTC+14 to UTC-11 across 36 global cities. Outside that window, Santa runs North Pole test flights and you can drag the 24-hour simulator slider to preview any hour of Christmas Eve.</li>
+              <li><strong>Explore North Pole Mission Control.</strong> Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.</li>
+              <li><strong>Keep all nine reindeer fuelled.</strong> Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.</li>
+              <li><strong>Create a personalised Santa voice message.</strong> Fill in the Parent Santa Voice Studio, play either the AI Santa MP3 or instant browser Santa voice wrapped in sleigh bells, and enable Kid Mode before showing the screen to children.</li>
+              <li><strong>Build and save a snowman postcard.</strong> Customise a three-tier snowman across four winter scenes, drag props into place, tap Shake Snow Globe to make it dance and download a high-resolution PNG postcard.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="tool-accordion">
+          <summary class="tool-accordion-summary">
+            <span class="tool-accordion-title">Key Points</span>
+            <span class="tool-accordion-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="tool-accordion-body">
+            <ul class="info-points">
+              <li><strong>36 real global stops in timezone order.</strong> Every city includes its country flag, local Christmas greeting, UTC offset and festive fact, with clickable pins directly on the world radar map.</li>
+              <li><strong>Works year-round with Time-Travel Simulator.</strong> Jump straight to Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop, or turn on Auto-Fly to watch the full 24-hour flight in fast-forward.</li>
+              <li><strong>Privacy-first family design.</strong> Child names entered for the Nice List certificate or Snowman postcard stay locally in your browser and are never saved to a database.</li>
+              <li><strong>Zero external sound files required.</strong> Jingle bells, sleigh whooshes, carrot crunches and cosy fireplace crackles are synthesised live using the browser Web Audio API.</li>
+              <li><strong>Graceful voice fallback.</strong> If the AI Santa voice worker hits its daily rate limit or you are testing offline, the studio falls back cleanly to the instant browser Santa voice with zero broken controls.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="tool-accordion">
+          <summary class="tool-accordion-summary">
+            <span class="tool-accordion-title">Sources</span>
+            <span class="tool-accordion-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="tool-accordion-body">
+            <ol class="info-sources">
+              <li><a href="https://www.timeanddate.com/worldclock/" target="_blank" rel="noopener noreferrer">timeanddate.com - World Clock &amp; UTC Time Zones</a> - reference for UTC+14 (Kiritimati) through UTC-11 (Pago Pago) midnight progression.</li>
+              <li><a href="https://www.amcharts.com/docs/v5/charts/map-chart/" target="_blank" rel="noopener noreferrer">amCharts 5 Map Chart Documentation</a> - interactive Natural Earth world map projection, flight arcs and live country colouring.</li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener noreferrer">MDN Web Docs - Web Audio API</a> - browser-side sound synthesis for festive sleigh bells, chimes and fireplace audio.</li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener noreferrer">MDN Web Docs - HTML5 Canvas API</a> - offscreen certificate rendering, snowfall overlay and interactive snowman builder.</li>
+              <li><a href="https://johnb.io/text-to-speech">Text to Speech Converter on JohnB.io</a> - the companion AI voice tool powered by the same Cloudflare Worker pipeline.</li>
+            </ol>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <button id="back-to-top" aria-label="Back to top">
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <div id="footer-placeholder">
+    <!-- Static site navigation: real crawlable links for search/AI crawlers and no-JS visitors.
+         scripts.js:loadHeaderAndFooter() replaces this block with footer.html for everyone else. -->
+    <nav class="crawl-nav" aria-label="JohnB.io tools and site navigation">
+      <style>.crawl-nav{max-width:1280px;margin:0 auto;padding:3rem 2rem;border-top:1px solid rgba(248,245,253,0.07);font-family:'Space Grotesk',sans-serif;color:var(--on-surface-variant,#acaab1)}.crawl-nav-title{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(248,245,253,0.68);margin:0 0 1rem}.crawl-nav-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.5rem;font-size:0.85rem;line-height:1.6}.crawl-nav-list a{color:#00EEFC;text-decoration:none}.crawl-nav-list a:hover,.crawl-nav-list a:focus-visible{text-decoration:underline}</style>
+      <p class="crawl-nav-title">Explore JohnB.io</p>
+      <ul class="crawl-nav-list">
+        <li><a href="/">AI Tools by John Bowman</a> - home page and full tool gallery</li>
+        <li><a href="/air-strings">Air Strings</a> - webcam hand-tracking laser instrument and beat maker</li>
+        <li><a href="/meditation">AI Meditation Generator</a> - personalised guided meditations with live soundscapes</li>
+        <li><a href="/text-to-speech">Text to Speech Converter</a> - natural AI voices for any text</li>
+        <li><a href="/text-to-voice">Text to Voice</a> - instant browser speech synthesis</li>
+        <li><a href="/zzmystery">Zig Zag Drop</a> - interactive arcade browser game</li>
+        <li><a href="/live-poker-hand-replayer">Live Poker Hand Replayer</a> - turn poker hand notes into animated replays</li>
+        <li><a href="/linkedin-analyser">LinkedIn Analytics Analyser</a> - private browser analytics for LinkedIn creators</li>
+        <li><a href="/search-radar">Search &amp; Prompt Radar</a> - live keyword and AI prompt research</li>
+        <li><a href="/pdf-merger">PDF Merger</a> - combine multiple PDFs locally in your browser</li>
+        <li><a href="/igaming-compliance">iGaming Compliance Map</a> - gambling regulations across 50 jurisdictions</li>
+        <li><a href="/tcs-simplifier">T&amp;Cs Simplifier</a> - casino bonus terms in plain English</li>
+        <li><a href="/about">About John Bowman</a> - 20+ years in iGaming and digital marketing</li>
+        <li><a href="/news/">AI Blog</a> - practical AI strategy and how it works</li>
+        <li><a href="/course/">AI &amp; Machine Learning Course</a> - free structured course</li>
+        <li><a href="/contact">Contact</a> - get in touch</li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
+
+  <script src="/scripts.js?v=13" defer></script>
+  <script src="/santa-tracker.js?v=1" defer></script>
+  <script src="/santa-tracker-map.js?v=1" defer></script>
+  <script src="/santa-tracker-voice.js?v=1" defer></script>
+  <script src="/santa-tracker-snowman.js?v=1" defer></script>
+  <script>
+    const btt = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      btt.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
