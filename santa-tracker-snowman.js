@@ -45,8 +45,8 @@
         radial-gradient(circle at 92% 10%, rgba(255, 46, 99, 0.12), transparent 44%),
         var(--sts-card);
       border: 1px solid rgba(0, 238, 252, 0.22);
-      border-radius: 22px;
-      padding: 1.35rem;
+      border-radius: 20px;
+      padding: 1rem;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
       max-width: 100%;
       overflow: hidden;
@@ -54,8 +54,8 @@
 
     .sts-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
-      gap: 1.25rem;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 0.9rem;
       align-items: start;
       width: 100%;
     }
@@ -63,7 +63,7 @@
     .sts-stage-col {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.55rem;
       min-width: 0;
       max-width: 100%;
     }
@@ -73,21 +73,22 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 2px solid rgba(0, 238, 252, 0.3);
       background: #090d1a;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 238, 252, 0.1);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 24px rgba(0, 238, 252, 0.1);
       width: 100%;
       max-width: 100%;
     }
 
     .sts-canvas {
       display: block;
-      width: 100%;
+      width: min(100%, calc(52dvh * 640 / 520));
       max-width: 100%;
       height: auto;
       aspect-ratio: 640 / 520;
+      margin: 0 auto;
       touch-action: none;
       cursor: pointer;
       user-select: none;
@@ -119,52 +120,53 @@
     }
 
     .sts-stage-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.42rem;
+      width: 100%;
     }
 
     .sts-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
-      padding: 0.66rem 1rem;
-      border-radius: 12px;
+      gap: 0.32rem;
+      padding: 0.52rem 0.65rem;
+      min-height: 40px;
+      border-radius: 11px;
       border: 1px solid transparent;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
     .sts-btn .material-symbols-outlined {
-      font-size: 1.1rem;
+      font-size: 1rem;
     }
 
     .sts-btn--dance {
       background: linear-gradient(135deg, var(--sts-crimson), #d91b52 55%, var(--sts-gold));
       color: #fff;
-      box-shadow: 0 6px 20px rgba(255, 46, 99, 0.34);
-      flex: 1 1 180px;
+      box-shadow: 0 5px 16px rgba(255, 46, 99, 0.34);
     }
 
     .sts-btn--dance:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 26px rgba(255, 46, 99, 0.48);
+      box-shadow: 0 7px 22px rgba(255, 46, 99, 0.48);
     }
 
     .sts-btn--save {
       background: linear-gradient(135deg, var(--sts-gold), #f59e0b);
       color: #150e04;
-      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.28);
-      flex: 1 1 180px;
+      box-shadow: 0 5px 14px rgba(251, 191, 36, 0.28);
     }
 
     .sts-btn--save:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.44);
+      box-shadow: 0 7px 20px rgba(251, 191, 36, 0.44);
     }
 
     .sts-btn--ghost {
@@ -181,33 +183,53 @@
 
     .sts-name-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem 0.6rem;
-      background: rgba(14, 14, 19, 0.72);
+      gap: 0.45rem;
+      background: rgba(14, 14, 19, 0.78);
       border: 1px solid var(--sts-border);
-      border-radius: 13px;
-      padding: 0.55rem 0.8rem;
+      border-radius: 11px;
+      padding: 0.34rem 0.45rem 0.34rem 0.7rem;
       max-width: 100%;
     }
 
     .sts-name-bar label {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--sts-gold);
       white-space: nowrap;
     }
 
     .sts-name-input {
-      flex: 1 1 140px;
+      flex: 1 1 100px;
       min-width: 0;
       width: 100%;
       background: transparent;
       border: none;
       color: var(--sts-ink);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 600;
+    }
+
+    .sts-reset-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--sts-muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sts-reset-mini:hover {
+      color: #fff;
+      border-color: rgba(0, 238, 252, 0.45);
     }
 
     .sts-name-input:focus {
@@ -313,26 +335,30 @@
       margin: 0;
     }
 
-    /* ── Accessory Category Tabs ── */
+    /* ── Unified 8-Category Tab Strip ── */
     .sts-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.34rem;
+      margin-bottom: 0.6rem;
     }
 
     .sts-tab {
-      padding: 0.48rem 0.45rem;
-      border-radius: 10px;
+      padding: 0.42rem 0.25rem;
+      min-height: 36px;
+      border-radius: 9px;
       border: 1px solid var(--sts-border);
       background: rgba(255, 255, 255, 0.03);
       color: var(--sts-muted);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.77rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .sts-tab:hover {
@@ -341,18 +367,18 @@
     }
 
     .sts-tab.is-active {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(255, 46, 99, 0.16));
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(255, 46, 99, 0.16));
       border-color: var(--sts-gold);
       color: #fff;
     }
 
     .sts-subgroup-label {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--sts-gold);
-      margin: 0.55rem 0 0.42rem;
+      margin: 0.45rem 0 0.32rem;
     }
 
     .sts-subgroup-label:first-child {
@@ -361,8 +387,8 @@
 
     .sts-items-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.5rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
     }
 
     .sts-item-btn {
@@ -370,10 +396,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.3rem;
+      gap: 0.22rem;
       min-width: 0;
-      padding: 0.48rem 0.35rem;
-      border-radius: 12px;
+      padding: 0.38rem 0.22rem;
+      border-radius: 11px;
       border: 1px solid var(--sts-border);
       background: rgba(255, 255, 255, 0.035);
       color: var(--sts-ink);
@@ -394,33 +420,31 @@
     }
 
     .sts-thumb {
-      width: 52px;
-      height: 44px;
+      width: 44px;
+      height: 36px;
       display: block;
       pointer-events: none;
     }
 
     .sts-item-name {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.15;
       color: #e8e6f0;
     }
 
     .sts-status {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--sts-muted);
       min-height: 1.1em;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 820px) {
       .sts-layout {
         grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
       }
-    }
-
-    @media (max-width: 680px) {
       .sts-shell {
         padding: 0;
         border: none;
@@ -428,59 +452,56 @@
         background: transparent;
         box-shadow: none;
       }
-      .sts-layout {
-        gap: 0.75rem;
-      }
       .sts-stage-col,
       .sts-controls-col {
-        gap: 0.65rem;
+        gap: 0.45rem;
       }
       .sts-canvas-frame {
         border-radius: 14px;
       }
+      .sts-canvas {
+        width: min(100%, calc(34dvh * 640 / 520));
+      }
       .sts-panel {
-        padding: 0.72rem;
-        border-radius: 14px;
+        padding: 0.55rem;
+        border-radius: 13px;
       }
       .sts-tabs {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.36rem;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.28rem;
+        margin-bottom: 0.45rem;
       }
       .sts-tab {
-        min-height: 42px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.38rem 0.3rem;
-        font-size: 0.75rem;
-      }
-      .sts-chip,
-      .sts-btn,
-      .sts-toggle-pill {
-        min-height: 42px;
+        min-height: 34px;
+        padding: 0.24rem 0.2rem;
+        font-size: 0.7rem;
       }
       .sts-items-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.38rem;
+        gap: 0.32rem;
       }
       .sts-item-btn {
-        padding: 0.38rem 0.2rem;
-        gap: 0.2rem;
+        padding: 0.3rem 0.16rem;
+        gap: 0.15rem;
       }
       .sts-thumb {
-        width: 42px;
-        height: 36px;
+        width: 38px;
+        height: 31px;
       }
       .sts-item-name {
-        font-size: 0.66rem;
+        font-size: 0.64rem;
       }
-      .sts-btn--dance,
-      .sts-btn--save {
-        flex: 1 1 100%;
+      .sts-btn {
+        min-height: 38px;
+        padding: 0.4rem 0.4rem;
+        font-size: 0.76rem;
+      }
+      .sts-status {
+        display: none;
       }
       .sts-canvas-hint {
-        font-size: 0.64rem;
-        padding: 0.22rem 0.52rem;
+        font-size: 0.62rem;
+        padding: 0.18rem 0.48rem;
       }
     }
 
@@ -494,56 +515,60 @@
     }
 
     .st-is-fullscreen .sts-layout {
-      gap: 0.8rem;
+      gap: 0.55rem;
     }
 
     .st-is-fullscreen .sts-canvas {
-      width: min(100%, calc(46dvh * 640 / 520));
+      width: min(100%, calc(34dvh * 640 / 520));
       height: auto;
       margin: 0 auto;
     }
 
-    @media (min-width: 961px) {
+    .st-is-fullscreen #sts-palette-body {
+      max-height: 30dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 821px) {
       .st-is-fullscreen .sts-canvas {
-        width: min(100%, calc(66dvh * 640 / 520));
+        width: min(100%, calc(58dvh * 640 / 520));
+      }
+      .st-is-fullscreen #sts-palette-body {
+        max-height: none;
+        overflow-y: visible;
       }
     }
 
     @media (max-height: 520px) and (orientation: landscape) {
       .st-is-fullscreen .sts-layout {
         grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 0.75rem;
+        gap: 0.65rem;
         align-items: start;
       }
       .st-is-fullscreen .sts-stage-col {
         position: sticky;
         top: 0;
-        gap: 0.45rem;
+        gap: 0.35rem;
       }
       .st-is-fullscreen .sts-canvas {
-        width: min(100%, calc(64dvh * 640 / 520));
+        width: min(100%, calc(60dvh * 640 / 520));
       }
       .st-is-fullscreen .sts-controls-col {
-        max-height: calc(100dvh - 4.2rem);
+        max-height: calc(100dvh - 3.8rem);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        padding-right: 0.2rem;
-        gap: 0.55rem;
       }
-      .st-is-fullscreen .sts-items-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-      .st-is-fullscreen .sts-stage-actions {
-        gap: 0.38rem;
+      .st-is-fullscreen #sts-palette-body {
+        max-height: none;
       }
       .st-is-fullscreen .sts-btn {
-        min-height: 38px;
-        padding: 0.42rem 0.65rem;
-        font-size: 0.76rem;
-        flex: 1 1 44%;
+        min-height: 34px;
+        padding: 0.32rem 0.45rem;
+        font-size: 0.72rem;
       }
       .st-is-fullscreen .sts-name-bar {
-        padding: 0.36rem 0.6rem;
+        padding: 0.24rem 0.4rem 0.24rem 0.55rem;
       }
     }
   `;
@@ -610,10 +635,12 @@
   const TABS = [
     { id: 'hats',    label: 'Hats' },
     { id: 'eyes',    label: 'Eyes' },
-    { id: 'noses',   label: 'Noses' },
-    { id: 'mouths',  label: 'Mouths' },
-    { id: 'scarves', label: 'Scarves & Buttons' },
-    { id: 'arms',    label: 'Arms & Props' },
+    { id: 'noses',   label: 'Nose' },
+    { id: 'mouths',  label: 'Mouth' },
+    { id: 'scarves', label: 'Scarf' },
+    { id: 'arms',    label: 'Props' },
+    { id: 'scene',   label: 'Scene' },
+    { id: 'style',   label: 'Style' },
   ];
 
   const CATALOG = {
@@ -2234,19 +2261,7 @@
       playSnowmanChime('pop');
     }
 
-    // ── Build DOM Structure ──────────────────────────────────────────────────
-    const scenesHtml = SCENES.map(s => `
-      <button type="button" class="sts-chip ${s.id === state.scene ? 'is-active' : ''}" data-sts-scene="${s.id}">
-        ${s.label}
-      </button>
-    `).join('');
-
-    const shapesHtml = Object.keys(SHAPES).map(k => `
-      <button type="button" class="sts-chip ${k === state.shape ? 'is-active' : ''}" data-sts-shape="${k}">
-        ${SHAPES[k].label}
-      </button>
-    `).join('');
-
+    // ── Build DOM Structure (Single-Screen Unified Studio) ───────────────────
     const tabsHtml = TABS.map(t => `
       <button type="button" class="sts-tab ${t.id === state.activeTab ? 'is-active' : ''}" data-sts-tab="${t.id}">
         ${t.label}
@@ -2260,30 +2275,30 @@
             <div class="sts-stage-col">
               <div class="sts-canvas-frame">
                 <canvas class="sts-canvas" id="sts-canvas" aria-label="Interactive Snowman Builder Canvas"></canvas>
-                <div class="sts-canvas-hint">Drag accessories to nudge • Tap sky to drop snowballs</div>
+                <div class="sts-canvas-hint">Drag parts to nudge • Tap sky for snowballs</div>
               </div>
 
               <div class="sts-name-bar">
-                <label for="sts-name-input">Name Your Snowman:</label>
-                <input id="sts-name-input" class="sts-name-input" type="text" maxlength="28" placeholder="e.g. Frosty McJingles" autocomplete="off">
+                <label for="sts-name-input">Name:</label>
+                <input id="sts-name-input" class="sts-name-input" type="text" maxlength="28" placeholder="Frosty McJingles" autocomplete="off">
+                <button type="button" class="sts-reset-mini" id="sts-reset-btn" title="Start Over">
+                  <span class="material-symbols-outlined" style="font-size:0.95rem;" aria-hidden="true">restart_alt</span>
+                  <span>Reset</span>
+                </button>
               </div>
 
               <div class="sts-stage-actions">
                 <button type="button" class="sts-btn sts-btn--dance" id="sts-dance-btn">
                   <span class="material-symbols-outlined" aria-hidden="true">celebration</span>
-                  <span>Shake Snow Globe &amp; Dance!</span>
-                </button>
-                <button type="button" class="sts-btn sts-btn--save" id="sts-save-btn">
-                  <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
-                  <span>Save Snowman Postcard (PNG)</span>
+                  <span>Shake / Dance</span>
                 </button>
                 <button type="button" class="sts-btn sts-btn--ghost" id="sts-surprise-btn">
                   <span class="material-symbols-outlined" aria-hidden="true">casino</span>
-                  <span>Surprise Me!</span>
+                  <span>Random</span>
                 </button>
-                <button type="button" class="sts-btn sts-btn--ghost" id="sts-reset-btn">
-                  <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
-                  <span>Start Over</span>
+                <button type="button" class="sts-btn sts-btn--save" id="sts-save-btn">
+                  <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+                  <span>Save PNG</span>
                 </button>
               </div>
               <div class="sts-status" id="sts-status" aria-live="polite"></div>
@@ -2291,35 +2306,7 @@
 
             <div class="sts-controls-col">
               <div class="sts-panel">
-                <h4 class="sts-section-title">Festive Scene</h4>
-                <div class="sts-scene-grid" role="group" aria-label="Choose festive backdrop">
-                  ${scenesHtml}
-                </div>
-              </div>
-
-              <div class="sts-panel">
-                <h4 class="sts-section-title">Snowman Shape &amp; Glow</h4>
-                <div class="sts-body-row" role="group" aria-label="Choose snowman shape">
-                  ${shapesHtml}
-                </div>
-                <div class="sts-toggles-row">
-                  <label class="sts-toggle-pill">
-                    <input type="checkbox" id="sts-rosy-check" checked>
-                    <span>Rosy Cheeks</span>
-                  </label>
-                  <label class="sts-toggle-pill">
-                    <input type="checkbox" id="sts-aura-check">
-                    <span>Glowing Ice Aura</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="sts-panel">
-                <h4 class="sts-section-title">
-                  <span>Dress Your Snowman</span>
-                  <span style="font-size:0.7rem;color:var(--sts-muted);text-transform:none;letter-spacing:0;">Tap to equip</span>
-                </h4>
-                <div class="sts-tabs" role="tablist" aria-label="Accessory categories">
+                <div class="sts-tabs" role="tablist" aria-label="Snowman customisation categories">
                   ${tabsHtml}
                 </div>
                 <div id="sts-palette-body"></div>
@@ -2338,8 +2325,6 @@
     const saveBtn = mount.querySelector('#sts-save-btn');
     const surpriseBtn = mount.querySelector('#sts-surprise-btn');
     const resetBtn = mount.querySelector('#sts-reset-btn');
-    const rosyCheck = mount.querySelector('#sts-rosy-check');
-    const auraCheck = mount.querySelector('#sts-aura-check');
     const statusEl = mount.querySelector('#sts-status');
 
     function setStatus(msg) {
@@ -2772,6 +2757,87 @@
             })
           );
         }
+      } else if (state.activeTab === 'scene') {
+        const lbl = document.createElement('div');
+        lbl.className = 'sts-subgroup-label';
+        lbl.textContent = 'Festive Backdrop';
+        paletteBody.appendChild(lbl);
+
+        const sceneGrid = document.createElement('div');
+        sceneGrid.className = 'sts-scene-grid';
+        SCENES.forEach(s => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `sts-chip ${s.id === state.scene ? 'is-active' : ''}`;
+          b.dataset.stsScene = s.id;
+          b.textContent = s.label;
+          b.addEventListener('click', () => {
+            state.scene = s.id;
+            renderPalette();
+            setStatus(`Changed scene to ${s.label}.`);
+          });
+          sceneGrid.appendChild(b);
+        });
+        paletteBody.appendChild(sceneGrid);
+      } else if (state.activeTab === 'style') {
+        const shapeLbl = document.createElement('div');
+        shapeLbl.className = 'sts-subgroup-label';
+        shapeLbl.textContent = 'Snowman Shape';
+        paletteBody.appendChild(shapeLbl);
+
+        const shapeRow = document.createElement('div');
+        shapeRow.className = 'sts-body-row';
+        Object.keys(SHAPES).forEach(k => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `sts-chip ${k === state.shape ? 'is-active' : ''}`;
+          b.dataset.stsShape = k;
+          b.textContent = SHAPES[k].label;
+          b.addEventListener('click', () => {
+            state.shape = k;
+            const mm = getSnowmanMetrics(state.shape);
+            spawnSparkleBurst(mm.cx, mm.midY, 12);
+            renderPalette();
+            setStatus(`Snowman shape set to ${SHAPES[k].label}.`);
+          });
+          shapeRow.appendChild(b);
+        });
+        paletteBody.appendChild(shapeRow);
+
+        const glowLbl = document.createElement('div');
+        glowLbl.className = 'sts-subgroup-label';
+        glowLbl.textContent = 'Cheeks & Ice Magic';
+        paletteBody.appendChild(glowLbl);
+
+        const toggleRow = document.createElement('div');
+        toggleRow.className = 'sts-toggles-row';
+
+        const makeToggle = (id, labelText, checked, onChange) => {
+          const pill = document.createElement('label');
+          pill.className = 'sts-toggle-pill';
+          const inp = document.createElement('input');
+          inp.type = 'checkbox';
+          inp.id = id;
+          inp.checked = checked;
+          inp.addEventListener('change', () => onChange(inp.checked));
+          const span = document.createElement('span');
+          span.textContent = labelText;
+          pill.appendChild(inp);
+          pill.appendChild(span);
+          return pill;
+        };
+
+        toggleRow.appendChild(makeToggle('sts-rosy-check', 'Rosy Cheeks', state.rosyCheeks, (val) => {
+          state.rosyCheeks = val;
+        }));
+        toggleRow.appendChild(makeToggle('sts-aura-check', 'Glowing Ice Aura', state.iceAura, (val) => {
+          state.iceAura = val;
+          if (val) {
+            const mm = getSnowmanMetrics(state.shape);
+            spawnSparkleBurst(mm.cx, mm.midY, 18);
+          }
+        }));
+        paletteBody.appendChild(toggleRow);
       }
     }
 
@@ -2890,36 +2956,6 @@
     }
 
     // ── Wire Controls ────────────────────────────────────────────────────────
-    mount.querySelectorAll('[data-sts-scene]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.scene = btn.dataset.stsScene;
-        mount.querySelectorAll('[data-sts-scene]').forEach(b => b.classList.toggle('is-active', b === btn));
-        setStatus(`Changed scene to ${btn.textContent.trim()}.`);
-      });
-    });
-
-    mount.querySelectorAll('[data-sts-shape]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.shape = btn.dataset.stsShape;
-        mount.querySelectorAll('[data-sts-shape]').forEach(b => b.classList.toggle('is-active', b === btn));
-        const m = getSnowmanMetrics(state.shape);
-        spawnSparkleBurst(m.cx, m.midY, 12);
-        setStatus(`Snowman shape set to ${SHAPES[state.shape].label}.`);
-      });
-    });
-
-    rosyCheck.addEventListener('change', () => {
-      state.rosyCheeks = rosyCheck.checked;
-    });
-
-    auraCheck.addEventListener('change', () => {
-      state.iceAura = auraCheck.checked;
-      if (state.iceAura) {
-        const m = getSnowmanMetrics(state.shape);
-        spawnSparkleBurst(m.cx, m.midY, 18);
-      }
-    });
-
     mount.querySelectorAll('[data-sts-tab]').forEach(tab => {
       tab.addEventListener('click', () => {
         state.activeTab = tab.dataset.stsTab;
@@ -2939,7 +2975,7 @@
       spawnSparkleBurst(m.cx - 80, m.midY, 14);
       spawnSparkleBurst(m.cx + 80, m.midY, 14);
       playSnowmanChime('bell');
-      setStatus('Whoosh! Snow globe shaken — look at that festive dance!');
+      setStatus('Whoosh! Snow globe shaken - look at that festive dance!');
     });
 
     surpriseBtn.addEventListener('click', () => {
@@ -2963,11 +2999,6 @@
       state.offsets = defaultOffsets();
       state.danceUntil = performance.now() + 1400;
 
-      // Sync UI active states
-      mount.querySelectorAll('[data-sts-scene]').forEach(b => b.classList.toggle('is-active', b.dataset.stsScene === state.scene));
-      mount.querySelectorAll('[data-sts-shape]').forEach(b => b.classList.toggle('is-active', b.dataset.stsShape === state.shape));
-      rosyCheck.checked = state.rosyCheeks;
-      auraCheck.checked = state.iceAura;
       renderPalette();
 
       const m = getSnowmanMetrics(state.shape);
@@ -2994,10 +3025,6 @@
       state.offsets = defaultOffsets();
       nameInput.value = '';
 
-      mount.querySelectorAll('[data-sts-scene]').forEach(b => b.classList.toggle('is-active', b.dataset.stsScene === state.scene));
-      mount.querySelectorAll('[data-sts-shape]').forEach(b => b.classList.toggle('is-active', b.dataset.stsShape === state.shape));
-      rosyCheck.checked = true;
-      auraCheck.checked = false;
       renderPalette();
       setStatus('Fresh snowfall! Back to a classic snowman.');
     });

@@ -771,32 +771,551 @@
       }
 
       .st-is-fullscreen .stg-canvas--wrap {
-        width: min(100%, calc(36dvh * 600 / 360));
+        width: min(100%, calc(27dvh * 600 / 360));
+        max-height: 230px;
         height: auto;
         margin: 0 auto;
       }
 
       .st-is-fullscreen .stg-canvas--tail {
-        width: min(100%, calc(48dvh * 640 / 400));
+        width: min(100%, calc(44dvh * 640 / 400));
         height: auto;
         margin: 0 auto;
       }
 
       .st-is-fullscreen .stg-canvas--shelf {
-        width: min(100%, calc(50dvh * 640 / 400));
+        width: min(100%, calc(48dvh * 640 / 400));
         height: auto;
         margin: 0 auto;
       }
 
-      @media (min-width: 921px) {
-        .st-is-fullscreen .stg-canvas--wrap {
-          width: min(100%, calc(60dvh * 600 / 360));
+      /* ── Single-Screen Wrap Presents Redesign (.stw-*) ── */
+      .stw-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.42rem;
+        margin-bottom: 0.55rem;
+      }
+
+      .stw-stats-inline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .stw-mini-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.28rem;
+        padding: 0.26rem 0.55rem;
+        border-radius: 9px;
+        background: var(--stg-card-dark);
+        border: 1px solid var(--stg-border);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--stg-muted);
+      }
+
+      .stw-mini-stat strong {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.88rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stw-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 0.8rem;
+        align-items: start;
+        width: 100%;
+      }
+
+      .stw-stage-box {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .stw-order-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem 0.55rem;
+        padding: 0.4rem 0.65rem;
+        border-radius: 11px;
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(255, 46, 99, 0.12));
+        border: 1px solid rgba(251, 191, 36, 0.42);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .stw-order-pills {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .stw-order-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.14rem 0.46rem;
+        border-radius: 999px;
+        background: rgba(10, 12, 20, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 0.74rem;
+      }
+
+      .stw-order-tag.is-done {
+        border-color: var(--stg-emerald);
+        background: rgba(34, 197, 94, 0.22);
+        color: #dcfce7;
+      }
+
+      .stw-dock {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: var(--stg-card-dark);
+        border: 1px solid var(--stg-border);
+        border-radius: 15px;
+        padding: 0.7rem;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .stw-row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.73rem;
+        font-weight: 700;
+        color: var(--stg-gold);
+        margin-bottom: 0.26rem;
+      }
+
+      .stw-choices-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.36rem;
+      }
+
+      .stw-swatch-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.22rem;
+        min-height: 46px;
+        padding: 0.36rem 0.2rem;
+        border-radius: 11px;
+        border: 1px solid var(--stg-border);
+        background: rgba(255, 255, 255, 0.045);
+        color: var(--stg-ink);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        min-width: 0;
+        transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      }
+
+      .stw-swatch-btn:hover:not(:disabled) {
+        border-color: rgba(251, 191, 36, 0.6);
+        background: rgba(251, 191, 36, 0.13);
+        transform: translateY(-1px);
+      }
+
+      .stw-swatch-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .stw-swatch-btn.is-picked {
+        border-color: var(--stg-emerald);
+        background: rgba(34, 197, 94, 0.24);
+      }
+
+      .stw-swatch-btn.is-wrong {
+        border-color: var(--stg-crimson);
+        background: rgba(255, 46, 99, 0.24);
+      }
+
+      .stw-swatch-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      }
+
+      .stw-send-btn {
+        min-height: 46px;
+        padding: 0.6rem 0.9rem;
+        font-size: 0.9rem;
+      }
+
+      .stw-feedback-slim {
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.34rem 0.6rem;
+        border-radius: 9px;
+        background: rgba(0, 238, 252, 0.09);
+        border: 1px solid rgba(0, 238, 252, 0.24);
+        color: #e6f4ff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stw-feedback-slim.is-win {
+        background: rgba(34, 197, 94, 0.15);
+        border-color: rgba(34, 197, 94, 0.38);
+        color: #dcfce7;
+      }
+
+      .stw-feedback-slim.is-warn {
+        background: rgba(255, 46, 99, 0.15);
+        border-color: rgba(255, 46, 99, 0.4);
+        color: #ffd9e2;
+      }
+
+      @media (max-width: 768px) {
+        .stw-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.45rem;
         }
+        .stw-topbar {
+          gap: 0.32rem;
+          margin-bottom: 0.4rem;
+        }
+        .stw-topbar .stg-mode-switch {
+          width: auto;
+          padding: 0.2rem;
+        }
+        .stw-topbar .stg-mode-btn {
+          min-height: 34px;
+          padding: 0.28rem 0.55rem;
+          font-size: 0.74rem;
+        }
+        .stw-topbar .stg-rank-pill {
+          padding: 0.25rem 0.55rem;
+          font-size: 0.7rem;
+        }
+        .stw-mini-stat {
+          padding: 0.2rem 0.42rem;
+          font-size: 0.68rem;
+        }
+        .stw-mini-stat strong {
+          font-size: 0.82rem;
+        }
+        .stg-canvas--wrap {
+          width: min(100%, calc(26dvh * 600 / 360));
+          max-height: 215px;
+          margin: 0 auto;
+        }
+        .stw-dock {
+          padding: 0.52rem;
+          gap: 0.4rem;
+        }
+        .stw-swatch-btn {
+          min-height: 44px;
+          padding: 0.3rem 0.14rem;
+          font-size: 0.7rem;
+        }
+        .stw-send-btn {
+          min-height: 46px;
+        }
+      }
+
+      /* ── Feed the Reindeer Barn Game (.str-*) ── */
+      .stg-shell--reindeer {
+        border-color: rgba(34, 197, 94, 0.28);
+        background:
+          radial-gradient(circle at 10% 0%, rgba(251, 191, 36, 0.12), transparent 44%),
+          radial-gradient(circle at 90% 10%, rgba(34, 197, 94, 0.12), transparent 44%),
+          var(--stg-card);
+      }
+
+      .str-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.42rem;
+        margin-bottom: 0.55rem;
+      }
+
+      .str-hud-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.34rem;
+      }
+
+      .str-barn-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.48rem;
+        margin-bottom: 0.55rem;
+        width: 100%;
+      }
+
+      .str-stall {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.24rem;
+        padding: 0.48rem 0.38rem 0.45rem;
+        border-radius: 14px;
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+        background:
+          linear-gradient(180deg, rgba(124, 67, 33, 0.24), rgba(14, 16, 28, 0.9) 55%);
+        color: #fff;
+        cursor: pointer;
+        text-align: center;
+        min-width: 0;
+        transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        overflow: visible;
+      }
+
+      .str-stall:hover {
+        border-color: rgba(251, 191, 36, 0.55);
+        transform: translateY(-1px);
+      }
+
+      .str-stall.is-craving {
+        border-color: var(--stg-gold);
+        box-shadow: 0 0 18px rgba(251, 191, 36, 0.26);
+      }
+
+      .str-stall.is-full {
+        border-color: rgba(34, 197, 94, 0.55);
+        background:
+          linear-gradient(180deg, rgba(34, 197, 94, 0.18), rgba(14, 16, 28, 0.92) 60%);
+      }
+
+      .str-stall.is-fed {
+        animation: str-jump 0.42s cubic-bezier(0.22, 1.25, 0.36, 1);
+      }
+
+      @keyframes str-jump {
+        0%   { transform: translateY(0) scale(1); }
+        45%  { transform: translateY(-7px) scale(1.04); }
+        100% { transform: translateY(0) scale(1); }
+      }
+
+      .str-craving-bubble {
+        position: absolute;
+        top: -7px;
+        right: -5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.18rem;
+        padding: 0.16rem 0.42rem;
+        border-radius: 999px;
+        background: #fffbeb;
+        color: #1c1005;
+        border: 2px solid var(--stg-gold);
+        font-size: 0.78rem;
+        font-weight: 800;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        animation: str-bob 1.2s ease-in-out infinite;
+        z-index: 2;
+      }
+
+      @keyframes str-bob {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-3px); }
+      }
+
+      .str-pop-float {
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: #fef08a;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        pointer-events: none;
+        animation: str-float-up 0.65s ease-out forwards;
+        z-index: 3;
+      }
+
+      @keyframes str-float-up {
+        0%   { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
+        100% { opacity: 0; transform: translate(-50%, -22px) scale(1.15); }
+      }
+
+      .str-deer-svg {
+        width: 52px;
+        height: 44px;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .str-stall-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #f8f5fd;
+        line-height: 1.1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      .str-bar-track {
+        width: 100%;
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .str-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--stg-crimson), var(--stg-gold), var(--stg-emerald));
+        transition: width 0.22s ease;
+      }
+
+      .str-stall-pct {
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--stg-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .str-treat-dock {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.42rem;
+        width: 100%;
+      }
+
+      .str-treat-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.14rem;
+        min-height: 54px;
+        padding: 0.36rem 0.24rem;
+        border-radius: 13px;
+        border: 1.5px solid rgba(255, 255, 255, 0.16);
+        background: rgba(14, 16, 26, 0.85);
+        color: #fff;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        min-width: 0;
+        transition: transform 0.13s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .str-treat-btn:hover {
+        border-color: rgba(251, 191, 36, 0.6);
+        transform: translateY(-1px);
+      }
+
+      .str-treat-btn.is-active {
+        border-color: var(--stg-gold);
+        background: linear-gradient(145deg, rgba(251, 191, 36, 0.24), rgba(255, 46, 99, 0.16));
+        box-shadow: 0 0 16px rgba(251, 191, 36, 0.28);
+      }
+
+      .str-treat-btn.is-wanted {
+        border-color: var(--stg-emerald);
+        box-shadow: 0 0 16px rgba(34, 197, 94, 0.32);
+      }
+
+      .str-treat-emoji {
+        font-size: 1.28rem;
+        line-height: 1;
+      }
+
+      .str-footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.45rem;
+        margin-top: 0.45rem;
+      }
+
+      @media (max-width: 680px) {
+        .str-topbar {
+          gap: 0.3rem;
+          margin-bottom: 0.4rem;
+        }
+        .str-topbar .stg-mode-switch {
+          width: auto;
+          padding: 0.18rem;
+        }
+        .str-topbar .stg-mode-btn {
+          min-height: 34px;
+          padding: 0.26rem 0.5rem;
+          font-size: 0.72rem;
+        }
+        .str-barn-grid {
+          gap: 0.36rem;
+          margin-bottom: 0.45rem;
+        }
+        .str-stall {
+          padding: 0.38rem 0.24rem 0.34rem;
+          border-radius: 12px;
+        }
+        .str-deer-svg {
+          width: 44px;
+          height: 36px;
+        }
+        .str-stall-name {
+          font-size: 0.72rem;
+        }
+        .str-treat-dock {
+          gap: 0.32rem;
+        }
+        .str-treat-btn {
+          min-height: 50px;
+          font-size: 0.68rem;
+        }
+      }
+
+      @media (min-width: 769px) {
+        .st-is-fullscreen .stg-canvas--wrap {
+          width: min(100%, calc(56dvh * 600 / 360));
+          max-height: none;
+        }
+      }
+
+      @media (min-width: 921px) {
         .st-is-fullscreen .stg-canvas--tail {
-          width: min(100%, calc(62dvh * 640 / 400));
+          width: min(100%, calc(60dvh * 640 / 400));
         }
         .st-is-fullscreen .stg-canvas--shelf {
-          width: min(100%, calc(62dvh * 640 / 400));
+          width: min(100%, calc(60dvh * 640 / 400));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .str-stall.is-fed,
+        .str-craving-bubble,
+        .str-pop-float {
+          animation: none !important;
         }
       }
 
@@ -947,17 +1466,17 @@
     ];
 
     const PAPERS = [
-      { id: 'red',   name: 'Red Stars',   base: '#e11d48', dark: '#9f1239', accent: '#fde047' },
-      { id: 'green', name: 'Holly Green', base: '#16a34a', dark: '#14532d', accent: '#ff2e63' },
-      { id: 'cyan',  name: 'Icy Cyan',    base: '#06b6d4', dark: '#155e75', accent: '#ffffff' },
-      { id: 'gold',  name: 'Sleigh Gold', base: '#f59e0b', dark: '#92400e', accent: '#fffbeb' },
+      { id: 'red',   name: 'Red Stars',   short: 'Red',   base: '#e11d48', dark: '#9f1239', accent: '#fde047' },
+      { id: 'green', name: 'Holly Green', short: 'Green', base: '#16a34a', dark: '#14532d', accent: '#ff2e63' },
+      { id: 'cyan',  name: 'Icy Cyan',    short: 'Cyan',  base: '#06b6d4', dark: '#155e75', accent: '#ffffff' },
+      { id: 'gold',  name: 'Sleigh Gold', short: 'Gold',  base: '#f59e0b', dark: '#92400e', accent: '#fffbeb' },
     ];
 
     const RIBBONS = [
-      { id: 'gold',    name: 'Gold Bow',    color: '#fbbf24', shade: '#b45309' },
-      { id: 'crimson', name: 'Crimson Bow', color: '#ff2e63', shade: '#9f1239' },
-      { id: 'emerald', name: 'Emerald Bow', color: '#22c55e', shade: '#15803d' },
-      { id: 'silver',  name: 'Silver Bow',  color: '#e2e8f0', shade: '#64748b' },
+      { id: 'gold',    name: 'Gold Bow',    short: 'Gold',    color: '#fbbf24', shade: '#b45309' },
+      { id: 'crimson', name: 'Crimson Bow', short: 'Crimson', color: '#ff2e63', shade: '#9f1239' },
+      { id: 'emerald', name: 'Emerald Bow', short: 'Emerald', color: '#22c55e', shade: '#15803d' },
+      { id: 'silver',  name: 'Silver Bow',  short: 'Silver',  color: '#e2e8f0', shade: '#64748b' },
     ];
 
     function getElfRank(count) {
@@ -1016,59 +1535,57 @@
     state.order = randomOrder(null);
 
     const paperBtnsHtml = PAPERS.map(p => `
-      <button type="button" class="stg-choice-btn" data-wrap-paper="${p.id}">
-        <span class="stg-swatch" style="background:${p.base};" aria-hidden="true"></span>
-        <span>${p.name}</span>
+      <button type="button" class="stw-swatch-btn" data-wrap-paper="${p.id}" aria-label="${p.name} wrapping paper">
+        <span class="stw-swatch-dot" style="background:${p.base};" aria-hidden="true"></span>
+        <span>${p.short}</span>
       </button>
     `).join('');
 
     const ribbonBtnsHtml = RIBBONS.map(r => `
-      <button type="button" class="stg-choice-btn" data-wrap-ribbon="${r.id}">
-        <span class="stg-swatch" style="background:${r.color};" aria-hidden="true"></span>
-        <span>${r.name}</span>
+      <button type="button" class="stw-swatch-btn" data-wrap-ribbon="${r.id}" aria-label="${r.name} ribbon">
+        <span class="stw-swatch-dot" style="background:${r.color};" aria-hidden="true"></span>
+        <span>${r.short}</span>
       </button>
     `).join('');
 
     mount.innerHTML = `
       <div class="stg-root">
         <div class="stg-shell">
-          <div class="stg-topbar">
+          <div class="stw-topbar">
             <div class="stg-mode-switch" role="group" aria-label="Wrapping game mode">
-              <button type="button" class="stg-mode-btn is-active" data-wrap-mode="rush">60s Workshop Rush</button>
-              <button type="button" class="stg-mode-btn" data-wrap-mode="chill">Chill Free-Play</button>
+              <button type="button" class="stg-mode-btn is-active" data-wrap-mode="rush">60s Rush</button>
+              <button type="button" class="stg-mode-btn" data-wrap-mode="chill">Chill</button>
             </div>
-            <div class="stg-rank-pill" id="stw-rank-pill">
-              <span class="material-symbols-outlined" style="font-size:1rem;" aria-hidden="true">workspace_premium</span>
-              <span id="stw-rank-text">Apprentice Wrapper</span>
-            </div>
-          </div>
-
-          <div class="stg-hud">
-            <div class="stg-stat">
-              <span class="stg-stat-label">Presents Wrapped</span>
-              <span class="stg-stat-val stg-stat-val--gold" id="stw-score">0</span>
-            </div>
-            <div class="stg-stat">
-              <span class="stg-stat-label">Combo Streak</span>
-              <span class="stg-stat-val stg-stat-val--emerald" id="stw-streak">0</span>
-            </div>
-            <div class="stg-stat">
-              <span class="stg-stat-label">Shift Clock</span>
-              <span class="stg-stat-val stg-stat-val--cyan" id="stw-timer">60s</span>
-            </div>
-            <div class="stg-stat">
-              <span class="stg-stat-label">Best Rush</span>
-              <span class="stg-stat-val stg-stat-val--crimson" id="stw-best">${state.best}</span>
+            <div class="stw-stats-inline">
+              <span class="stw-mini-stat">Wrapped <strong style="color:var(--stg-gold);" id="stw-score">0</strong></span>
+              <span class="stw-mini-stat">Streak <strong style="color:var(--stg-emerald);" id="stw-streak">0</strong></span>
+              <span class="stw-mini-stat">Clock <strong style="color:var(--stg-cyan);" id="stw-timer">60s</strong></span>
+              <span class="stw-mini-stat">Best <strong style="color:var(--stg-crimson);" id="stw-best">${state.best}</strong></span>
+              <span class="stg-rank-pill" id="stw-rank-pill" style="padding:0.24rem 0.56rem;font-size:0.72rem;">
+                <span id="stw-rank-text">Apprentice Wrapper</span>
+              </span>
+              <button type="button" class="stg-mode-btn" id="stw-reset-btn" style="padding:0.24rem 0.5rem;font-size:0.72rem;border:1px solid rgba(255,255,255,0.16);min-height:30px;" aria-label="Reset shift">Reset</button>
             </div>
           </div>
 
-          <div class="stg-grid">
-            <div class="stg-col">
+          <div class="stw-grid">
+            <div class="stw-stage-box">
               <div class="stg-canvas-wrap">
                 <canvas class="stg-canvas stg-canvas--wrap" id="stw-canvas" aria-label="North Pole Gift Wrapping Bench"></canvas>
               </div>
-              <div class="stg-feedback" id="stw-feedback" role="status" aria-live="polite">
-                Step 1: Pick the matching wrapping paper on the Elf Order Card!
+              <div class="stw-order-line">
+                <span id="stw-order-toy">Wooden Train</span>
+                <span class="stw-order-pills">
+                  <span class="stw-order-tag" id="stw-req-paper">
+                    <span class="stg-swatch" id="stw-req-paper-swatch"></span>
+                    <span id="stw-req-paper-name"></span>
+                  </span>
+                  <span class="stw-order-tag" id="stw-req-ribbon">
+                    <span class="stg-swatch" id="stw-req-ribbon-swatch"></span>
+                    <span id="stw-req-ribbon-name"></span>
+                  </span>
+                  <span style="font-size:0.7rem;color:var(--stg-gold);" id="stw-step-indicator">Step 1/3</span>
+                </span>
               </div>
               <div class="stg-shift-banner" id="stw-shift-banner" hidden>
                 <h4 id="stw-shift-title">Shift Complete!</h4>
@@ -1080,56 +1597,34 @@
               </div>
             </div>
 
-            <div class="stg-col">
-              <div class="stg-panel">
-                <h4 class="stg-panel-title">
-                  <span>Elf Order Ticket</span>
-                  <button type="button" class="stg-mode-btn" id="stw-reset-btn" style="padding:0.2rem 0.55rem;font-size:0.74rem;border:1px solid rgba(255,255,255,0.14);">Reset</button>
-                </h4>
-
-                <div class="stg-order-card">
-                  <div class="stg-order-toy">
-                    <span id="stw-order-toy">Wooden Train</span>
-                    <span style="font-size:0.74rem;color:var(--stg-gold);font-weight:700;" id="stw-step-indicator">Step 1 of 3</span>
-                  </div>
-                  <div class="stg-order-reqs">
-                    <span class="stg-req-pill" id="stw-req-paper">
-                      <span class="stg-swatch" id="stw-req-paper-swatch"></span>
-                      <span id="stw-req-paper-name"></span>
-                    </span>
-                    <span class="stg-req-pill" id="stw-req-ribbon">
-                      <span class="stg-swatch" id="stw-req-ribbon-swatch"></span>
-                      <span id="stw-req-ribbon-name"></span>
-                    </span>
-                  </div>
+            <div class="stw-dock">
+              <div>
+                <div class="stw-row-head">
+                  <span>1. Wrapping Paper</span>
+                  <span class="stg-step-badge" id="stw-s1-status">Pick now</span>
                 </div>
-
-                <div class="stg-step-block">
-                  <div class="stg-step-label">
-                    <span>1. Choose Wrapping Paper</span>
-                    <span class="stg-step-badge" id="stw-s1-status">Pick now</span>
-                  </div>
-                  <div class="stg-choices" role="group" aria-label="Wrapping paper options">
-                    ${paperBtnsHtml}
-                  </div>
+                <div class="stw-choices-4" role="group" aria-label="Wrapping paper options">
+                  ${paperBtnsHtml}
                 </div>
+              </div>
 
-                <div class="stg-step-block">
-                  <div class="stg-step-label">
-                    <span>2. Tie Ribbon &amp; Bow</span>
-                    <span class="stg-step-badge" id="stw-s2-status">Waiting for paper</span>
-                  </div>
-                  <div class="stg-choices" role="group" aria-label="Ribbon bow options">
-                    ${ribbonBtnsHtml}
-                  </div>
+              <div>
+                <div class="stw-row-head">
+                  <span>2. Ribbon &amp; Bow</span>
+                  <span class="stg-step-badge" id="stw-s2-status">Waiting for paper</span>
                 </div>
+                <div class="stw-choices-4" role="group" aria-label="Ribbon bow options">
+                  ${ribbonBtnsHtml}
+                </div>
+              </div>
 
-                <div class="stg-step-block">
-                  <button type="button" class="stg-btn stg-btn--emerald stg-btn--full" id="stw-send-btn" disabled>
-                    <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
-                    <span>3. Stamp &amp; Send to Sleigh!</span>
-                  </button>
-                </div>
+              <button type="button" class="stg-btn stg-btn--emerald stg-btn--full stw-send-btn" id="stw-send-btn" disabled>
+                <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                <span>3. Stamp &amp; Send to Sleigh!</span>
+              </button>
+
+              <div class="stw-feedback-slim" id="stw-feedback" role="status" aria-live="polite">
+                Step 1: Pick the matching wrapping paper!
               </div>
             </div>
           </div>
@@ -1743,18 +2238,58 @@
       ctx.strokeStyle = 'rgba(255,255,255,0.22)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(0, 18);
-      ctx.quadraticCurveTo(W / 2, 48, W, 18);
+      ctx.moveTo(0, 52);
+      ctx.quadraticCurveTo(W / 2, 74, W, 52);
       ctx.stroke();
       for (let i = 1; i <= 9; i++) {
         const u = i / 10;
         const bx = u * W;
-        const by = (1 - u) * (1 - u) * 18 + 2 * (1 - u) * u * 48 + u * u * 18;
+        const by = (1 - u) * (1 - u) * 52 + 2 * (1 - u) * u * 74 + u * u * 52;
         ctx.fillStyle = bulbs[i % bulbs.length];
         ctx.beginPath();
-        ctx.arc(bx, by + 5, 4.5, 0, Math.PI * 2);
+        ctx.arc(bx, by + 5, 4, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      // Baked-in Elf Order Banner across top of canvas
+      ctx.save();
+      ctx.fillStyle = 'rgba(9, 12, 24, 0.86)';
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+      ctx.lineWidth = 1.8;
+      drawRoundedRect(ctx, 14, 10, W - 28, 34, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      const ord = state.order;
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '700 13px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`ORDER: ${ord.toy.name}`, 26, 27);
+
+      // Paper swatch + label on banner
+      ctx.fillStyle = ord.paper.base;
+      ctx.beginPath();
+      ctx.arc(270, 27, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = state.step >= 2 ? '#86efac' : '#f8f5fd';
+      ctx.font = '700 12px "Manrope", sans-serif';
+      ctx.fillText(`${state.step >= 2 ? '✓ ' : ''}${ord.paper.name}`, 283, 27);
+
+      // Ribbon swatch + label on banner
+      ctx.fillStyle = ord.ribbon.color;
+      ctx.beginPath();
+      ctx.arc(432, 27, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = state.step >= 3 ? '#86efac' : '#f8f5fd';
+      ctx.fillText(`${state.step >= 3 ? '✓ ' : ''}${ord.ribbon.name}`, 445, 27);
+      ctx.restore();
 
       // Wooden Wrapping Workbench
       const benchGrad = ctx.createLinearGradient(0, 246, 0, H);
@@ -3555,12 +4090,432 @@
     requestAnimationFrame(renderShelfLoop);
   }
 
-  // ── Bootstrap All Three Games ──────────────────────────────────────────────
+  // ═══════════════════════════════════════════════════════════════════════════
+  // GAME 4: FEED THE REINDEER BARN GAME (#st-reindeer-game)
+  // ═══════════════════════════════════════════════════════════════════════════
+  function initReindeerGame() {
+    const mount = document.getElementById('st-reindeer-game');
+    if (!mount || mount.dataset.stgMounted === '1') return;
+    mount.dataset.stgMounted = '1';
+
+    const BEST_KEY = 'st_reindeer_rush_best_v1';
+
+    const TREATS = [
+      { id: 'carrot', emoji: '🥕', label: 'Carrot',    full: 'Crunchy Carrot' },
+      { id: 'oats',   emoji: '🌾', label: 'Oats',      full: 'Magic Oats' },
+      { id: 'pie',    emoji: '🥧', label: 'Mince Pie', full: 'Mince Pie' },
+      { id: 'apple',  emoji: '🍎', label: 'Apple',     full: 'Golden Apple' },
+    ];
+
+    const HERD = [
+      { id: 'dasher',  name: 'Dasher',  fur: '#9c5a32', nose: '#2d1a12' },
+      { id: 'dancer',  name: 'Dancer',  fur: '#a8643a', nose: '#2d1a12' },
+      { id: 'prancer', name: 'Prancer', fur: '#8f502a', nose: '#2d1a12' },
+      { id: 'vixen',   name: 'Vixen',   fur: '#b36b3f', nose: '#2d1a12' },
+      { id: 'comet',   name: 'Comet',   fur: '#8a4c28', nose: '#2d1a12' },
+      { id: 'cupid',   name: 'Cupid',   fur: '#a35f36', nose: '#2d1a12' },
+      { id: 'donner',  name: 'Donner',  fur: '#7e4423', nose: '#2d1a12' },
+      { id: 'blitzen', name: 'Blitzen', fur: '#96562e', nose: '#2d1a12' },
+      { id: 'rudolph', name: 'Rudolph', fur: '#9c562c', nose: '#ff1f5a', isRudolph: true },
+    ];
+
+    function readBest() {
+      try {
+        return parseInt(window.localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function saveBest(val) {
+      try {
+        window.localStorage.setItem(BEST_KEY, String(val));
+      } catch {
+        // ignore storage errors
+      }
+    }
+
+    function makeDeerSvg(d) {
+      const glow = d.isRudolph
+        ? '<circle cx="32" cy="36" r="8" fill="rgba(255,31,90,0.45)" /><circle cx="32" cy="36" r="4.8" fill="#ff1f5a" /><circle cx="30.6" cy="34.6" r="1.4" fill="#fff" />'
+        : `<ellipse cx="32" cy="36" rx="4.2" ry="3.2" fill="${d.nose}" />`;
+      return `
+        <svg class="str-deer-svg" viewBox="0 0 64 52" aria-hidden="true">
+          <path d="M22 18 C16 11, 13 6, 10 4 M17 12 L10 12 M19 10 L21 4" stroke="#5c3318" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M42 18 C48 11, 51 6, 54 4 M47 12 L54 12 M45 10 L43 4" stroke="#5c3318" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="16" cy="22" rx="7" ry="4" transform="rotate(-22 16 22)" fill="${d.fur}"/>
+          <ellipse cx="48" cy="22" rx="7" ry="4" transform="rotate(22 48 22)" fill="${d.fur}"/>
+          <ellipse cx="32" cy="30" rx="16" ry="15" fill="${d.fur}" stroke="#4e2610" stroke-width="1.5"/>
+          <ellipse cx="32" cy="36" rx="10" ry="7.5" fill="#f3d7b6"/>
+          <circle cx="25" cy="26" r="2.7" fill="#111827"/><circle cx="24.2" cy="25.2" r="0.9" fill="#fff"/>
+          <circle cx="39" cy="26" r="2.7" fill="#111827"/><circle cx="38.2" cy="25.2" r="0.9" fill="#fff"/>
+          ${glow}
+          <path d="M20 44 Q32 50 44 44" stroke="#e11d48" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="32" cy="47.5" r="3.4" fill="#fbbf24" stroke="#92400e" stroke-width="1"/>
+        </svg>
+      `;
+    }
+
+    const state = {
+      mode: 'rush',          // 'rush' (45s Hungry Herd Rush) | 'free' (Cosy Stable)
+      selectedTreat: 'carrot',
+      fedCount: 0,
+      streak: 0,
+      best: readBest(),
+      timeLeft: 45,
+      timerRunning: false,
+      rushEnded: false,
+      timerId: null,
+      celebratedAll100: false,
+      herd: HERD.map(h => ({
+        ...h,
+        energy: 40 + Math.floor(Math.random() * 25),
+        craving: null,
+        cravingAt: 0,
+      })),
+    };
+
+    function randomTreatId() {
+      return TREATS[Math.floor(Math.random() * TREATS.length)].id;
+    }
+
+    function ensureCravings(targetCount) {
+      if (state.mode !== 'rush') return;
+      const active = state.herd.filter(d => d.craving);
+      const needed = targetCount - active.length;
+      if (needed <= 0) return;
+      const idle = state.herd.filter(d => !d.craving);
+      for (let i = 0; i < needed && idle.length > 0; i++) {
+        const pickIdx = Math.floor(Math.random() * idle.length);
+        const deer = idle.splice(pickIdx, 1)[0];
+        deer.craving = randomTreatId();
+        deer.cravingAt = Date.now() + i;
+      }
+    }
+
+    ensureCravings(3);
+
+    const stallsHtml = state.herd.map((d, idx) => `
+      <button type="button" class="str-stall" data-str-deer="${idx}" aria-label="Feed ${d.name}">
+        <span class="str-craving-bubble" data-str-bubble="${idx}" hidden></span>
+        ${makeDeerSvg(d)}
+        <span class="str-stall-name">${d.name}</span>
+        <span class="str-bar-track"><span class="str-bar-fill" data-str-bar="${idx}" style="width:${d.energy}%;"></span></span>
+        <span class="str-stall-pct" data-str-pct="${idx}">${d.energy}%</span>
+      </button>
+    `).join('');
+
+    const treatsHtml = TREATS.map(tr => `
+      <button type="button" class="str-treat-btn ${tr.id === state.selectedTreat ? 'is-active' : ''}" data-str-treat="${tr.id}">
+        <span class="str-treat-emoji" aria-hidden="true">${tr.emoji}</span>
+        <span>${tr.label}</span>
+      </button>
+    `).join('');
+
+    mount.innerHTML = `
+      <div class="stg-root">
+        <div class="stg-shell stg-shell--reindeer">
+          <div class="str-topbar">
+            <div class="stg-mode-switch" role="group" aria-label="Feed the Reindeer mode">
+              <button type="button" class="stg-mode-btn is-active" data-str-mode="rush">45s Hungry Herd Rush</button>
+              <button type="button" class="stg-mode-btn" data-str-mode="free">Cosy Stable</button>
+            </div>
+            <div class="str-hud-row">
+              <span class="stw-mini-stat">Fed <strong style="color:var(--stg-gold);" id="str-fed">0</strong></span>
+              <span class="stw-mini-stat">Streak <strong style="color:var(--stg-emerald);" id="str-streak">0</strong></span>
+              <span class="stw-mini-stat">Herd <strong style="color:var(--stg-cyan);" id="str-herd-pct">0%</strong></span>
+              <span class="stw-mini-stat"><span id="str-clock-label">Clock</span> <strong style="color:var(--stg-crimson);" id="str-clock">45s</strong></span>
+              <span class="stw-mini-stat">Best <strong style="color:var(--stg-gold);" id="str-best">${state.best}</strong></span>
+            </div>
+          </div>
+
+          <div class="str-barn-grid" role="group" aria-label="9 Reindeer Stalls">
+            ${stallsHtml}
+          </div>
+
+          <div class="str-treat-dock" role="group" aria-label="Choose a reindeer treat">
+            ${treatsHtml}
+          </div>
+
+          <div class="str-footer-row">
+            <div class="stw-feedback-slim" id="str-feedback" style="flex:1 1 200px;" role="status" aria-live="polite">
+              Tap the treat shown in a reindeer's craving bubble to toss it into their stall!
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-shrink:0;">
+              <button type="button" class="stg-btn stg-btn--gold" id="str-feast-btn" style="min-height:38px;padding:0.4rem 0.78rem;font-size:0.78rem;" hidden>
+                <span class="material-symbols-outlined" style="font-size:1rem;" aria-hidden="true">celebration</span>
+                <span>Feast for All 9!</span>
+              </button>
+              <button type="button" class="stg-btn stg-btn--ghost" id="str-reset-btn" style="min-height:38px;padding:0.4rem 0.72rem;font-size:0.78rem;">
+                <span class="material-symbols-outlined" style="font-size:1rem;" aria-hidden="true">replay</span>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const fedEl = mount.querySelector('#str-fed');
+    const streakEl = mount.querySelector('#str-streak');
+    const herdPctEl = mount.querySelector('#str-herd-pct');
+    const clockEl = mount.querySelector('#str-clock');
+    const bestEl = mount.querySelector('#str-best');
+    const feedbackEl = mount.querySelector('#str-feedback');
+    const feastBtn = mount.querySelector('#str-feast-btn');
+    const resetBtn = mount.querySelector('#str-reset-btn');
+    const modeBtns = Array.from(mount.querySelectorAll('[data-str-mode]'));
+    const stallBtns = Array.from(mount.querySelectorAll('[data-str-deer]'));
+    const treatBtns = Array.from(mount.querySelectorAll('[data-str-treat]'));
+
+    function setBarnFeedback(msg, tone) {
+      feedbackEl.textContent = msg;
+      feedbackEl.classList.remove('is-win', 'is-warn');
+      if (tone === 'win') feedbackEl.classList.add('is-win');
+      if (tone === 'warn') feedbackEl.classList.add('is-warn');
+    }
+
+    function avgHerdEnergy() {
+      const sum = state.herd.reduce((acc, d) => acc + d.energy, 0);
+      return Math.round(sum / state.herd.length);
+    }
+
+    function animateStallFeed(idx, treatEmoji, boostLabel) {
+      const stall = stallBtns[idx];
+      if (!stall) return;
+      stall.classList.remove('is-fed');
+      void stall.offsetWidth;
+      stall.classList.add('is-fed');
+
+      const pop = document.createElement('span');
+      pop.className = 'str-pop-float';
+      pop.textContent = `${treatEmoji} ${boostLabel}`;
+      stall.appendChild(pop);
+      setTimeout(() => pop.remove(), 680);
+    }
+
+    function syncBarnUI() {
+      fedEl.textContent = String(state.fedCount);
+      streakEl.textContent = state.streak >= 2 ? `${state.streak}x` : String(state.streak);
+      herdPctEl.textContent = `${avgHerdEnergy()}%`;
+      clockEl.textContent = state.mode === 'rush' ? `${state.timeLeft}s` : 'Free';
+      bestEl.textContent = String(state.best);
+      feastBtn.hidden = state.mode !== 'free';
+
+      modeBtns.forEach(b => b.classList.toggle('is-active', b.dataset.strMode === state.mode));
+
+      const wantedSet = new Set();
+      state.herd.forEach((d, idx) => {
+        const stall = stallBtns[idx];
+        const bubble = mount.querySelector(`[data-str-bubble="${idx}"]`);
+        const bar = mount.querySelector(`[data-str-bar="${idx}"]`);
+        const pct = mount.querySelector(`[data-str-pct="${idx}"]`);
+
+        if (bar) bar.style.width = `${d.energy}%`;
+        if (pct) pct.textContent = d.energy >= 100 ? '100% ★' : `${d.energy}%`;
+        stall.classList.toggle('is-full', d.energy >= 100);
+        stall.classList.toggle('is-craving', state.mode === 'rush' && Boolean(d.craving));
+
+        if (state.mode === 'rush' && d.craving && !state.rushEnded) {
+          const tr = TREATS.find(t => t.id === d.craving);
+          if (tr) {
+            bubble.textContent = tr.emoji;
+            bubble.hidden = false;
+            wantedSet.add(tr.id);
+          }
+        } else {
+          bubble.hidden = true;
+        }
+      });
+
+      treatBtns.forEach(b => {
+        const id = b.dataset.strTreat;
+        b.classList.toggle('is-active', id === state.selectedTreat);
+        b.classList.toggle('is-wanted', state.mode === 'rush' && wantedSet.has(id));
+      });
+    }
+
+    function startRushClockIfNeeded() {
+      if (state.mode !== 'rush' || state.timerRunning || state.rushEnded) return;
+      state.timerRunning = true;
+      state.timerId = setInterval(() => {
+        state.timeLeft -= 1;
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          clearInterval(state.timerId);
+          state.timerId = null;
+          state.timerRunning = false;
+          state.rushEnded = true;
+          if (state.fedCount > state.best) {
+            state.best = state.fedCount;
+            saveBest(state.best);
+          }
+          playSfx('bell');
+          setBarnFeedback(`Time's up! You served ${state.fedCount} treats (Herd Energy ${avgHerdEnergy()}%, Best ${state.best})! Tap Reset to play again.`, 'win');
+        }
+        syncBarnUI();
+      }, 1000);
+    }
+
+    function feedReindeer(idx, treatId) {
+      const deer = state.herd[idx];
+      const tr = TREATS.find(t => t.id === treatId) || TREATS[0];
+      if (!deer) return;
+
+      deer.energy = Math.min(100, deer.energy + 15);
+      state.fedCount += 1;
+      state.streak += 1;
+      if (state.mode === 'rush' && state.fedCount > state.best) {
+        state.best = state.fedCount;
+        saveBest(state.best);
+      }
+
+      if (state.mode === 'rush') {
+        deer.craving = null;
+        ensureCravings(3);
+      }
+
+      animateStallFeed(idx, tr.emoji, '+15%');
+      playSfx(state.streak >= 3 ? 'bell' : 'crunch');
+
+      const allFull = state.herd.every(d => d.energy >= 100);
+      if (allFull && !state.celebratedAll100) {
+        state.celebratedAll100 = true;
+        playSfx('bell');
+        playSfx('sparkle');
+        setBarnFeedback('ALL 9 REINDEER 100% SUPERCHARGED FOR TAKEOFF! Rudolph’s nose is shining bright!', 'win');
+      } else {
+        const comboTag = state.streak >= 2 ? ` (${state.streak}x Combo!)` : '';
+        setBarnFeedback(`Yum! ${deer.name} loved the ${tr.full}!${comboTag}`, 'win');
+      }
+
+      syncBarnUI();
+    }
+
+    function resetBarn(newMode) {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      if (newMode) state.mode = newMode;
+      state.fedCount = 0;
+      state.streak = 0;
+      state.timeLeft = 45;
+      state.timerRunning = false;
+      state.rushEnded = false;
+      state.celebratedAll100 = false;
+      state.herd.forEach(d => {
+        d.energy = 35 + Math.floor(Math.random() * 25);
+        d.craving = null;
+      });
+      if (state.mode === 'rush') {
+        ensureCravings(3);
+        setBarnFeedback("Tap the treat shown in a reindeer's craving bubble to toss it into their stall!");
+      } else {
+        setBarnFeedback('Cosy Stable: pick any treat below and tap a reindeer, or tap Feast for All 9!');
+      }
+      syncBarnUI();
+    }
+
+    // Treat dock clicks
+    treatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const treatId = btn.dataset.strTreat;
+        state.selectedTreat = treatId;
+
+        if (state.mode === 'rush') {
+          if (state.rushEnded) {
+            resetBarn('rush');
+          }
+          startRushClockIfNeeded();
+          // Find oldest craving reindeer wanting this treat
+          const matches = state.herd
+            .map((d, idx) => ({ d, idx }))
+            .filter(item => item.d.craving === treatId)
+            .sort((a, b) => a.d.cravingAt - b.d.cravingAt);
+          if (matches.length > 0) {
+            feedReindeer(matches[0].idx, treatId);
+            return;
+          }
+          state.streak = 0;
+          playSfx('pop');
+          setBarnFeedback('No reindeer is craving that treat right now - match a craving bubble!', 'warn');
+          syncBarnUI();
+          return;
+        }
+
+        const tr = TREATS.find(t => t.id === treatId);
+        playSfx('pop');
+        setBarnFeedback(`Holding ${tr ? tr.full : treatId} - tap any reindeer stall to feed them!`);
+        syncBarnUI();
+      });
+    });
+
+    // Direct stall clicks
+    stallBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const deer = state.herd[idx];
+        if (state.mode === 'rush') {
+          if (state.rushEnded) {
+            resetBarn('rush');
+            return;
+          }
+          startRushClockIfNeeded();
+          if (deer.craving && deer.craving === state.selectedTreat) {
+            feedReindeer(idx, state.selectedTreat);
+          } else if (deer.craving) {
+            const tr = TREATS.find(t => t.id === deer.craving);
+            state.streak = 0;
+            playSfx('pop');
+            setBarnFeedback(`${deer.name} is craving ${tr ? `${tr.emoji} ${tr.label}` : deer.craving}!`, 'warn');
+            syncBarnUI();
+          } else {
+            setBarnFeedback(`${deer.name} is happy for now - look for a craving bubble!`);
+          }
+          return;
+        }
+
+        // Cosy Stable free-feed
+        feedReindeer(idx, state.selectedTreat);
+      });
+    });
+
+    feastBtn.addEventListener('click', () => {
+      const tr = TREATS.find(t => t.id === state.selectedTreat) || TREATS[0];
+      state.herd.forEach((d, idx) => {
+        d.energy = Math.min(100, d.energy + 20);
+        animateStallFeed(idx, tr.emoji, '+20%');
+      });
+      state.fedCount += 9;
+      state.streak += 1;
+      playSfx('bell');
+      playSfx('sparkle');
+      const allFull = state.herd.every(d => d.energy >= 100);
+      if (allFull) {
+        state.celebratedAll100 = true;
+        setBarnFeedback('FEAST COMPLETE! All 9 reindeer are 100% Supercharged for Takeoff!', 'win');
+      } else {
+        setBarnFeedback(`Feast for All 9! Everyone munched ${tr.full} (+20% energy)!`, 'win');
+      }
+      syncBarnUI();
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => resetBarn(btn.dataset.strMode));
+    });
+
+    resetBtn.addEventListener('click', () => resetBarn(state.mode));
+
+    syncBarnUI();
+  }
+
+  // ── Bootstrap All Four Games ───────────────────────────────────────────────
   function initAllGames() {
     injectGamesStyles();
     initWrapGame();
     initTailGame();
     initElfShelfGame();
+    initReindeerGame();
   }
 
   if (document.readyState === 'loading') {

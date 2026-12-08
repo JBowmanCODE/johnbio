@@ -2592,39 +2592,37 @@
       });
     }
 
-    // Reindeer treat selector
-    document.querySelectorAll('[data-treat]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        selectedTreat = btn.dataset.treat;
-        document.querySelectorAll('[data-treat]').forEach(function (b) {
-          b.classList.toggle('active', b === btn);
-        });
-        const icon = TREATS[selectedTreat].icon;
-        document.querySelectorAll('.st-feed-btn').forEach(function (fb) {
-          fb.textContent = icon + ' Feed';
-        });
-        playSfx('pop');
-      });
-    });
-
-    // Reindeer individual feed buttons
+    // Legacy reindeer static grid (replaced by interactive #st-reindeer-game in santa-tracker-games.js)
     const rGrid = document.getElementById('st-reindeer-grid');
     if (rGrid) {
+      document.querySelectorAll('[data-treat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTreat = btn.dataset.treat;
+          document.querySelectorAll('[data-treat]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          const icon = TREATS[selectedTreat].icon;
+          document.querySelectorAll('.st-feed-btn').forEach(function (fb) {
+            fb.textContent = icon + ' Feed';
+          });
+          playSfx('pop');
+        });
+      });
+
       rGrid.addEventListener('click', function (e) {
         const btn = e.target.closest('[data-feed]');
         if (!btn) return;
         feedReindeer(btn.dataset.feed, false);
       });
-    }
 
-    // Feed all 9 reindeer
-    const feedAllBtn = document.getElementById('st-feed-all-btn');
-    if (feedAllBtn) {
-      feedAllBtn.addEventListener('click', function () {
-        REINDEER.forEach(function (d) { feedReindeer(d.id, true); });
-        playSfx('sparkle');
-        showToast('All 9 reindeer enjoyed ' + TREATS[selectedTreat].label + '!');
-      });
+      const feedAllBtn = document.getElementById('st-feed-all-btn');
+      if (feedAllBtn) {
+        feedAllBtn.addEventListener('click', function () {
+          REINDEER.forEach(function (d) { feedReindeer(d.id, true); });
+          playSfx('sparkle');
+          showToast('All 9 reindeer enjoyed ' + TREATS[selectedTreat].label + '!');
+        });
+      }
     }
   }
 

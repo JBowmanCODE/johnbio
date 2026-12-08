@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/header.css?v=8">
   <link rel="stylesheet" href="/footer.css?v=5">
-  <link rel="stylesheet" href="/santa-tracker.css?v=10">
+  <link rel="stylesheet" href="/santa-tracker.css?v=11">
 
   <!-- SEO -->
   <meta name="description" content="Track Santa live across 256 countries on a world map, preview the planned route, check the Nice List, feed reindeer and build a snowman for free.">
@@ -128,8 +128,8 @@
       },
       {
         "@type": "Question",
-        "name": "Do the Snowman, Present Wrapping, Pin the Tail and Elf on the Shelf games work on phones and tablets?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. All four festive games work with both mouse and touch input. Kids can build and dress a snowman, race to wrap presents with matching paper and bows for the elves, close their eyes to pin Rudolph's fluffy tail, and steer the Elf on the Shelf left and right to dodge falling Christmas items." }
+        "name": "Do all five festive games work in Full Screen on phones and tablets?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Elf on the Shelf, Snowman Building Game, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Feed the Reindeer all support touch input and one-tap Full Screen mode so kids can see the board and every control cleanly on phones, tablets and laptops." }
       },
       {
         "@type": "Question",
@@ -157,7 +157,7 @@
       </div>
 
       <h1 class="st-title">SANTA <span class="st-gradient">AI TRACKER</span></h1>
-      <p class="st-desc">Follow Father Christmas across 256 countries on a smooth proximity radar, preview Santa's planned route, feed all nine reindeer, print an Official Nice List certificate and play four festive games: Snowman Builder, Wrap Presents, Pin the Tail on the Reindeer and Elf on the Shelf.</p>
+      <p class="st-desc">Follow Father Christmas across 256 countries on a smooth proximity radar, preview Santa's planned route, print an Official Nice List certificate and play five fullscreen-ready festive games: Elf on the Shelf, Snowman Builder, Wrap Presents, Pin the Tail on the Reindeer and Feed the Reindeer.</p>
 
       <!-- "Where's Santa?" Official Song Player -->
       <div class="st-song-player" id="st-song-player" aria-label="Where's Santa official song player">
@@ -254,11 +254,11 @@
       <nav class="st-quick-nav" aria-label="Jump to Santa Tracker section">
         <a href="#radar-map" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">public</span>Live Radar Map</a>
         <a href="#mission-control" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span>Mission Control</a>
-        <a href="#reindeer-stable" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">pets</span>Feed Reindeer</a>
+        <a href="#elf-shelf-game" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">directions_run</span>Elf on the Shelf</a>
         <a href="#snowman-studio" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">toys</span>Snowman Game</a>
         <a href="#wrap-game" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">redeem</span>Wrap Presents</a>
         <a href="#tail-game" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">push_pin</span>Pin the Tail</a>
-        <a href="#elf-shelf-game" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">directions_run</span>Elf on the Shelf</a>
+        <a href="#reindeer-stable" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">pets</span>Feed Reindeer</a>
       </nav>
     </section>
 
@@ -624,94 +624,7 @@
       </div>
     </section>
 
-    <!-- Section 3: Reindeer Stable & Feed-a-Carrot Bar -->
-    <section class="st-section st-card" id="reindeer-stable" aria-labelledby="st-reindeer-heading">
-      <div class="st-section-header">
-        <div>
-          <p class="st-kicker">North Pole Reindeer Barn</p>
-          <h2 id="st-reindeer-heading">Reindeer Stable &amp; Feed-a-Carrot Bar</h2>
-        </div>
-        <div class="st-reindeer-total">
-          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
-          Snacks Fed: <strong id="st-snacks-fed">0</strong>
-        </div>
-      </div>
-
-      <div class="st-snack-bar">
-        <div class="st-snack-picker" role="group" aria-label="Choose a reindeer treat">
-          <span class="st-snack-label">Pick Treat:</span>
-          <button type="button" class="st-chip active" data-treat="carrot">&#129365; Crunchy Carrot (+12%)</button>
-          <button type="button" class="st-chip" data-treat="oats">&#10024; Magic Reindeer Oats (+18%)</button>
-          <button type="button" class="st-chip" data-treat="pie">&#129383; Warm Mince Pie (+15%)</button>
-        </div>
-        <button type="button" class="st-btn st-btn--emerald st-btn--sm" id="st-feed-all-btn">
-          <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>Feed All 9 Reindeer
-        </button>
-      </div>
-
-      <div class="st-reindeer-grid" id="st-reindeer-grid">
-        <!-- Populated by santa-tracker.js -->
-      </div>
-    </section>
-
-    <!-- Section 4: Snowman Building Game -->
-    <section class="st-section st-card st-studio-mount-card" id="snowman-studio" aria-labelledby="st-snowman-heading">
-      <div class="st-section-header">
-        <div>
-          <p class="st-kicker">Interactive Winter Canvas</p>
-          <h2 id="st-snowman-heading">Snowman Building Game</h2>
-        </div>
-        <div class="st-section-head-actions">
-          <span class="st-pill-tag st-pill-tag--cyan">Export Postcard PNG</span>
-          <button type="button" class="st-fs-btn" data-fs-target="snowman-studio" aria-pressed="false" aria-label="Toggle full screen for Snowman Building Game">
-            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
-            <span class="st-fs-label">Full Screen</span>
-          </button>
-        </div>
-      </div>
-      <p class="st-section-intro">Build and dress your own snowman with hats, carrots, scarves, glowing lanterns and winter scenes. Drag accessories right on the canvas, shake the snow globe to make your snowman dance and save a keepsake postcard PNG.</p>
-      <div id="st-snowman-studio"></div>
-    </section>
-
-    <!-- Section 5: Help the Elves Wrap Presents -->
-    <section class="st-section st-card st-studio-mount-card" id="wrap-game" aria-labelledby="st-wrap-heading">
-      <div class="st-section-header">
-        <div>
-          <p class="st-kicker">North Pole Workshop Game</p>
-          <h2 id="st-wrap-heading">Help the Elves Wrap Presents</h2>
-        </div>
-        <div class="st-section-head-actions">
-          <span class="st-pill-tag st-pill-tag--crimson">60s Rush or Free-Play</span>
-          <button type="button" class="st-fs-btn" data-fs-target="wrap-game" aria-pressed="false" aria-label="Toggle full screen for Help the Elves Wrap Presents">
-            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
-            <span class="st-fs-label">Full Screen</span>
-          </button>
-        </div>
-      </div>
-      <p class="st-section-intro">Match each toy's requested wrapping paper and ribbon bow on the North Pole bench, stamp the official delivery tag and send presents flying straight into Santa's sleigh to build your elf combo streak.</p>
-      <div id="st-wrap-game"></div>
-    </section>
-
-    <!-- Section 6: Pin the Tail on the Reindeer -->
-    <section class="st-section st-card st-studio-mount-card" id="tail-game" aria-labelledby="st-tail-heading">
-      <div class="st-section-header">
-        <div>
-          <p class="st-kicker">Close Your Eyes Party Game</p>
-          <h2 id="st-tail-heading">Pin the Tail on the Reindeer</h2>
-        </div>
-        <div class="st-section-head-actions">
-          <span class="st-pill-tag st-pill-tag--gold">No Peeking!</span>
-          <button type="button" class="st-fs-btn" data-fs-target="tail-game" aria-pressed="false" aria-label="Toggle full screen for Pin the Tail on the Reindeer">
-            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
-            <span class="st-fs-label">Full Screen</span>
-          </button>
-        </div>
-      </div>
-      <p class="st-section-intro">Memorise the spot, close your eyes with no peeking, and tap to pin Rudolph's fluffy tail! Play solo behind the starry blindfold curtain or pass the screen around in Party Mode to see who lands the closest pin.</p>
-      <div id="st-tail-game"></div>
-    </section>
-
-    <!-- Section 7: Elf on the Shelf -->
+    <!-- Game 1: Elf on the Shelf -->
     <section class="st-section st-card st-studio-mount-card" id="elf-shelf-game" aria-labelledby="st-elf-shelf-heading">
       <div class="st-section-header">
         <div>
@@ -730,6 +643,82 @@
       <div id="st-elf-shelf-game"></div>
     </section>
 
+    <!-- Game 2: Snowman Building Game -->
+    <section class="st-section st-card st-studio-mount-card" id="snowman-studio" aria-labelledby="st-snowman-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">Interactive Winter Canvas</p>
+          <h2 id="st-snowman-heading">Snowman Building Game</h2>
+        </div>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--cyan">Export Postcard PNG</span>
+          <button type="button" class="st-fs-btn" data-fs-target="snowman-studio" aria-pressed="false" aria-label="Toggle full screen for Snowman Building Game">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
+      </div>
+      <p class="st-section-intro">Build and dress your own snowman with hats, carrots, scarves, glowing lanterns and winter scenes. Drag accessories right on the canvas, shake the snow globe to make your snowman dance and save a keepsake postcard PNG.</p>
+      <div id="st-snowman-studio"></div>
+    </section>
+
+    <!-- Game 3: Help the Elves Wrap Presents -->
+    <section class="st-section st-card st-studio-mount-card" id="wrap-game" aria-labelledby="st-wrap-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">North Pole Workshop Game</p>
+          <h2 id="st-wrap-heading">Help the Elves Wrap Presents</h2>
+        </div>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--crimson">60s Rush or Free-Play</span>
+          <button type="button" class="st-fs-btn" data-fs-target="wrap-game" aria-pressed="false" aria-label="Toggle full screen for Help the Elves Wrap Presents">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
+      </div>
+      <p class="st-section-intro">Match each toy's requested wrapping paper and ribbon bow on the North Pole bench, stamp the official delivery tag and send presents flying straight into Santa's sleigh to build your elf combo streak.</p>
+      <div id="st-wrap-game"></div>
+    </section>
+
+    <!-- Game 4: Pin the Tail on the Reindeer -->
+    <section class="st-section st-card st-studio-mount-card" id="tail-game" aria-labelledby="st-tail-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">Close Your Eyes Party Game</p>
+          <h2 id="st-tail-heading">Pin the Tail on the Reindeer</h2>
+        </div>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--gold">No Peeking!</span>
+          <button type="button" class="st-fs-btn" data-fs-target="tail-game" aria-pressed="false" aria-label="Toggle full screen for Pin the Tail on the Reindeer">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
+      </div>
+      <p class="st-section-intro">Memorise the spot, close your eyes with no peeking, and tap to pin Rudolph's fluffy tail! Play solo behind the starry blindfold curtain or pass the screen around in Party Mode to see who lands the closest pin.</p>
+      <div id="st-tail-game"></div>
+    </section>
+
+    <!-- Game 5: Feed the Reindeer -->
+    <section class="st-section st-card st-studio-mount-card" id="reindeer-stable" aria-labelledby="st-reindeer-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">North Pole Reindeer Barn</p>
+          <h2 id="st-reindeer-heading">Feed the Reindeer</h2>
+        </div>
+        <div class="st-section-head-actions">
+          <span class="st-pill-tag st-pill-tag--emerald">45s Rush or Free-Feed</span>
+          <button type="button" class="st-fs-btn" data-fs-target="reindeer-stable" aria-pressed="false" aria-label="Toggle full screen for Feed the Reindeer">
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+            <span class="st-fs-label">Full Screen</span>
+          </button>
+        </div>
+      </div>
+      <p class="st-section-intro">Toss carrots, magic oats, mince pies and golden apples to all nine reindeer as their craving bubbles pop up in Hungry Herd Rush, or relax in Cosy Stable mode until the whole team hits 100% flight energy.</p>
+      <div id="st-reindeer-game"></div>
+    </section>
+
   </main>
 
   <div id="share-bar-placeholder"></div>
@@ -746,7 +735,7 @@
 
       <div class="tool-info-body">
         <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">One Festive Hub for Christmas Eve Tracking and Family Fun</h2>
-        <p>Santa AI Tracker brings a 256-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and four festive browser games (Snowman Builder, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Elf on the Shelf) together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.</p>
+        <p>Santa AI Tracker brings a 256-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker and five fullscreen-ready browser games (Elf on the Shelf, Snowman Building Game, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Feed the Reindeer) together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.</p>
         <p>Across 24 December and 25 December, the radar runs in live delivery mode from Kiribati across Oceania, Asia, Africa, Europe, the United Kingdom, the Americas and American Samoa, with a built-in midnight guard so your country is never marked visited before local midnight and always finishes before 5:00 AM. On any other day of the year, tap See Santa's Planned Route to watch the full flight country by country.</p>
       </div>
 
@@ -776,8 +765,8 @@
                 <dd>Yes. Enter a child's first name and birth month in the Nice List card to generate a custom Official Nice List Certificate PNG, and use the Save Snowman Postcard button in the Snowman Building Game to download a high-resolution festive postcard PNG for printing or sharing with family.</dd>
               </div>
               <div class="faq-item">
-                <dt>Do the Snowman, Present Wrapping, Pin the Tail and Elf on the Shelf games work on phones and tablets?</dt>
-                <dd>Yes. All four festive games work with both mouse and touch input. Kids can build and dress a snowman, race to wrap presents with matching paper and bows for the elves, close their eyes to pin Rudolph's fluffy tail, and steer the Elf on the Shelf left and right to dodge falling Christmas items.</dd>
+                <dt>Do all five festive games work in Full Screen on phones and tablets?</dt>
+                <dd>Yes. Elf on the Shelf, Snowman Building Game, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Feed the Reindeer all support touch input and one-tap Full Screen mode so kids can see the board and every control cleanly on phones, tablets and laptops.</dd>
               </div>
               <div class="faq-item">
                 <dt>Can I turn off the falling snow and sound effects?</dt>
@@ -797,9 +786,7 @@
               <li><strong>Follow Santa's 256-country proximity route.</strong> The flight engine checks your real clock and local timezone. On 24 December and 25 December, Santa glides neighbour by neighbour from UTC+14 to UTC-11 so every country receives presents after local midnight and before 5:00 AM, while the midnight guard keeps your home country unvisited until 25 December begins.</li>
               <li><strong>Preview the route year-round.</strong> Click See Santa's Planned Route above the map to watch the sleigh fly smoothly from country to country at a calm pace, pause at any time, switch to brisk speed, or jump directly to featured countries.</li>
               <li><strong>Explore North Pole Mission Control.</strong> Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.</li>
-              <li><strong>Keep all nine reindeer fuelled.</strong> Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.</li>
-              <li><strong>Build and save a snowman postcard.</strong> Customise a three-tier snowman across four winter scenes, drag props into place, tap Shake Snow Globe to make it dance and download a high-resolution PNG postcard.</li>
-              <li><strong>Play the workshop, party and arcade games.</strong> Help the elves wrap matching toys in 60-second Rush or Free-Play mode, take turns in Pin the Tail on the Reindeer behind the blindfold curtain, and steer the Elf on the Shelf to dodge falling Christmas items for as long as you can.</li>
+              <li><strong>Play all five fullscreen-ready festive games.</strong> Dodge falling Christmas items in Elf on the Shelf, build and save a custom Snowman postcard, match paper and bows in Help the Elves Wrap Presents, take turns in Pin the Tail on the Reindeer, and match cravings in Feed the Reindeer until all nine hit 100% flight energy.</li>
             </ol>
           </div>
         </details>
@@ -873,10 +860,10 @@
   <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
 
   <script src="/scripts.js?v=13" defer></script>
-  <script src="/santa-tracker.js?v=10" defer></script>
+  <script src="/santa-tracker.js?v=11" defer></script>
   <script src="/santa-tracker-map.js?v=4" defer></script>
-  <script src="/santa-tracker-snowman.js?v=2" defer></script>
-  <script src="/santa-tracker-games.js?v=2" defer></script>
+  <script src="/santa-tracker-snowman.js?v=3" defer></script>
+  <script src="/santa-tracker-games.js?v=3" defer></script>
   <script>
     const btt = document.getElementById('back-to-top');
     window.addEventListener('scroll', () => {

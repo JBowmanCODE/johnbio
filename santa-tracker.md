@@ -9,7 +9,7 @@
 
 ## One Festive Hub for Christmas Eve Tracking and Family Fun
 
-Santa AI Tracker brings a 256-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and four festive browser games (Snowman Builder, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Elf on the Shelf) together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.
+Santa AI Tracker brings a 256-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker and five fullscreen-ready browser games (Elf on the Shelf, Snowman Building Game, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Feed the Reindeer) together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.
 
 Across 24 December and 25 December, the radar runs in live delivery mode from Kiribati across Oceania, Asia, Africa, Europe, the United Kingdom, the Americas and American Samoa, with a built-in midnight guard so your country is never marked visited before local midnight and always finishes before 5:00 AM. On any other day of the year, tap See Santa's Planned Route to watch the full flight country by country.
 
@@ -18,9 +18,7 @@ Across 24 December and 25 December, the radar runs in live delivery mode from Ki
 1. **Follow Santa's 256-country proximity route.** The flight engine checks your real clock and local timezone. On 24 December and 25 December, Santa glides neighbour by neighbour from UTC+14 to UTC-11 so every country receives presents after local midnight and before 5:00 AM, while the midnight guard keeps your home country unvisited until 25 December begins.
 2. **Preview the route year-round.** Click See Santa's Planned Route above the map to watch the sleigh fly smoothly from country to country at a calm pace, pause at any time, switch to brisk speed, or jump directly to featured countries.
 3. **Explore North Pole Mission Control.** Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.
-4. **Keep all nine reindeer fuelled.** Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.
-5. **Build and save a snowman postcard.** Customise a three-tier snowman across four winter scenes, drag props into place, tap Shake Snow Globe to make it dance and download a high-resolution PNG postcard.
-6. **Play the workshop, party and arcade games.** Help the elves wrap matching toys in 60-second Rush or Free-Play mode, take turns in Pin the Tail on the Reindeer behind the blindfold curtain, and steer the Elf on the Shelf to dodge falling Christmas items for as long as you can.
+4. **Play all five fullscreen-ready festive games.** Dodge falling Christmas items in Elf on the Shelf, build and save a custom Snowman postcard, match paper and bows in Help the Elves Wrap Presents, take turns in Pin the Tail on the Reindeer, and match cravings in Feed the Reindeer until all nine hit 100% flight energy.
 
 ## Key Points
 
@@ -48,9 +46,9 @@ Yes. Everything on the page is free with no sign-up, no accounts and no personal
 
 Yes. Enter a child's first name and birth month in the Nice List card to generate a custom Official Nice List Certificate PNG, and use the Save Snowman Postcard button in the Snowman Building Game to download a high-resolution festive postcard PNG for printing or sharing with family.
 
-### Do the Snowman, Present Wrapping, Pin the Tail and Elf on the Shelf games work on phones and tablets?
+### Do all five festive games work in Full Screen on phones and tablets?
 
-Yes. All four festive games work with both mouse and touch input. Kids can build and dress a snowman, race to wrap presents with matching paper and bows for the elves, close their eyes to pin Rudolph's fluffy tail, and steer the Elf on the Shelf left and right to dodge falling Christmas items.
+Yes. Elf on the Shelf, Snowman Building Game, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Feed the Reindeer all support touch input and one-tap Full Screen mode so kids can see the board and every control cleanly on phones, tablets and laptops.
 
 ### Can I turn off the falling snow and sound effects?
 
