@@ -89,11 +89,11 @@ function loadHeaderAndFooter() {
     }
 
     // Load footer (use sessionStorage cache)
-    const cachedFooter = sessionStorage.getItem('site-footer-v1');
+    const cachedFooter = sessionStorage.getItem('site-footer-v2');
     if (cachedFooter && footerPlaceholder) {
         footerPlaceholder.innerHTML = cachedFooter;
     } else {
-        fetch('/footer.html?v=2')
+        fetch('/footer.html?v=3')
             .then(response => {
                 if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
                 return response.text();
@@ -101,7 +101,7 @@ function loadHeaderAndFooter() {
             .then(data => {
                 if (footerPlaceholder) {
                     footerPlaceholder.innerHTML = data;
-                    sessionStorage.setItem('site-footer-v1', data);
+                    sessionStorage.setItem('site-footer-v2', data);
                 }
             })
             .catch(error => console.error('Error loading footer:', error));

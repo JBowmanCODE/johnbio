@@ -1,3 +1,300 @@
+/* ── AISAT.UK COMMUNITY BANNER ── */
+.aisat-banner-wrap {
+  position: relative;
+  z-index: 1;
+  background: var(--background, #0e0e13);
+  border-top: 1px solid rgba(248, 245, 253, 0.07);
+  padding: 2.25rem 2rem 1.75rem;
+}
+
+.aisat-banner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-radius: 1.125rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse 46% 95% at 6% 50%, rgba(232, 25, 95, 0.18), transparent 72%) padding-box,
+    radial-gradient(ellipse 42% 90% at 52% 100%, rgba(148, 70, 126, 0.15), transparent 70%) padding-box,
+    radial-gradient(ellipse 42% 95% at 96% 40%, rgba(53, 141, 154, 0.18), transparent 72%) padding-box,
+    linear-gradient(#16131e, #16131e) padding-box,
+    linear-gradient(90deg, #e8195f, #f56baa, #94467e, #358d9a, #62c0b5) border-box;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.aisat-banner-rule {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #e8195f, #f56baa, #94467e, #358d9a, #62c0b5);
+}
+
+.aisat-banner-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: 1.65rem 2rem;
+  text-align: left;
+}
+
+.aisat-banner-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none !important;
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.aisat-banner-brand:hover {
+  transform: translateY(-2px);
+}
+
+.aisat-banner-logo {
+  display: block;
+  width: 74px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(232, 25, 95, 0.22));
+}
+
+.aisat-banner-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.aisat-banner-wordmark {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #f4f1f6;
+}
+
+.aisat-banner-wordmark span {
+  color: #f45c8c;
+}
+
+.aisat-banner-domain {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5ec8c8;
+  margin-top: 0.15rem;
+}
+
+.aisat-banner-content {
+  min-width: 0;
+}
+
+.aisat-banner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.45rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f45c8c;
+}
+
+.aisat-banner-eyebrow-bar {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: #e8195f;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.aisat-banner-heading {
+  margin: 0 0 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #f4f1f6;
+}
+
+.aisat-banner-grad {
+  background: linear-gradient(100deg, #f45c8c 0%, #c77bc0 48%, #62c0b5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.aisat-banner-copy {
+  margin: 0 0 0.9rem;
+  max-width: 66ch;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #c5bfce;
+}
+
+.aisat-banner-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.aisat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.68rem;
+  border-radius: 9999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+
+.aisat-pill--magenta {
+  background: #2a1220;
+  border-color: rgba(244, 92, 140, 0.35);
+  color: #f45c8c;
+}
+
+.aisat-pill--plum {
+  background: #241528;
+  border-color: rgba(199, 123, 192, 0.35);
+  color: #c77bc0;
+}
+
+.aisat-pill--teal {
+  background: #0f2422;
+  border-color: rgba(94, 200, 200, 0.35);
+  color: #5ec8c8;
+}
+
+.aisat-pill--mint {
+  background: #0f2422;
+  border-color: rgba(98, 192, 181, 0.35);
+  color: #62c0b5;
+}
+
+.aisat-banner-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.aisat-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.55rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d4145a 0%, #94467e 52%, #2f7d89 100%);
+  color: #ffffff !important;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 6px 22px rgba(212, 20, 90, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.aisat-banner-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.aisat-banner-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 28px rgba(212, 20, 90, 0.45);
+}
+
+.aisat-banner-cta:hover svg {
+  transform: translateX(3px);
+}
+
+.aisat-banner-cta:active {
+  transform: translateY(0);
+}
+
+.aisat-banner-note {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #9c95a8;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .aisat-banner-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem 1.5rem;
+    padding: 1.5rem;
+  }
+  .aisat-banner-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .aisat-banner-wrap {
+    padding: 1.75rem 1rem 1.25rem;
+  }
+  .aisat-banner-inner {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    padding: 1.35rem 1.25rem;
+  }
+  .aisat-banner-brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0;
+  }
+  .aisat-banner-logo {
+    width: 58px;
+  }
+  .aisat-banner-wordmark-wrap {
+    align-items: flex-start;
+  }
+  .aisat-banner-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .aisat-banner-cta {
+    width: 100%;
+  }
+  .aisat-banner-note {
+    text-align: center;
+  }
+}
+
 footer {
   position: relative; z-index: 1;
   border-top: 1px solid rgba(248,245,253,0.07);
@@ -98,7 +395,7 @@ footer {
 #accept-cookies:hover, #reject-cookies:hover { opacity: 0.85; }
 
 #footer-placeholder {
-  min-height: 156px;
+  min-height: 360px;
 }
 .crawl-nav {
   max-width: 1280px;
