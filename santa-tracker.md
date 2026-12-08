@@ -1,6 +1,6 @@
 # Santa AI Tracker - Live Map & Snowman Game
 
-> Interactive Christmas Eve Santa tracker for kids and families with a 126-country global timezone sleigh radar, live Planned Route preview and 24-hour Christmas Eve time-travel simulator, live North Pole mission control (presents counter, elves shift tracker, Mrs Claus updates, Nice List checker and Elf Name generator with downloadable PNG certificate), Feed-a-Carrot reindeer stable, custom festive soundboard, and a canvas snowman building game with downloadable PNG postcards.
+> Interactive Christmas Eve Santa tracker for kids and families with a 256-country global timezone sleigh radar covering every country and territory on the world map, live Planned Route preview and 24-hour Christmas Eve time-travel simulator, live North Pole mission control (presents counter, elves shift tracker, Mrs Claus updates, Nice List checker and Elf Name generator with downloadable PNG certificate), Feed-a-Carrot reindeer stable, custom festive soundboard, and a canvas snowman building game with downloadable PNG postcards.
 
 - **Canonical URL**: https://johnb.io/santa-tracker
 - **Markdown URL**: https://johnb.io/santa-tracker.md
@@ -9,13 +9,13 @@
 
 ## One Festive Hub for Christmas Eve Tracking and Family Fun
 
-Santa AI Tracker brings a 126-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.
+Santa AI Tracker brings a 256-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.
 
 Across 24 December and 25 December, the radar runs in live delivery mode from Kiribati across Oceania, Asia, Africa, Europe, the United Kingdom, the Americas and American Samoa, with a built-in midnight guard so your country is never marked visited before local midnight and always finishes before 5:00 AM. On any other day of the year, tap See Santa's Planned Route to watch the full flight country by country.
 
 ## How It Works
 
-1. **Follow Santa's 126-country proximity route.** The flight engine checks your real clock and local timezone. On 24 December and 25 December, Santa glides neighbour by neighbour from UTC+14 to UTC-11 so every country receives presents after local midnight and before 5:00 AM, while the midnight guard keeps your home country unvisited until 25 December begins.
+1. **Follow Santa's 256-country proximity route.** The flight engine checks your real clock and local timezone. On 24 December and 25 December, Santa glides neighbour by neighbour from UTC+14 to UTC-11 so every country receives presents after local midnight and before 5:00 AM, while the midnight guard keeps your home country unvisited until 25 December begins.
 2. **Preview the route year-round.** Click See Santa's Planned Route above the map to watch the sleigh fly smoothly from country to country at a calm pace, pause at any time, switch to brisk speed, or jump directly to featured countries.
 3. **Explore North Pole Mission Control.** Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.
 4. **Keep all nine reindeer fuelled.** Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.
@@ -23,7 +23,7 @@ Across 24 December and 25 December, the radar runs in live delivery mode from Ki
 
 ## Key Points
 
-- **126 real countries in smooth geographic proximity order.** Every consecutive hop visits a neighbouring country across serpentine timezone bands with zero wild north-south zig-zags, and every dot displays its country flag, local Christmas greeting and festive fact.
+- **256 countries and territories in smooth geographic proximity order.** Every consecutive hop visits a neighbouring country across serpentine timezone bands with zero wild north-south zig-zags, and every dot displays its country flag, local Christmas greeting and festive fact.
 - **Built-in 24 December midnight guard and before-5-AM guarantee.** Your home country is highlighted on the map, never marked visited before local midnight on 24 December, and always completed before 5:00 AM on Christmas morning.
 - **Kid-friendly Planned Route preview.** Tap See Santa's Planned Route to watch Santa glide across the world at a calm, readable pace, or jump straight to Kiribati, Australia, Japan, United Kingdom, Brazil, United States or Samoa.
 - **Festive soundboard plus live UI sound effects.** Play custom Jingle Bells, Sleigh Whoosh, Ho Ho Ho and looping Fireplace Crackle audio clips from the hero soundboard, alongside instant Web Audio carrot crunches and chimes across the map, stable and snowman game.
@@ -33,11 +33,11 @@ Across 24 December and 25 December, the radar runs in live delivery mode from Ki
 
 ### When does the live Santa Tracker start and when does Santa reach our country?
 
-Live mode switches on across all of 24 December and 25 December, following a smooth 126-country east-to-west proximity route from Kiribati (UTC+14) to American Samoa (UTC-11) and back to the North Pole. A built-in 24 December midnight safety guard makes sure Santa never marks your home country as visited before local midnight, and every country worldwide finishes delivery after midnight and before 5:00 AM local time.
+Live mode switches on across all of 24 December and 25 December, following a smooth 256-country east-to-west proximity route from Kiribati (UTC+14) to American Samoa (UTC-11) and back to the North Pole. A built-in 24 December midnight safety guard makes sure Santa never marks your home country as visited before local midnight, and every country worldwide finishes delivery after midnight and before 5:00 AM local time.
 
 ### How can children see Santa's planned route before Christmas Eve?
 
-Click the See Santa's Planned Route button right above the world map at any time of year. Santa smoothly flies country by country along the full 126-country route at a calm, kid-friendly pace so families can watch each country light up, pause or switch to brisk speed, scrub the 24-hour Christmas Eve slider, or jump straight to countries like Kiribati, Australia, Japan, United Kingdom, Brazil, United States and Samoa.
+Click the See Santa's Planned Route button right above the world map at any time of year. Santa smoothly flies country by country along the full 256-country route at a calm, kid-friendly pace so families can watch each country light up, pause or switch to brisk speed, scrub the 24-hour Christmas Eve slider, or jump straight to countries like Kiribati, Australia, Japan, United Kingdom, Brazil, United States and Samoa.
 
 ### Is the Santa AI Tracker free and safe for children?
 

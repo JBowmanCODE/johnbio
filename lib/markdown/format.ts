@@ -222,7 +222,7 @@ export const STATIC_ROUTE_REGISTRY: Readonly<Record<string, RouteMeta>> = (() =>
       path: '/santa-tracker',
       title: 'Santa AI Tracker - Live Map & Snowman Game',
       summary:
-        'Interactive Christmas Eve Santa tracker for kids and families with a 126-country global timezone sleigh radar, live Planned Route preview and 24-hour Christmas Eve time-travel simulator, live North Pole mission control (presents counter, elves shift tracker, Mrs Claus updates, Nice List checker and Elf Name generator with downloadable PNG certificate), Feed-a-Carrot reindeer stable, custom festive soundboard, and a canvas snowman building game with downloadable PNG postcards.',
+        'Interactive Christmas Eve Santa tracker for kids and families with a 256-country global timezone sleigh radar covering every country and territory on the world map, live Planned Route preview and 24-hour Christmas Eve time-travel simulator, live North Pole mission control (presents counter, elves shift tracker, Mrs Claus updates, Nice List checker and Elf Name generator with downloadable PNG certificate), Feed-a-Carrot reindeer stable, custom festive soundboard, and a canvas snowman building game with downloadable PNG postcards.',
       category: 'ai-tool',
     },
     {
