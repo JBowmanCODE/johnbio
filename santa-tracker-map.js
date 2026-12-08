@@ -129,6 +129,44 @@
     return stop.country || stop.id || 'North Pole';
   }
 
+  function getFlagImgHtml(iso, stop) {
+    if (stop && isNorthPoleStop(stop)) {
+      return '<span style="display:inline-block;flex-shrink:0;margin-right:6px;vertical-align:-1px;" aria-hidden="true">❄️</span>';
+    }
+    if (!iso) return '';
+    let code = String(iso).trim().toLowerCase();
+    if (code === 'uk') {
+      code = 'gb';
+    } else if (code === 'um' || code.startsWith('um-')) {
+      code = 'us';
+    }
+    if (!/^[a-z]{2}(-[a-z]{2,3})?$/.test(code)) return '';
+    return `<img src="https://flagcdn.com/w40/${code}.png" srcset="https://flagcdn.com/w80/${code}.png 2x" width="22" height="15" alt="" style="display:inline-block;flex-shrink:0;width:22px;height:15px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(255,255,255,0.22);" onerror="this.style.display='none'">`;
+  }
+
+  function buildCountryTooltipHtml(iso, countryName, statusLine, greeting, stop) {
+    const flagHtml = getFlagImgHtml(iso, stop);
+    const titleHtml = `<div style="display:flex;align-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12.5px;color:#fbbf24;line-height:1.3;">${flagHtml}<span>${escapeHtml(countryName)}</span></div>`;
+    const statusHtml = statusLine
+      ? `<div style="margin-top:2px;font-size:11.5px;color:#00eefc;line-height:1.35;">${escapeHtml(statusLine)}</div>`
+      : '';
+    const greetingHtml = greeting
+      ? `<div style="margin-top:2px;font-size:11.5px;color:#b8bdd4;line-height:1.35;">“${escapeHtml(greeting)}”</div>`
+      : '';
+    return `<div style="font-family:'Manrope',sans-serif;color:#f8f5fd;max-width:235px;white-space:normal;padding:1px 2px;">${titleHtml}${statusHtml}${greetingHtml}</div>`;
+  }
+
+  function buildSantaTooltipHtml(state) {
+    const cur = state?.currentStop || null;
+    const next = state?.nextStop || null;
+    const curFlag = cur ? getFlagImgHtml(cur.iso, cur) : '<span style="display:inline-block;flex-shrink:0;margin-right:6px;" aria-hidden="true">❄️</span>';
+    const curName = cur ? getStopCountryLabel(cur) : 'North Pole Skies';
+    const nextRow = next
+      ? `<div style="display:flex;align-items:center;margin-top:3px;font-size:11.5px;color:#00eefc;"><span style="color:#b8bdd4;margin-right:5px;flex-shrink:0;">Next:</span>${getFlagImgHtml(next.iso, next)}<span>${escapeHtml(getStopCountryLabel(next))}</span></div>`
+      : '';
+    return `<div style="font-family:'Manrope',sans-serif;color:#f8f5fd;max-width:240px;white-space:normal;padding:1px 2px;"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12.5px;color:#fbbf24;margin-bottom:3px;">Santa’s Sleigh</div><div style="display:flex;align-items:center;font-size:12px;color:#f8f5fd;">${curFlag}<span>${escapeHtml(curName)}</span></div>${nextRow}</div>`;
+  }
+
   function clampLat(lat, maxAbs = 84) {
     const n = Number(lat);
     if (!Number.isFinite(n)) return 0;
@@ -1100,7 +1138,7 @@
     polygonSeries.set('tooltip', countryTooltip);
 
     polygonSeries.mapPolygons.template.setAll({
-      tooltipText: '{name}',
+      tooltipHTML: '{name}',
       interactive: true,
       cursorOverStyle: 'pointer',
       fill: am5.color(COLORS.upcomingFill),
@@ -1108,9 +1146,9 @@
       strokeWidth: 0.6,
     });
 
-    polygonSeries.mapPolygons.template.adapters.add('tooltipText', (text, target) => {
+    polygonSeries.mapPolygons.template.adapters.add('tooltipHTML', (html, target) => {
       const ctx = target.dataItem?.dataContext;
-      if (!ctx) return text;
+      if (!ctx) return html;
       const iso = normaliseIso(ctx.id);
       const curIso = getCurrentIso(currentState);
       const visitedSet = getVisitedIsoSet(currentState);
@@ -1120,15 +1158,13 @@
 
       let statusLine = isHome ? 'Your Country · Santa is approaching!' : 'Upcoming country';
       if (iso && iso === curIso) {
-        statusLine = isHome ? 'Your Country · Santa is here right now!' : 'Santa is visiting right now!';
+        statusLine = isHome ? 'Your Country · Delivering Now!' : 'Delivering Now!';
       } else if (iso && visitedSet.has(iso)) {
         statusLine = isHome ? 'Your Country · Visited by Santa!' : 'Visited by Santa';
       }
 
-      const flagPrefix = matchedStop?.flag ? `${matchedStop.flag} ` : '';
-      const countryName = matchedStop?.country || ctx.name;
-      const greetingLine = matchedStop?.greeting ? `\n[#b8bdd4]“${matchedStop.greeting}”[/]` : '';
-      return `[bold #fbbf24]${flagPrefix}${countryName}[/]\n[#00eefc]${statusLine}[/]${greetingLine}`;
+      const countryName = matchedStop?.country || ctx.name || iso;
+      return buildCountryTooltipHtml(iso, countryName, statusLine, matchedStop?.greeting || '', matchedStop);
     });
 
     polygonSeries.mapPolygons.template.states.create('hover', {
@@ -1248,7 +1284,7 @@
         cursorOverStyle: 'pointer',
         interactive: true,
         interactiveChildren: false,
-        tooltipText: `[bold #fbbf24]${ctx.flag ? ctx.flag + ' ' : ''}${ctx.country || ''}[/]\n[#00eefc]“${ctx.greeting || 'Merry Christmas!'}”[/]`,
+        tooltipHTML: buildCountryTooltipHtml(ctx.iso, ctx.country || '', 'Upcoming country', ctx.greeting || 'Merry Christmas!', ctx),
       });
 
       // Balanced hit area so ~90 country pins stay easy to tap without overlapping
@@ -1316,7 +1352,7 @@
         cursorOverStyle: 'pointer',
         interactive: true,
         interactiveChildren: false,
-        tooltipText: '[bold #fbbf24]Santa’s Sleigh[/]\nTracking live across the globe',
+        tooltipHTML: buildSantaTooltipHtml(currentState),
       });
       santaBadgeContainer = container;
 
@@ -1584,10 +1620,20 @@
 
       stopBulletMap.forEach((refs, id) => {
         const isHome = Boolean(visitorIso && refs.iso === visitorIso);
-        const homeNote = isHome ? '\n[#38bdf8]Your Country[/]' : '';
+        const isCurrent = id === curId;
+        const isVisited = visitedStopIds.has(id);
+        let statusLine = isHome ? 'Your Country · Santa is approaching!' : 'Upcoming country';
+        if (isCurrent) {
+          statusLine = isHome ? 'Your Country · Delivering Now!' : 'Delivering Now!';
+        } else if (isVisited) {
+          statusLine = isHome ? 'Your Country · Visited by Santa!' : 'Visited by Santa';
+        }
         refs.container.set(
-          'tooltipText',
-          `[bold #fbbf24]${refs.flag ? refs.flag + ' ' : ''}${refs.country || ''}[/]\n[#00eefc]“${refs.greeting || 'Merry Christmas!'}”[/]${homeNote}`
+          'tooltipHTML',
+          buildCountryTooltipHtml(refs.iso, refs.country || '', statusLine, refs.greeting || 'Merry Christmas!', {
+            id,
+            country: refs.country,
+          })
         );
 
         if (id === curId) {
@@ -1730,11 +1776,7 @@
       }
 
       if (santaBadgeContainer) {
-        const cur = state?.currentStop;
-        const next = state?.nextStop;
-        const here = cur ? `${cur.flag ? cur.flag + ' ' : ''}${getStopCountryLabel(cur)}` : 'North Pole Skies';
-        const heading = next ? `\nNext: [#00eefc]${next.flag ? next.flag + ' ' : ''}${getStopCountryLabel(next)}[/]` : '';
-        santaBadgeContainer.set('tooltipText', `[bold #fbbf24]Santa’s Sleigh[/]\n${here}${heading}`);
+        santaBadgeContainer.set('tooltipHTML', buildSantaTooltipHtml(state));
       }
     }
 
@@ -2140,7 +2182,8 @@
         const visitorIso = getVisitorIso(currentState);
         const isHome = Boolean(visitorIso && normaliseIso(s.iso, s) === visitorIso);
         const homeTag = isHome ? '<span class="st-map-tt-home">Your Country</span>' : '';
-        tooltipEl.innerHTML = `<strong>${escapeHtml((s.flag ? s.flag + ' ' : '') + getStopCountryLabel(s))}</strong><em>“${escapeHtml(s.greeting || 'Merry Christmas!')}”</em>${homeTag}`;
+        const flagHtml = getFlagImgHtml(s.iso, s);
+        tooltipEl.innerHTML = `<strong style="display:flex;align-items:center;">${flagHtml}<span>${escapeHtml(getStopCountryLabel(s))}</span></strong><em>“${escapeHtml(s.greeting || 'Merry Christmas!')}”</em>${homeTag}`;
         tooltipEl.style.left = `${Math.max(90, Math.min(width - 90, hit.x))}px`;
         tooltipEl.style.top = `${Math.max(54, hit.y)}px`;
         tooltipEl.classList.add('is-visible');

@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/header.css?v=8">
   <link rel="stylesheet" href="/footer.css?v=5">
-  <link rel="stylesheet" href="/santa-tracker.css?v=5">
+  <link rel="stylesheet" href="/santa-tracker.css?v=9">
 
   <!-- SEO -->
   <meta name="description" content="Track Santa live across 256 countries on a world map, preview the planned route, check the Nice List, feed reindeer and build a snowman for free.">
@@ -128,8 +128,8 @@
       },
       {
         "@type": "Question",
-        "name": "Does the Snowman Building Game work on phones and tablets?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The snowman canvas supports both mouse and touch input. Kids can tap accessories to equip them, drag hats, noses, scarves and props directly on the snowman to adjust their position, tap the sky to drop snowballs and shake the snow globe to make the snowman dance." }
+        "name": "Do the Snowman, Present Wrapping, Pin the Tail and Elf on the Shelf games work on phones and tablets?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. All four festive games work with both mouse and touch input. Kids can build and dress a snowman, race to wrap presents with matching paper and bows for the elves, close their eyes to pin Rudolph's fluffy tail, and steer the Elf on the Shelf left and right to dodge falling Christmas items." }
       },
       {
         "@type": "Question",
@@ -157,7 +157,7 @@
       </div>
 
       <h1 class="st-title">SANTA <span class="st-gradient">AI TRACKER</span></h1>
-      <p class="st-desc">Follow Father Christmas across 256 countries on a smooth proximity radar, preview Santa's planned route, feed all nine reindeer, print an Official Nice List certificate and build your own snowman postcard.</p>
+      <p class="st-desc">Follow Father Christmas across 256 countries on a smooth proximity radar, preview Santa's planned route, feed all nine reindeer, print an Official Nice List certificate and play four festive games: Snowman Builder, Wrap Presents, Pin the Tail on the Reindeer and Elf on the Shelf.</p>
 
       <!-- "Where's Santa?" Official Song Player -->
       <div class="st-song-player" id="st-song-player" aria-label="Where's Santa official song player">
@@ -256,6 +256,9 @@
         <a href="#mission-control" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span>Mission Control</a>
         <a href="#reindeer-stable" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">pets</span>Feed Reindeer</a>
         <a href="#snowman-studio" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">toys</span>Snowman Game</a>
+        <a href="#wrap-game" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">redeem</span>Wrap Presents</a>
+        <a href="#tail-game" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">push_pin</span>Pin the Tail</a>
+        <a href="#elf-shelf-game" class="st-quick-link"><span class="material-symbols-outlined" aria-hidden="true">directions_run</span>Elf on the Shelf</a>
       </nav>
     </section>
 
@@ -432,32 +435,35 @@
             <div class="st-mc-icon st-mc-icon--crimson">
               <span class="material-symbols-outlined" aria-hidden="true">redeem</span>
             </div>
-            <div>
-              <h3 id="st-presents-heading">Presents Wrapped &amp; Loaded</h3>
-              <p class="st-mc-sub" id="st-presents-sub">Sleigh cargo bay loading at the North Pole</p>
+            <div class="st-mc-head-text">
+              <div class="st-mc-title-row">
+                <h3 id="st-presents-heading">Presents Made by Elves</h3>
+                <span class="st-pill-tag st-pill-tag--gold" id="st-presents-paused-badge" hidden>PAUSED - SLEIGH DEPARTED</span>
+              </div>
+              <p class="st-mc-sub" id="st-presents-sub">North Pole toy workshop building gifts for 256 countries</p>
             </div>
           </div>
 
-          <div class="st-odometer" id="st-presents-count" aria-live="off">2,148,920,410</div>
+          <div class="st-odometer" id="st-presents-count" aria-live="off">1,680,000,000</div>
 
           <div class="st-progress-wrap">
             <div class="st-progress-meta">
-              <span id="st-presents-pct">89.5% of Christmas target</span>
-              <span id="st-presents-rate">+428 / sec</span>
+              <span id="st-presents-pct">70.0% of 2.4B target</span>
+              <span id="st-presents-rate">+605 / sec</span>
             </div>
-            <div class="st-progress-track" role="progressbar" aria-label="Present delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89" id="st-presents-track">
-              <div class="st-progress-fill st-progress-fill--crimson" id="st-presents-bar" style="width: 89.5%"></div>
+            <div class="st-progress-track" role="progressbar" aria-label="Presents made progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" id="st-presents-track">
+              <div class="st-progress-fill st-progress-fill--crimson" id="st-presents-bar" style="width: 70%"></div>
             </div>
           </div>
 
           <div class="st-mc-stats-row">
-            <div class="st-mini-stat">
-              <span>Top Toy Request</span>
-              <strong id="st-top-toy">Lego &amp; Robot Pets</strong>
+            <div class="st-mini-stat st-mini-stat--delivered">
+              <span>Delivered by Santa</span>
+              <strong id="st-delivered-count">0</strong>
             </div>
             <div class="st-mini-stat">
               <span>Wrapping Paper Used</span>
-              <strong id="st-paper-used">482,910 km</strong>
+              <strong id="st-paper-used">369,600 km</strong>
             </div>
           </div>
         </article>
@@ -477,12 +483,12 @@
           <div class="st-split-numbers">
             <div>
               <span class="st-split-dot st-dot-emerald" aria-hidden="true"></span>
-              <span class="st-split-label">On Duty</span>
+              <span class="st-split-label" id="st-elves-working-label">On Duty</span>
               <strong class="st-split-val" id="st-elves-working-count">88,750</strong>
             </div>
             <div class="st-split-right">
               <span class="st-split-dot st-dot-cyan" aria-hidden="true"></span>
-              <span class="st-split-label">Cocoa &amp; Sleep</span>
+              <span class="st-split-label" id="st-elves-sleeping-label">Cocoa &amp; Sleep</span>
               <strong class="st-split-val" id="st-elves-sleeping-count">36,250</strong>
             </div>
           </div>
@@ -493,11 +499,11 @@
           </div>
 
           <ul class="st-dept-list" id="st-elf-depts" aria-label="Elf workshop departments">
-            <li><span>Toy Assembly</span><strong id="st-dept-toys">34,200</strong></li>
-            <li><span>Gift Wrapping</span><strong id="st-dept-wrap">24,800</strong></li>
-            <li><span>Reindeer Care</span><strong id="st-dept-reindeer">12,650</strong></li>
-            <li><span>Sleigh Tech</span><strong id="st-dept-sleigh">17,100</strong></li>
-            <li><span>Cocoa &amp; Sleep</span><strong id="st-dept-sleep">36,250</strong></li>
+            <li><span id="st-dept-toys-lbl">Toy Assembly</span><strong id="st-dept-toys">34,200</strong></li>
+            <li><span id="st-dept-wrap-lbl">Gift Wrapping</span><strong id="st-dept-wrap">24,800</strong></li>
+            <li><span id="st-dept-reindeer-lbl">Reindeer Care</span><strong id="st-dept-reindeer">12,650</strong></li>
+            <li><span id="st-dept-sleigh-lbl">Sleigh Tech</span><strong id="st-dept-sleigh">17,100</strong></li>
+            <li><span id="st-dept-sleep-lbl">Cocoa &amp; Sleep</span><strong id="st-dept-sleep">36,250</strong></li>
           </ul>
         </article>
 
@@ -655,6 +661,45 @@
       <div id="st-snowman-studio"></div>
     </section>
 
+    <!-- Section 5: Help the Elves Wrap Presents -->
+    <section class="st-section st-card st-studio-mount-card" id="wrap-game" aria-labelledby="st-wrap-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">North Pole Workshop Game</p>
+          <h2 id="st-wrap-heading">Help the Elves Wrap Presents</h2>
+        </div>
+        <span class="st-pill-tag st-pill-tag--crimson">60s Rush or Free-Play</span>
+      </div>
+      <p class="st-section-intro">Match each toy's requested wrapping paper and ribbon bow on the North Pole bench, stamp the official delivery tag and send presents flying straight into Santa's sleigh to build your elf combo streak.</p>
+      <div id="st-wrap-game"></div>
+    </section>
+
+    <!-- Section 6: Pin the Tail on the Reindeer -->
+    <section class="st-section st-card st-studio-mount-card" id="tail-game" aria-labelledby="st-tail-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">Close Your Eyes Party Game</p>
+          <h2 id="st-tail-heading">Pin the Tail on the Reindeer</h2>
+        </div>
+        <span class="st-pill-tag st-pill-tag--gold">No Peeking!</span>
+      </div>
+      <p class="st-section-intro">Memorise the spot, close your eyes with no peeking, and tap to pin Rudolph's fluffy tail! Play solo behind the starry blindfold curtain or pass the screen around in Party Mode to see who lands the closest pin.</p>
+      <div id="st-tail-game"></div>
+    </section>
+
+    <!-- Section 7: Elf on the Shelf -->
+    <section class="st-section st-card st-studio-mount-card" id="elf-shelf-game" aria-labelledby="st-elf-shelf-heading">
+      <div class="st-section-header">
+        <div>
+          <p class="st-kicker">North Pole Arcade Game</p>
+          <h2 id="st-elf-shelf-heading">Elf on the Shelf</h2>
+        </div>
+        <span class="st-pill-tag st-pill-tag--emerald">Stay on the Shelf!</span>
+      </div>
+      <p class="st-section-intro">Move the elf left and right along the mantelpiece to dodge falling presents, snowballs, baubles and candy canes. Stay on the shelf as long as you can!</p>
+      <div id="st-elf-shelf-game"></div>
+    </section>
+
   </main>
 
   <div id="share-bar-placeholder"></div>
@@ -671,7 +716,7 @@
 
       <div class="tool-info-body">
         <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">One Festive Hub for Christmas Eve Tracking and Family Fun</h2>
-        <p>Santa AI Tracker brings a 256-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and a canvas snowman game together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.</p>
+        <p>Santa AI Tracker brings a 256-country proximity sleigh map, North Pole mission counters, a Nice List certificate maker, a reindeer feeding barn and four festive browser games (Snowman Builder, Help the Elves Wrap Presents, Pin the Tail on the Reindeer and Elf on the Shelf) together on one fast page. Every tool works on phones, tablets and laptops without sign-ups, pop-ups or app installs.</p>
         <p>Across 24 December and 25 December, the radar runs in live delivery mode from Kiribati across Oceania, Asia, Africa, Europe, the United Kingdom, the Americas and American Samoa, with a built-in midnight guard so your country is never marked visited before local midnight and always finishes before 5:00 AM. On any other day of the year, tap See Santa's Planned Route to watch the full flight country by country.</p>
       </div>
 
@@ -701,8 +746,8 @@
                 <dd>Yes. Enter a child's first name and birth month in the Nice List card to generate a custom Official Nice List Certificate PNG, and use the Save Snowman Postcard button in the Snowman Building Game to download a high-resolution festive postcard PNG for printing or sharing with family.</dd>
               </div>
               <div class="faq-item">
-                <dt>Does the Snowman Building Game work on phones and tablets?</dt>
-                <dd>Yes. The snowman canvas supports both mouse and touch input. Kids can tap accessories to equip them, drag hats, noses, scarves and props directly on the snowman to adjust their position, tap the sky to drop snowballs and shake the snow globe to make the snowman dance.</dd>
+                <dt>Do the Snowman, Present Wrapping, Pin the Tail and Elf on the Shelf games work on phones and tablets?</dt>
+                <dd>Yes. All four festive games work with both mouse and touch input. Kids can build and dress a snowman, race to wrap presents with matching paper and bows for the elves, close their eyes to pin Rudolph's fluffy tail, and steer the Elf on the Shelf left and right to dodge falling Christmas items.</dd>
               </div>
               <div class="faq-item">
                 <dt>Can I turn off the falling snow and sound effects?</dt>
@@ -724,6 +769,7 @@
               <li><strong>Explore North Pole Mission Control.</strong> Live counters track presents wrapped or delivered, elf shift splits across five workshop departments, Mrs Claus's hourly schedule and a Nice List verification card that renders a printable PNG certificate on an offscreen HTML5 canvas.</li>
               <li><strong>Keep all nine reindeer fuelled.</strong> Pick Crunchy Carrots, Magic Oats or Warm Mince Pies in the Reindeer Stable and click any reindeer to boost their Flight Energy bar with sparkle effects and Web Audio crunch sounds.</li>
               <li><strong>Build and save a snowman postcard.</strong> Customise a three-tier snowman across four winter scenes, drag props into place, tap Shake Snow Globe to make it dance and download a high-resolution PNG postcard.</li>
+              <li><strong>Play the workshop, party and arcade games.</strong> Help the elves wrap matching toys in 60-second Rush or Free-Play mode, take turns in Pin the Tail on the Reindeer behind the blindfold curtain, and steer the Elf on the Shelf to dodge falling Christmas items for as long as you can.</li>
             </ol>
           </div>
         </details>
@@ -797,9 +843,10 @@
   <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
 
   <script src="/scripts.js?v=13" defer></script>
-  <script src="/santa-tracker.js?v=7" defer></script>
-  <script src="/santa-tracker-map.js?v=2" defer></script>
+  <script src="/santa-tracker.js?v=9" defer></script>
+  <script src="/santa-tracker-map.js?v=3" defer></script>
   <script src="/santa-tracker-snowman.js?v=1" defer></script>
+  <script src="/santa-tracker-games.js?v=1" defer></script>
   <script>
     const btt = document.getElementById('back-to-top');
     window.addEventListener('scroll', () => {

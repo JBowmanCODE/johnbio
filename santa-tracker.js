@@ -6,12 +6,47 @@
 (function () {
   'use strict';
 
-  /* ── Helper: ISO-2 to Flag Emoji ───────────────────────────────────────── */
+  /* ── Helper: ISO-2 to Flag Emoji & Real Flag Image (flagcdn.com) ───────── */
   function isoToFlag(iso) {
     if (!iso || iso.length < 2) return '\u2744\uFE0F';
     const up = iso.slice(0, 2).toUpperCase();
     if (!/^[A-Z]{2}$/.test(up)) return '\u2744\uFE0F';
     return String.fromCodePoint(up.charCodeAt(0) + 127397, up.charCodeAt(1) + 127397);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function normalizeFlagCode(iso) {
+    if (!iso) return '';
+    const raw = String(iso).toUpperCase().trim();
+    if (raw === 'UK') return 'gb';
+    if (raw.indexOf('UM-') === 0) return 'us';
+    if (raw === 'GO' || raw === 'JU') return 'fr';
+    if (/^[A-Z]{2}$/.test(raw)) return raw.toLowerCase();
+    return '';
+  }
+
+  function renderFlagImg(iso, countryName, sizeClass) {
+    const code = normalizeFlagCode(iso);
+    if (!code) {
+      return '<span class="st-flag-snowflake" aria-hidden="true">\u2744\uFE0F</span>';
+    }
+    const cls = 'st-flag-img' + (sizeClass ? ' ' + sizeClass : '');
+    return '<img class="' + cls + '" src="https://flagcdn.com/w40/' + code + '.png" srcset="https://flagcdn.com/w80/' + code + '.png 2x" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
+  }
+
+  function setFlagSlot(el, iso, countryName, sizeClass) {
+    if (!el) return;
+    const key = normalizeFlagCode(iso) || 'north-pole';
+    if (el.dataset.flagKey === key) return;
+    el.dataset.flagKey = key;
+    el.innerHTML = renderFlagImg(iso, countryName, sizeClass);
   }
 
   /* ── Comprehensive 126-Country + North Pole Serpentine Proximity Route ────
@@ -414,7 +449,8 @@
   ];
 
   /* ── Mutable Runtime State ─────────────────────────────────────────────── */
-  let testDateOverride = null;
+  const TOTAL_PRESENTS_TARGET = 2400000000;
+  let testDateOffsetMs = null;
   let simMode = false;
   let simHour = 10.20; // hours since Dec 24 00:00 UTC (10.20 .. 36.00)
   let routePreviewActive = false;
@@ -436,7 +472,32 @@
 
   /* ── Clock & Visitor Country Detection ─────────────────────────────────── */
   function getNow() {
-    return testDateOverride ? new Date(testDateOverride.getTime()) : new Date();
+    return testDateOffsetMs !== null ? new Date(Date.now() + testDateOffsetMs) : new Date();
+  }
+
+  function computePreFlightPresentsMade(nowMs, year) {
+    const dec1 = Date.UTC(year, 11, 1, 0, 0, 0);
+    const takeoff = Date.UTC(year, 11, 24, 9, 50, 0);
+    const spanSec = (takeoff - dec1) / 1000;
+
+    if (nowMs >= takeoff) {
+      return { made: TOTAL_PRESENTS_TARGET, rate: 0 };
+    }
+
+    if (nowMs >= dec1) {
+      const u = Math.max(0, Math.min(1, (nowMs - dec1) / (takeoff - dec1)));
+      // Smoothly climbs from 1.2B on Dec 1 (~1.68B on Dec 8 at +600+/sec) to exact 2.4B at Dec 24 takeoff
+      const p = Math.pow(u, 0.80);
+      const made = Math.min(TOTAL_PRESENTS_TARGET, Math.floor(1200000000 + 1200000000 * p));
+      const rate = Math.round((1200000000 * 0.80 * Math.pow(Math.max(0.015, u), -0.20)) / spanSec);
+      return { made: made, rate: Math.max(600, Math.min(1400, rate)) };
+    }
+
+    // Earlier in the year (Jan-Nov): steady year-round workshop ramp up to 1.2B by Dec 1
+    const jan1 = Date.UTC(year, 0, 1, 0, 0, 0);
+    const yearFrac = Math.max(0, Math.min(1, (nowMs - jan1) / (dec1 - jan1)));
+    const made = Math.floor(550000000 + yearFrac * 650000000);
+    return { made: made, rate: 620 };
   }
 
   function detectVisitorLocation(now) {
@@ -821,13 +882,16 @@
     let visitedIsos = [];
     let visitedStopIds = [];
     let activeHour = 10.20;
-    let presents = 0;
+    let presentsMade = TOTAL_PRESENTS_TARGET;
+    let presentsMadeRate = 0;
+    let presentsDelivered = 0;
+    let sleighDeparted = false;
     let mincePies = 0;
     let carrots = 0;
     let midnightGuardActive = false;
 
     if (routePreviewActive) {
-      // Smooth country-by-country planned route tour (~1.4s/country Calm, ~0.55s/country Brisk)
+      // Smooth country-by-country planned route tour (~0.95s/country Calm, ~0.35s/country Brisk)
       const maxIdx = STOPS.length - 1;
       const clampedCursor = Math.max(0, Math.min(maxIdx, previewCursor));
       const curIdx = Math.floor(clampedCursor);
@@ -853,8 +917,11 @@
         }
       }
 
-      const frac = Math.max(0, Math.min(1, (activeHour - 10.2) / (36.0 - 10.2)));
-      presents = Math.floor(frac * 2400000000);
+      const frac = Math.max(0, Math.min(1, (activeHour - STOPS[0].eveHour) / (36.0 - STOPS[0].eveHour)));
+      sleighDeparted = true;
+      presentsMade = TOTAL_PRESENTS_TARGET;
+      presentsMadeRate = 0;
+      presentsDelivered = Math.floor(frac * TOTAL_PRESENTS_TARGET);
       mincePies = Math.floor(frac * 18500000);
       carrots = Math.floor(frac * 42300000) + snacksFed;
     } else if (simMode || isLiveEve) {
@@ -872,7 +939,6 @@
           const eastStop = STOPS[eastIdx];
           const maxSafeHour = vStop.eveHour - 0.04;
           if (activeHour >= maxSafeHour) {
-            // Smoothly creep toward visitor's country across the final hour before midnight without crossing it
             const preApproachStart = eastStop.eveHour;
             const approachProgress = Math.max(0, Math.min(0.92, (localHour - 22) / 2));
             activeHour = Math.min(maxSafeHour, preApproachStart + (vStop.eveHour - preApproachStart) * Math.max(0.15, approachProgress));
@@ -888,7 +954,7 @@
       }
 
       if (!simMode && activeHour < STOPS[0].eveHour) {
-        // Early Dec 24 (before 10:12 UTC Kiribati launch): staged at North Pole heading to Kiribati
+        // Early Dec 24 (before Kiribati launch): final workshop sprint up to 2.4B right before takeoff
         const northPole = STOPS[STOPS.length - 1];
         currentStop = northPole;
         prevStop = northPole;
@@ -898,7 +964,11 @@
         lng = interpolateLng(northPole.lng, STOPS[0].lng, progressBetween * 0.25);
         visitedStopIds = [];
         visitedIsos = [];
-        presents = Math.floor(2360000000 + Math.max(0, activeHour) * 3500000);
+        const pre = computePreFlightPresentsMade(nowMs, year);
+        sleighDeparted = pre.made >= TOTAL_PRESENTS_TARGET;
+        presentsMade = pre.made;
+        presentsMadeRate = pre.rate;
+        presentsDelivered = 0;
         mincePies = 1850 + Math.floor(Math.max(0, activeHour) * 120);
         carrots = 4200 + Math.floor(Math.max(0, activeHour) * 240) + snacksFed;
       } else {
@@ -935,8 +1005,11 @@
           }
         }
 
-        const frac = Math.max(0, Math.min(1, (activeHour - 10.2) / (36.0 - 10.2)));
-        presents = Math.floor(frac * 2400000000);
+        const frac = Math.max(0, Math.min(1, (activeHour - STOPS[0].eveHour) / (36.0 - STOPS[0].eveHour)));
+        sleighDeparted = true;
+        presentsMade = TOTAL_PRESENTS_TARGET;
+        presentsMadeRate = 0;
+        presentsDelivered = Math.floor(frac * TOTAL_PRESENTS_TARGET);
         mincePies = Math.floor(frac * 18500000);
         carrots = Math.floor(frac * 42300000) + snacksFed;
       }
@@ -965,14 +1038,11 @@
         }
       }
 
-      const dec1 = Date.UTC(year, 11, 1, 0, 0, 0);
-      const dec24Launch = Date.UTC(year, 11, 24, 10, 0, 0);
-      let prepFrac = (nowMs - dec1) / (dec24Launch - dec1);
-      if (prepFrac < 0 || prepFrac > 1) {
-        prepFrac = 0.72 + ((nowMs / 1000) % 86400) / 86400 * 0.16;
-      }
-      prepFrac = Math.max(0.18, Math.min(0.992, prepFrac));
-      presents = Math.floor(prepFrac * 2400000000);
+      const pre = computePreFlightPresentsMade(nowMs, year);
+      sleighDeparted = false;
+      presentsMade = pre.made;
+      presentsMadeRate = pre.rate;
+      presentsDelivered = 0;
       mincePies = 1420 + Math.floor(((nowMs / 1000) % 3600) * 0.4);
       carrots = 3850 + Math.floor(((nowMs / 1000) % 3600) * 0.9) + snacksFed;
     }
@@ -1003,8 +1073,12 @@
       visitorUtcOffset: visitor.utcOffset,
       visitorTimezone: visitor.tz,
       midnightGuardActive: midnightGuardActive,
+      sleighDeparted: sleighDeparted,
       stops: STOPS,
-      presents: presents,
+      presents: presentsMade,
+      presentsMade: presentsMade,
+      presentsMadeRate: presentsMadeRate,
+      presentsDelivered: presentsDelivered,
       telemetry: {
         speedMph: speedMph,
         mach: mach,
@@ -1061,40 +1135,44 @@
     if (!banner || !textEl) return;
 
     const country = state.visitorCountryName;
-    const flag = isoToFlag(state.visitorCountryIso);
+    const safeCountry = escapeHtml(country);
+    const flagHtml = renderFlagImg(state.visitorCountryIso, country, 'st-flag-img--xs');
     const localMonth = now.getMonth();
     const localDate = now.getDate();
     const localHour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
 
     banner.classList.remove('is-approaching', 'is-delivering', 'is-delivered', 'is-preview');
 
+    let nextHtml = '';
     if (state.routePreviewActive) {
       banner.classList.add('is-preview');
       const idx = getStopIndexById(state.currentStop.id) + 1;
-      textEl.textContent = 'Planned Route Preview (' + idx + ' of ' + STOPS.length + '): Watching Santa sweep smoothly country by country toward ' + flag + ' ' + country + ' and beyond.';
+      nextHtml = 'Planned Route Preview (' + idx + ' of ' + STOPS.length + '): Watching Santa sweep smoothly country by country toward ' + flagHtml + safeCountry + ' and beyond.';
       if (etaEl) etaEl.textContent = routePreviewPaused ? 'Paused' : (routePreviewSpeed === 'calm' ? 'Calm pace' : 'Brisk pace');
-      return;
-    }
-
-    if (localMonth === 11 && localDate === 24) {
+    } else if (localMonth === 11 && localDate === 24) {
       banner.classList.add('is-approaching');
       const minsToMidnight = Math.max(1, Math.round((24 - localHour) * 60));
       const hrsLeft = Math.floor(minsToMidnight / 60);
       const minsLeft = minsToMidnight % 60;
-      textEl.textContent = 'Santa hasn\'t reached ' + flag + ' ' + country + ' yet - steadily approaching! All presents arrive after midnight and before 5:00 AM your time.';
+      nextHtml = 'Santa hasn\'t reached ' + flagHtml + safeCountry + ' yet - steadily approaching! All presents arrive after midnight and before 5:00 AM your time.';
       if (etaEl) etaEl.textContent = 'After midnight in ' + (hrsLeft > 0 ? hrsLeft + 'h ' : '') + pad2(minsLeft) + 'm';
     } else if (localMonth === 11 && localDate === 25 && localHour < 5.0) {
       banner.classList.add('is-delivering');
       const minsTo5am = Math.max(1, Math.round((5 - localHour) * 60));
-      textEl.textContent = 'Santa is sweeping through ' + flag + ' ' + country + ' right now - all deliveries finish before 5:00 AM!';
+      nextHtml = 'Santa is sweeping through ' + flagHtml + safeCountry + ' right now - all deliveries finish before 5:00 AM!';
       if (etaEl) etaEl.textContent = 'Finishes before 05:00 (' + minsTo5am + 'm window left)';
     } else if (localMonth === 11 && localDate === 25 && localHour >= 5.0) {
       banner.classList.add('is-delivered');
-      textEl.textContent = 'Happy Christmas! Santa visited ' + flag + ' ' + country + ' overnight - all presents delivered before 5:00 AM!';
+      nextHtml = 'Happy Christmas! Santa visited ' + flagHtml + safeCountry + ' overnight - all presents delivered before 5:00 AM!';
       if (etaEl) etaEl.textContent = 'Delivered before 05:00';
     } else {
-      textEl.textContent = 'Tracking live for ' + flag + ' ' + country + ' - Santa launches on 24 December and delivers to ' + country + ' after midnight and before 5:00 AM your time.';
+      nextHtml = 'Tracking live for ' + flagHtml + safeCountry + ' - Santa launches on 24 December and delivers to ' + safeCountry + ' after midnight and before 5:00 AM your time.';
       if (etaEl) etaEl.textContent = '256 countries planned';
+    }
+
+    if (textEl.dataset.lastHtml !== nextHtml) {
+      textEl.dataset.lastHtml = nextHtml;
+      textEl.innerHTML = nextHtml;
     }
   }
 
@@ -1131,11 +1209,16 @@
       if (e) e.textContent = txt;
     };
 
-    setEl('st-cur-flag', cur.flag);
+    setFlagSlot(document.getElementById('st-cur-flag'), cur.iso, cur.country, 'st-flag-img--lg');
     setEl('st-cur-country', cur.country);
     setEl('st-cur-greeting', cur.greeting);
     setEl('st-cur-local-time', getLocalTimeForOffset(now, cur.utcOffset));
-    setEl('st-next-stop', next.flag + ' ' + next.country);
+
+    const nextStopEl = document.getElementById('st-next-stop');
+    if (nextStopEl && nextStopEl.dataset.stopKey !== next.id) {
+      nextStopEl.dataset.stopKey = next.id;
+      nextStopEl.innerHTML = renderFlagImg(next.iso, next.country, 'st-flag-img--sm') + '<span class="st-ellipsis">' + escapeHtml(next.country) + '</span>';
+    }
 
     if (state.routePreviewActive) {
       setEl('st-next-eta', routePreviewPaused ? 'Paused' : (routePreviewSpeed === 'calm' ? '~1.0s' : '~0.4s'));
@@ -1187,7 +1270,7 @@
       if (e) e.textContent = txt;
     };
 
-    setEl('st-insp-flag', stop.flag);
+    setFlagSlot(document.getElementById('st-insp-flag'), stop.iso, stop.country, 'st-flag-img--md');
     setEl('st-insp-utc', formatUtcOffset(stop.utcOffset) + ' \u00B7 ' + formatLocalDeliveryWindow(stop));
     setEl('st-insp-title', stop.country);
     setEl('st-insp-greeting', stop.greeting);
@@ -1216,52 +1299,99 @@
       if (e) e.textContent = txt;
     };
 
-    // 1. Presents Odometer
-    const totalTarget = 2400000000;
-    const pct = Math.min(100, (state.presents / totalTarget) * 100);
-    setEl('st-presents-heading', (state.simMode || state.isLiveEve) ? 'Presents Delivered Tonight' : 'Presents Wrapped & Loaded');
-    setEl('st-presents-sub', (state.simMode || state.isLiveEve) ? 'Live chimney drop odometer across 256 countries' : 'Sleigh cargo bay loading at the North Pole');
-    setEl('st-presents-count', formatInt(state.presents));
-    setEl('st-presents-pct', pct.toFixed(1) + '% of 2.4B Christmas target');
-    const rate = (state.simMode || state.isLiveEve) ? Math.round(24800 + Math.sin(now.getTime() / 1300) * 1800) : Math.round(410 + Math.sin(now.getTime() / 1600) * 45);
-    setEl('st-presents-rate', '+' + formatInt(rate) + ' / sec');
+    // 1. Presents Made by Elves (pauses at 2.4B when sleigh departs) + Delivered by Santa
+    const made = state.presentsMade;
+    const delivered = state.presentsDelivered;
+    const departed = Boolean(state.sleighDeparted);
+    const pct = Math.min(100, (made / TOTAL_PRESENTS_TARGET) * 100);
+
+    setEl('st-presents-heading', 'Presents Made by Elves');
+    setEl('st-presents-sub', departed
+      ? 'All 2.4B gifts loaded - elves stopped making presents!'
+      : 'North Pole toy workshop building gifts for 256 countries');
+    setEl('st-presents-count', formatInt(made));
+    setEl('st-presents-pct', pct.toFixed(1) + '% of 2.4B target');
+
+    const pausedBadge = document.getElementById('st-presents-paused-badge');
+    if (pausedBadge) pausedBadge.hidden = !departed;
+
+    const rateEl = document.getElementById('st-presents-rate');
+    if (rateEl) {
+      rateEl.classList.toggle('is-paused', departed);
+      rateEl.textContent = departed ? 'PAUSED (+0 / sec)' : ('+' + formatInt(state.presentsMadeRate) + ' / sec');
+    }
 
     const pBar = document.getElementById('st-presents-bar');
     const pTrack = document.getElementById('st-presents-track');
     if (pBar) pBar.style.width = pct.toFixed(1) + '%';
     if (pTrack) pTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
 
-    const toyIdx = Math.floor(now.getTime() / 12000) % TOP_TOYS.length;
-    setEl('st-top-toy', TOP_TOYS[toyIdx]);
-    setEl('st-paper-used', formatInt(state.presents * 0.00022) + ' km');
+    setEl('st-delivered-count', departed ? formatInt(delivered) : '0 (launches Dec 24)');
+    setEl('st-paper-used', formatInt(made * 0.00022) + ' km');
 
-    // 2. Elves Working vs Sleeping (shift-driven by UTC hour)
+    // 2. Elves Working vs Sleeping (switches to Flight Support & Cocoa once Santa departs)
     const utcHour = now.getUTCHours();
     const totalElves = 125000;
-    const shiftWave = (state.simMode || state.isLiveEve)
-      ? 0.88 + Math.sin((utcHour / 24) * Math.PI * 2) * 0.05
-      : 0.68 + Math.sin(((utcHour - 4) / 24) * Math.PI * 2) * 0.14;
-    const working = Math.round(totalElves * shiftWave);
-    const sleeping = totalElves - working;
-    const workPct = (working / totalElves) * 100;
-    const sleepPct = 100 - workPct;
+    if (departed) {
+      const supportElves = Math.round(totalElves * (0.28 + Math.sin((utcHour / 24) * Math.PI * 2) * 0.03));
+      const cocoaElves = totalElves - supportElves;
+      const workPct = (supportElves / totalElves) * 100;
+      const sleepPct = 100 - workPct;
 
-    setEl('st-elves-working-count', formatInt(working));
-    setEl('st-elves-sleeping-count', formatInt(sleeping));
-    const wBar = document.getElementById('st-elves-working-bar');
-    const sBar = document.getElementById('st-elves-sleeping-bar');
-    if (wBar) wBar.style.width = workPct.toFixed(1) + '%';
-    if (sBar) sBar.style.width = sleepPct.toFixed(1) + '%';
+      setEl('st-elves-shift-label', 'Toy-making wrapped up - elves on Flight Support & Cocoa!');
+      setEl('st-elves-working-label', 'Flight Support');
+      setEl('st-elves-sleeping-label', 'Well-Earned Cocoa');
+      setEl('st-elves-working-count', formatInt(supportElves));
+      setEl('st-elves-sleeping-count', formatInt(cocoaElves));
+      const wBar = document.getElementById('st-elves-working-bar');
+      const sBar = document.getElementById('st-elves-sleeping-bar');
+      if (wBar) wBar.style.width = workPct.toFixed(1) + '%';
+      if (sBar) sBar.style.width = sleepPct.toFixed(1) + '%';
 
-    const toys = Math.round(working * 0.39);
-    const wrap = Math.round(working * 0.28);
-    const deer = Math.round(working * 0.15);
-    const tech = working - toys - wrap - deer;
-    setEl('st-dept-toys', formatInt(toys));
-    setEl('st-dept-wrap', formatInt(wrap));
-    setEl('st-dept-reindeer', formatInt(deer));
-    setEl('st-dept-sleigh', formatInt(tech));
-    setEl('st-dept-sleep', formatInt(sleeping));
+      const tracking = Math.round(supportElves * 0.56);
+      const sleighSup = supportElves - tracking;
+      setEl('st-dept-toys-lbl', 'Toy Assembly (Done)');
+      setEl('st-dept-wrap-lbl', 'Gift Wrapping (Loaded)');
+      setEl('st-dept-reindeer-lbl', 'Flight Tracking');
+      setEl('st-dept-sleigh-lbl', 'Sleigh Support');
+      setEl('st-dept-sleep-lbl', 'Well-Earned Cocoa');
+      setEl('st-dept-toys', '0');
+      setEl('st-dept-wrap', '0');
+      setEl('st-dept-reindeer', formatInt(tracking));
+      setEl('st-dept-sleigh', formatInt(sleighSup));
+      setEl('st-dept-sleep', formatInt(cocoaElves));
+    } else {
+      const shiftWave = 0.68 + Math.sin(((utcHour - 4) / 24) * Math.PI * 2) * 0.14;
+      const working = Math.round(totalElves * shiftWave);
+      const sleeping = totalElves - working;
+      const workPct = (working / totalElves) * 100;
+      const sleepPct = 100 - workPct;
+
+      setEl('st-elves-shift-label', '125,000 North Pole elves on rotating shifts');
+      setEl('st-elves-working-label', 'On Duty');
+      setEl('st-elves-sleeping-label', 'Cocoa & Sleep');
+      setEl('st-elves-working-count', formatInt(working));
+      setEl('st-elves-sleeping-count', formatInt(sleeping));
+      const wBar = document.getElementById('st-elves-working-bar');
+      const sBar = document.getElementById('st-elves-sleeping-bar');
+      if (wBar) wBar.style.width = workPct.toFixed(1) + '%';
+      if (sBar) sBar.style.width = sleepPct.toFixed(1) + '%';
+
+      const toys = Math.round(working * 0.39);
+      const wrap = Math.round(working * 0.28);
+      const deer = Math.round(working * 0.15);
+      const tech = working - toys - wrap - deer;
+      setEl('st-dept-toys-lbl', 'Toy Assembly');
+      setEl('st-dept-wrap-lbl', 'Gift Wrapping');
+      setEl('st-dept-reindeer-lbl', 'Reindeer Care');
+      setEl('st-dept-sleigh-lbl', 'Sleigh Tech');
+      setEl('st-dept-sleep-lbl', 'Cocoa & Sleep');
+      setEl('st-dept-toys', formatInt(toys));
+      setEl('st-dept-wrap', formatInt(wrap));
+      setEl('st-dept-reindeer', formatInt(deer));
+      setEl('st-dept-sleigh', formatInt(tech));
+      setEl('st-dept-sleep', formatInt(sleeping));
+    }
 
     // 3. Mrs Claus Hourly Activity
     setEl('st-np-clock', pad2(now.getUTCHours()) + ':' + pad2(now.getUTCMinutes()) + ' UTC');
@@ -2501,11 +2631,11 @@
   /* ── Deterministic Testing Helper ──────────────────────────────────────── */
   function _setTestDate(isoStringOrNull) {
     if (!isoStringOrNull) {
-      testDateOverride = null;
+      testDateOffsetMs = null;
     } else {
       const parsed = new Date(isoStringOrNull);
       if (isNaN(parsed.getTime())) return null;
-      testDateOverride = parsed;
+      testDateOffsetMs = parsed.getTime() - Date.now();
     }
     simMode = false;
     routePreviewActive = false;
@@ -2532,6 +2662,7 @@
     returnToLive: returnToLive,
     showToast: showToast,
     formatInt: formatInt,
+    renderFlagImg: renderFlagImg,
     _setTestDate: _setTestDate
   };
 
