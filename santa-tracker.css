@@ -1,5 +1,5 @@
 /* ============================================================================
-   Santa AI Tracker - Live Map, Voice & Snowman Game
+   Santa AI Tracker - Live Map & Snowman Game
    Festive neon dark UI harmonised with JohnB.io (#0e0e13 base)
    ============================================================================ */
 
@@ -1458,12 +1458,11 @@
   100% { opacity: 0; transform: translateY(-28px) scale(1.15); }
 }
 
-/* ── Voice & Snowman Mount Sections ──────────────────────────────────────── */
+/* ── Snowman Mount Section ───────────────────────────────────────────────── */
 .st-studio-mount-card {
   border-color: rgba(251, 191, 36, 0.22);
 }
 
-#st-voice-studio,
 #st-snowman-studio {
   min-height: 120px;
 }

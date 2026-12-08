@@ -1,6 +1,6 @@
 /* ============================================================================
    Santa AI Tracker - Core Engine, Telemetry, Counters, SFX & Certificate Canvas
-   Exposes window.SantaTracker for santa-tracker-map.js, voice & snowman modules
+   Exposes window.SantaTracker for santa-tracker-map.js and santa-tracker-snowman.js
    ============================================================================ */
 (function () {
   'use strict';
