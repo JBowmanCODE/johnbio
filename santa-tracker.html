@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/header.css?v=8">
   <link rel="stylesheet" href="/footer.css?v=5">
-  <link rel="stylesheet" href="/santa-tracker.css?v=2">
+  <link rel="stylesheet" href="/santa-tracker.css?v=3">
 
   <!-- SEO -->
   <meta name="description" content="Track Santa live on a 36-stop world map, check the Official Nice List, feed all nine reindeer and build your own snowman postcard for free.">
@@ -134,7 +134,7 @@
       {
         "@type": "Question",
         "name": "Can I turn off the falling snow and sound effects?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard chimes, reindeer crunches and fireplace crackles only play when you click a button, and the page respects your device's reduced-motion setting automatically." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard clips, reindeer crunches and fireplace audio only play when you click a button, and the page respects your device's reduced-motion setting automatically." }
       }
     ]
   }
@@ -194,14 +194,14 @@
 
         <div class="st-soundboard" role="group" aria-label="Festive soundboard">
           <span class="st-soundboard-label">Soundboard:</span>
-          <button type="button" class="st-chip" data-sfx="bell">
+          <button type="button" class="st-chip" data-sfx="bell" aria-pressed="false">
             <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>Jingle Bells
           </button>
-          <button type="button" class="st-chip" data-sfx="whoosh">
+          <button type="button" class="st-chip" data-sfx="whoosh" aria-pressed="false">
             <span class="material-symbols-outlined" aria-hidden="true">air</span>Sleigh Whoosh
           </button>
-          <button type="button" class="st-chip" data-sfx="chime">
-            <span class="material-symbols-outlined" aria-hidden="true">celebration</span>Ho Ho Ho Chime
+          <button type="button" class="st-chip" data-sfx="hohoho" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">celebration</span>Ho Ho Ho!
           </button>
           <button type="button" class="st-chip" data-sfx="fireplace" id="st-fireplace-btn" aria-pressed="false">
             <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>Fireplace Crackle
@@ -649,7 +649,7 @@
               </div>
               <div class="faq-item">
                 <dt>Can I turn off the falling snow and sound effects?</dt>
-                <dd>Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard chimes, reindeer crunches and fireplace crackles only play when you click a button, and the page respects your device's reduced-motion setting automatically.</dd>
+                <dd>Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard clips, reindeer crunches and fireplace audio only play when you click a button, and the page respects your device's reduced-motion setting automatically.</dd>
               </div>
             </dl>
           </div>
@@ -680,7 +680,7 @@
               <li><strong>36 real global stops in timezone order.</strong> Every city includes its country flag, local Christmas greeting, UTC offset and festive fact, with clickable pins directly on the world radar map.</li>
               <li><strong>Works year-round with Time-Travel Simulator.</strong> Jump straight to Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop, or turn on Auto-Fly to watch the full 24-hour flight in fast-forward.</li>
               <li><strong>Privacy-first family design.</strong> Child names entered for the Nice List certificate or Snowman postcard stay locally in your browser and are never saved to a database.</li>
-              <li><strong>Zero external sound files required.</strong> Jingle bells, sleigh whooshes, carrot crunches and cosy fireplace crackles are synthesised live using the browser Web Audio API.</li>
+              <li><strong>Festive soundboard plus live UI sound effects.</strong> Play custom Jingle Bells, Sleigh Whoosh, Ho Ho Ho and looping Fireplace Crackle audio clips from the hero soundboard, alongside instant Web Audio carrot crunches and chimes across the map, stable and snowman game.</li>
               <li><strong>Works offline or with a built-in radar fallback.</strong> If external map scripts are blocked on a school or family network, the tracker switches smoothly to a local HTML5 Canvas world radar map.</li>
             </ul>
           </div>
@@ -739,7 +739,7 @@
   <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
 
   <script src="/scripts.js?v=13" defer></script>
-  <script src="/santa-tracker.js?v=2" defer></script>
+  <script src="/santa-tracker.js?v=3" defer></script>
   <script src="/santa-tracker-map.js?v=1" defer></script>
   <script src="/santa-tracker-snowman.js?v=1" defer></script>
   <script>

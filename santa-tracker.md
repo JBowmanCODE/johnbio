@@ -25,7 +25,7 @@ On 24 December, the radar switches straight into live delivery mode as midnight 
 - **36 real global stops in timezone order.** Every city includes its country flag, local Christmas greeting, UTC offset and festive fact, with clickable pins directly on the world radar map.
 - **Works year-round with Time-Travel Simulator.** Jump straight to Kiribati First Stop, Sydney, Tokyo, UK Midnight, New York or Hawaii Final Stop, or turn on Auto-Fly to watch the full 24-hour flight in fast-forward.
 - **Privacy-first family design.** Child names entered for the Nice List certificate or Snowman postcard stay locally in your browser and are never saved to a database.
-- **Zero external sound files required.** Jingle bells, sleigh whooshes, carrot crunches and cosy fireplace crackles are synthesised live using the browser Web Audio API.
+- **Festive soundboard plus live UI sound effects.** Play custom Jingle Bells, Sleigh Whoosh, Ho Ho Ho and looping Fireplace Crackle audio clips from the hero soundboard, alongside instant Web Audio carrot crunches and chimes across the map, stable and snowman game.
 - **Works offline or with a built-in radar fallback.** If external map scripts are blocked on a school or family network, the tracker switches smoothly to a local HTML5 Canvas world radar map.
 
 ## Frequently Asked Questions
@@ -52,7 +52,7 @@ Yes. The snowman canvas supports both mouse and touch input. Kids can tap access
 
 ### Can I turn off the falling snow and sound effects?
 
-Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard chimes, reindeer crunches and fireplace crackles only play when you click a button, and the page respects your device's reduced-motion setting automatically.
+Yes. Click the Snowfall toggle in the hero bar to turn the background snow canvas on or off at any time. All soundboard clips, reindeer crunches and fireplace audio only play when you click a button, and the page respects your device's reduced-motion setting automatically.
 
 ## Sources & Primary References
 

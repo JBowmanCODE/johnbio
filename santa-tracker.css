@@ -267,6 +267,23 @@
   box-shadow: 0 0 16px rgba(251, 191, 36, 0.2);
 }
 
+.st-chip.is-playing {
+  background: rgba(255, 46, 99, 0.22);
+  border-color: var(--st-crimson);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 46, 99, 0.42), inset 0 0 10px rgba(251, 191, 36, 0.2);
+  animation: stSoundPulse 1.3s ease-in-out infinite;
+}
+
+.st-chip.is-playing .material-symbols-outlined {
+  color: var(--st-gold);
+}
+
+@keyframes stSoundPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 46, 99, 0.35), inset 0 0 8px rgba(251, 191, 36, 0.16); }
+  50% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.55), inset 0 0 12px rgba(255, 46, 99, 0.24); }
+}
+
 .st-input,
 .st-select {
   width: 100%;
@@ -1584,7 +1601,8 @@
   .st-status-dot,
   .st-reindeer-card.is-rudolph .st-reindeer-avatar::after,
   .st-sparkle-pop,
-  .st-nice-result {
+  .st-nice-result,
+  .st-chip.is-playing {
     animation: none !important;
   }
   .st-snow-canvas {

@@ -1219,12 +1219,126 @@
     showToast('Returned to Live North Pole Radar');
   }
 
+  /* ── Hero Soundboard Audio Clips (/audio/santa/*.mp4, lazy preload="none") ─ */
+  const SOUNDBOARD_CLIPS = {
+    bell: { src: '/audio/santa/jingle-bells.mp4', label: 'Jingle Bells', loop: false, fallback: 'bell' },
+    whoosh: { src: '/audio/santa/sleigh-whoosh.mp4', label: 'Sleigh Whoosh', loop: false, fallback: 'whoosh' },
+    hohoho: { src: '/audio/santa/santa-ho-ho-ho.mp4', label: 'Ho Ho Ho!', loop: false, fallback: 'chime' },
+    fireplace: { src: '/audio/santa/fireplace-crackle.mp4', label: 'Fireplace Crackle', loop: true, fallback: 'fireplace' }
+  };
+
+  const soundboardPlayers = {};
+
+  function setSoundboardButtonState(key, isPlaying) {
+    document.querySelectorAll('.st-soundboard [data-sfx="' + key + '"]').forEach(function (btn) {
+      btn.classList.toggle('active', isPlaying);
+      btn.classList.toggle('is-playing', isPlaying);
+      btn.setAttribute('aria-pressed', String(isPlaying));
+    });
+  }
+
+  function stopSoundboardClip(key) {
+    const player = soundboardPlayers[key];
+    if (player && !player.paused) {
+      try {
+        player.pause();
+        player.currentTime = 0;
+      } catch (e) {}
+    }
+    setSoundboardButtonState(key, false);
+  }
+
+  function getSoundboardPlayer(key) {
+    const spec = SOUNDBOARD_CLIPS[key];
+    if (!spec) return null;
+    if (!soundboardPlayers[key]) {
+      const audio = new Audio();
+      audio.preload = 'none';
+      audio.src = spec.src;
+      audio.loop = Boolean(spec.loop);
+      audio.volume = spec.loop ? 0.65 : 0.92;
+
+      audio.addEventListener('ended', function () {
+        if (!spec.loop) {
+          setSoundboardButtonState(key, false);
+        }
+      });
+
+      audio.addEventListener('error', function () {
+        setSoundboardButtonState(key, false);
+      });
+
+      soundboardPlayers[key] = audio;
+    }
+    return soundboardPlayers[key];
+  }
+
+  function playSoundboard(key) {
+    const spec = SOUNDBOARD_CLIPS[key];
+    if (!spec) {
+      playSfx(key);
+      return;
+    }
+
+    // If Web Audio fireplace fallback is running, stop it cleanly when toggling fireplace
+    if (key === 'fireplace' && fireplaceNodes) {
+      stopFireplace();
+      setSoundboardButtonState('fireplace', false);
+      showToast('Fireplace crackle paused');
+      return;
+    }
+
+    const audio = getSoundboardPlayer(key);
+    if (!audio) {
+      playSfx(spec.fallback);
+      return;
+    }
+
+    // Clicking an already-playing clip stops it cleanly
+    if (!audio.paused && !audio.ended) {
+      stopSoundboardClip(key);
+      if (spec.loop) {
+        showToast('Fireplace crackle paused');
+      }
+      return;
+    }
+
+    // Stop any other one-shot clip so sounds do not clash, while keeping fireplace loop running
+    if (!spec.loop) {
+      Object.keys(SOUNDBOARD_CLIPS).forEach(function (otherKey) {
+        if (otherKey !== key && !SOUNDBOARD_CLIPS[otherKey].loop) {
+          stopSoundboardClip(otherKey);
+        }
+      });
+    }
+
+    try {
+      audio.currentTime = 0;
+    } catch (e) {}
+
+    setSoundboardButtonState(key, true);
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(function () {
+        if (spec.loop) {
+          showToast('Cosy North Pole fireplace crackling');
+        }
+      }).catch(function () {
+        setSoundboardButtonState(key, false);
+        playSfx(spec.fallback);
+      });
+    } else if (spec.loop) {
+      showToast('Cosy North Pole fireplace crackling');
+    }
+  }
+
   /* ── Event Wiring ──────────────────────────────────────────────────────── */
   function bindEvents() {
-    // Soundboard quick strip
-    document.querySelectorAll('[data-sfx]').forEach(function (btn) {
+    // Soundboard quick strip (real AAC MP4 clips with Web Audio synth fallback)
+    document.querySelectorAll('.st-soundboard [data-sfx]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        playSfx(btn.dataset.sfx);
+        playSoundboard(btn.dataset.sfx);
       });
     });
 
@@ -1425,6 +1539,7 @@
       return currentState || computeState(new Date());
     },
     playSfx: playSfx,
+    playSoundboard: playSoundboard,
     jumpToStop: jumpToStop,
     returnToLive: returnToLive,
     showToast: showToast,
